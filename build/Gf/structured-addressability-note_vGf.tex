@@ -25,7 +25,7 @@
 \title{The Structured Addressability Limit\\
 \large A note for independent review of the core mathematics}
 \author{}
-\date{Version Gf, 14 October 2026}
+\date{Version G2f, 21 November 2026}
 
 \begin{document}
 \maketitle
@@ -173,8 +173,9 @@ $\Capy_{\mathrm{all},\,\mathrm{noExtra}}(c) = c\,\hpack$.
 Theorem~\ref{thm:block} achieves the endpoint with codebooks chosen
 independently at each radius: every address may be rewritten at every depth.
 It is \emph{not} a nested, persistent, or successively refinable code, and the
-Shannon analogy should be read with that qualification. Persistent
-achievability is open.
+Shannon analogy should be read with that qualification. Theorem~\ref{thm:persistent}
+below closes the persistent rung up to the scale gap, and outright under
+bounded geometry.
 \end{remark}
 
 Together:
@@ -208,8 +209,24 @@ cover of the next ball by a maximal separated subset of the far region, then
 thinned to a nested census of size exactly the packing count at $2\varepsilon$;
 the identity map is the code. The equality clause is the scale-invariance
 theorem of \texttt{CoarseConverse}. Nesting therefore costs at most the gap
-between two scales of packing entropy; the ladder's price, where there is one,
-is paid at the relational rung.
+between two scales of packing entropy. Moreover, on the balloon $B$ neither
+persistence nor causality incurs any capacity tax:
+
+\begin{theorem}[Causal rung and sharp four-rung separation; Lean]\label{thm:causal}
+On a parent-closed binary tree, every \texttt{Causal} code with step bound $m$
+obeys the upper Lipschitz bound $d(\mathrm{addr}_R u,\mathrm{addr}_R v)\le m\,d_S(u,v)$.
+On $B$ at $\varepsilon=c=1$, the retentive binary tree (words of length $\le R$,
+metric-ULF with ball bound $(2t+1)2^t$) admits a permanent (\texttt{Stable}~$0$),
+causal (\texttt{Causal}~$3$) code of growth $\log 2$, giving over metric-ULF sources
+\[
+  \Capy_{\mathrm{rel}}(B)=0\;<\;\log 2
+  =\Capy_{\mathrm{Stable}\,0\wedge\mathrm{Causal}\,3}(B)
+  =\Capy_{\mathrm{caus}}(B)=\Capy_{\mathrm{pers}}(B)=\Capy_{\mathrm{block}}(B)
+\]
+(\texttt{CausalSeparation.lean}: \texttt{causal\_\allowbreak{}upper\_\allowbreak{}lipschitz},
+\texttt{balloon\_\allowbreak{}four\_\allowbreak{}rung\_\allowbreak{}separation}). The entire jump occurs at the
+\emph{lower} relational bound.
+\end{theorem}
 
 \section{The separation}
 
@@ -347,6 +364,9 @@ Isometry invariance of $\Rates$ & Lean \\
 $\Capy_{\mathrm{rel}}=\Capy_{\mathrm{block}}$ in $\Hyp^n_\kappa$ & paper only, via \cite{Skenderi} \\
 $\hpack(B;1)=\log 2$; $B$ proper & Lean (\texttt{BalloonPacking}) \\
 Persistent rung (Theorem~\ref{thm:persistent}): $c\,\hpack(2\varepsilon)\le\Capy_{\mathrm{pers}}\le c\,\hpack(\varepsilon)$, equality under bounded geometry & Lean (\texttt{Persistent}) \\
+Causal rung and sharp four-rung separation on $B$ (Theorem~\ref{thm:causal}) & Lean (\texttt{CausalSeparation}) \\
+Clock-ULF isometry universality and Metric Ramsey tree universality (Theorem~\ref{thm:clockuniv}) & Lean (\texttt{ClockUniversality}; \texttt{MetricRamsey} via \cite{BLMN,MN}) \\
+Census-reader Kesten--Stigum min form and rate-tail exponent ordering $1/(2(a+1))<1/(a+2)$ & Lean (\texttt{RateTail}) \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -369,22 +389,38 @@ $\Capy_{\mathrm{rel}}(B)=\Capy_{\mathrm{block}}(B)=\log 2$ over the full
 clock-ULF family, while $\Capy_{\mathrm{rel}}(B)=0<\log2$ over the metric-ULF
 family: the separation is a statement about bounded valence.
 
-\begin{question}\label{q:sep}
-Is there a proper metric host with $\hpack>0$ such that \emph{no} clock-ULF
-source of growth $c\,\hpack$ is relationally representable at rate $c$? The
-balloon is not such a host. Equivalently, over sources of unbounded valence, is
-a capacity-level separation attainable at all, or is some universality theorem
-in force?
-\end{question}
+\begin{theorem}[Clock-ULF universality; Lean + \cite{BLMN,MN}]\label{thm:clockuniv}
+Let $M$ be proper, $\varepsilon>0$, $c>0$, with convergent $\hpack>0$.
+\emph{(i)} Over general clock-ULF metric sources, thinning optimal packings
+gives exact $(1,0)$-isometries of every growth $\beta<c\,\hpack$, so
+$\Capy_{\mathrm{clock\text{-}ULF},\,\mathrm{Rel}(1,0)}(c)=c\,\hpack$
+(\texttt{clock\_\allowbreak{}ulf\_\allowbreak{}isometry\_\allowbreak{}capacity}).
+\emph{(ii)} Every ultrametric satisfies Buneman's four-point condition
+(\texttt{fourPoint\_\allowbreak{}of\_\allowbreak{}ultrametric}). Applying the Metric Ramsey theorem
+\cite{BLMN,MN} (\texttt{MetricRamsey}) to optimal $\varepsilon$-packings and
+thinning produces, for every $\eta\in(0,1)$ and $\beta<(1-\eta)c\,\hpack$, a
+clock-ULF ultrametric (four-point tree) source of growth $\beta$ that is
+$\mathrm{Relational}(D(\eta),0)$-representable at rate $c$
+(\texttt{clock\_\allowbreak{}ulf\_\allowbreak{}tree\_\allowbreak{}universality}); hence in every proper host,
+\[
+  \sup_{D\ge1}\,\Capy_{\mathrm{clock\text{-}ULF\ trees},\,\mathrm{Rel}(D,0)}(c)
+  \;=\; c\,\hpack.
+\]
+\end{theorem}
 
-This is the question we would most like an expert opinion on, and we flag that
-\cite{BLMN} proves a universality statement in a neighbouring regime (every
-$n$-point metric space has a subset of size $n^{1-\epsilon}$ embedding in an
-ultrametric at distortion $O(\log(2/\epsilon)/\epsilon)$). That theorem
-concerns unbounded-degree ultrametrics on a fixed finite set; the balloon's
-stars are ultrametric and are exactly what \cite{BLMN} would exploit, which is
-why unbounded valence is the regime in which universality could still be in
-force, and bounded valence (Theorem~\ref{thm:sepcap}) is where it is not.
+This settles the arbitrary-distortion clock-ULF question in favour of
+universality and isolates bounded valence (\emph{metric-ULF}) as the exact
+phase boundary. Two sharper questions remain open over unbounded-valence trees:
+
+\begin{question}\label{q:sep}
+\emph{(a)} If the distortion $D\ge 1$ is \emph{fixed} before taking the
+supremum, does a proper host with $\hpack>0$ (e.g.\ high-girth expanders,
+where Metric Ramsey's $N^{1-\Omega(1/D)}$ lower bound \cite{BLMN,MN} holds)
+strictly separate $\Capy_{\mathrm{clock\text{-}ULF\ trees},\,\mathrm{Rel}(D,0)}<c\,\hpack$?
+\emph{(b)} If the clock-ULF tree source is also required to be \emph{retentive}
+($\sigma(R)\subseteq\sigma(R+1)$ inside a single nested tree metric), can a
+capacity gap open?
+\end{question}
 
 \paragraph{(ii) The equality endpoint is imported.}
 $\Capy_{\mathrm{rel}}(\Hyp^n_\kappa)=c(n-1)\sqrt{\kappa}$ rests on
@@ -410,6 +446,9 @@ and permitted axioms. Paper~I cites declarations by name in its [\textsc{Lean}: 
 \texttt{BalloonPacking.lean} & \texttt{ProperSpace Balloon} (closed balls finite); \texttt{balloon\_\allowbreak{}packingRate\_\allowbreak{}tendsto} ($\hpack(B;1)=\log2$); \texttt{balloon\_\allowbreak{}capacity\_\allowbreak{}block\_\allowbreak{}eq} ($=\log2$), \texttt{balloon\_\allowbreak{}capacity\_\allowbreak{}relational\_\allowbreak{}eq\_\allowbreak{}zero}, \texttt{balloon\_\allowbreak{}capacity\_\allowbreak{}strict}. \\
 \texttt{CoarseConverse.lean} & \texttt{census\_\allowbreak{}card\_\allowbreak{}le\_\allowbreak{}coarse\_\allowbreak{}packing} (the counting step at any scale $\varepsilon'$, via Mathlib's maximal separated set as a cover); \texttt{coarse\_\allowbreak{}packing\_\allowbreak{}converse} ($\beta\le c\,\hpack(\varepsilon')$ for every $\varepsilon'$); \texttt{balloon\_\allowbreak{}packingCount\_\allowbreak{}le}, \texttt{balloon\_\allowbreak{}coarse\_\allowbreak{}entropy\_\allowbreak{}zero} ($\hpack(B;\varepsilon')=0$ for $\varepsilon'\ge2$); \texttt{balloon\_\allowbreak{}relational\_\allowbreak{}rate\_\allowbreak{}nonpos}; \texttt{packingCount\_\allowbreak{}anti}, \texttt{packingCount\_\allowbreak{}le\_\allowbreak{}mul\_\allowbreak{}packingCount}, \texttt{packingRate\_\allowbreak{}scale\_\allowbreak{}invariant}. \\
 \texttt{Persistent.lean} & The persistent rung: \texttt{extendSeparated\_\allowbreak{}isCover} (a separated set extends to a separated cover of the ball, without Zorn), \texttt{packingCount\_\allowbreak{}two\_\allowbreak{}mul\_\allowbreak{}le\_\allowbreak{}nestedFinset\_\allowbreak{}card} (a cover at $\varepsilon$ is at least a packing at $2\varepsilon$), \texttt{persistentSource\_\allowbreak{}retentive}, \texttt{recodingCode\_\allowbreak{}base\_\allowbreak{}persistent}; \texttt{achievable\_\allowbreak{}stable\_\allowbreak{}persistent} ($c\,\hpack(2\varepsilon)$ with addresses that never move), \texttt{capacity\_\allowbreak{}stable\_\allowbreak{}between}, \texttt{capacity\_\allowbreak{}stable\_\allowbreak{}eq\_\allowbreak{}packing\_\allowbreak{}of\_\allowbreak{}boundedGeometry} (equality with the block capacity under bounded geometry), \texttt{persistent\_\allowbreak{}chain}. \\
+\texttt{CausalSeparation.lean} & Rung~3 and the sharp four-rung separation: \texttt{causal\_\allowbreak{}upper\_\allowbreak{}lipschitz} (causality is the upper Lipschitz half), \texttt{causal\_\allowbreak{}radial\_\allowbreak{}of\_\allowbreak{}root}; \texttt{binaryTreeRetentiveSource} (retentive, parent-closed, clock-ULF, metric-ULF with $f(t)=(2t+1)2^t$); \texttt{balloonCausalCode\_\allowbreak{}stable} (\texttt{Stable}~$0$), \texttt{balloonCausalCode\_\allowbreak{}causal} (\texttt{Causal}~$3$); \texttt{balloon\_\allowbreak{}four\_\allowbreak{}rung\_\allowbreak{}separation} ($\Capy_{\mathrm{rel}}(B)=0<\log2=C_{\mathrm{Stable}\,0\wedge\mathrm{Causal}\,3}=C_{\mathrm{caus}}=C_{\mathrm{pers}}=\Capy_{\mathrm{block}}$). \\
+\texttt{ClockUniversality.lean} & Clock-ULF universality: \texttt{thinnedBlockSource\_\allowbreak{}ulf}, \texttt{clock\_\allowbreak{}ulf\_\allowbreak{}isometry\_\allowbreak{}capacity} (unconditional $(1,0)$-isometry universality over arbitrary clock-ULF sources); \texttt{fourPoint\_\allowbreak{}of\_\allowbreak{}ultrametric} (every ultrametric satisfies Buneman's four-point condition); \texttt{MetricRamsey} (named BLMN/Mendel--Naor hypothesis) and \texttt{clock\_\allowbreak{}ulf\_\allowbreak{}tree\_\allowbreak{}universality} ($\sup_D C_{\mathrm{clock\text{-}ULF\ trees},\mathrm{Rel}(D,0)}=c\,\hpack$ in every proper host). \\
+\texttt{RateTail.lean} & Companion bridge: \texttt{censusRatio\_\allowbreak{}eq}, \texttt{censusRatio\_\allowbreak{}tendsto\_\allowbreak{}atTop}, \texttt{censusRatio\_\allowbreak{}tendsto\_\allowbreak{}zero} (Kesten--Stigum as the min form for the census reader); \texttt{unweightedExp\_\allowbreak{}lt\_\allowbreak{}weightedExp} ($1/(2(a+1))<1/(a+2)$ for all $a>0$), \texttt{unweighted\_\allowbreak{}depth\_\allowbreak{}bound}, \texttt{weighted\_\allowbreak{}depth\_\allowbreak{}bound} (exact finite-$L$ power-law inversions). \\
 \texttt{Rigidity.lean} & \texttt{maximal\_\allowbreak{}separated\_\allowbreak{}isNet}; \texttt{quasiIsometric\_\allowbreak{}of\_\allowbreak{}net}. \\
 \texttt{AuditFactors.lean} & \texttt{Chain.efficiency\_\allowbreak{}eq\_\allowbreak{}product}, \texttt{factors\_\allowbreak{}le\_\allowbreak{}one}, \texttt{efficiency\_\allowbreak{}le\_\allowbreak{}one}; \texttt{card\_\allowbreak{}chain}, \texttt{log\_\allowbreak{}card\_\allowbreak{}chain} (the finite form). \\
 \texttt{Capacity.lean}, \texttt{StateEquation.lean} & Real algebra downstream of $\beta\le c\,\hpack$: efficiency, curvature floor, gauge invariance; the equality-case face \texttt{normalized\_\allowbreak{}state\_\allowbreak{}equation}; mismatch diagnostics explicitly \emph{not} a Lyapunov theorem. \\
@@ -432,6 +471,8 @@ tree-indexed processes, with no host geometry.
 \begin{thebibliography}{9}
 \bibitem{BLMN} Y.~Bartal, N.~Linial, M.~Mendel, A.~Naor.
   \emph{On metric Ramsey-type phenomena}. Ann. of Math. \textbf{162} (2005), 643--709.
+\bibitem{MN} M.~Mendel, A.~Naor.
+  \emph{Ramsey partitions and proximity data structures}. J. Eur. Math. Soc. \textbf{9} (2007), 253--275.
 \bibitem{BuyaloSchroeder} S.~Buyalo, V.~Schroeder.
   \emph{Embedding of hyperbolic spaces in the product of trees}. Geom. Dedicata (2005).
 \bibitem{DokuAmponsah} K.~Doku-Amponsah.

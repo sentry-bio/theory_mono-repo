@@ -1,0 +1,37 @@
+{
+  "title": "The Addressability Programme (theory_mono-repo): The Addressability Limit, Evolution as Active Geometry, and the BRF2026 Datum Specification",
+  "upload_type": "software",
+  "version": "0.1.0-pre",
+  "publication_date": "2026-11-24",
+  "description": "Canonical public record of the Addressability Programme: Paper I (The Addressability Limit), Paper II (Evolution as Active Geometry: Descent Under the Addressability Limit), The Structured Addressability Limit note, BRF2026 datum specification sheet (Draft 0.2), 11 downstream Lean 4 modules (178 theorems, zero sorry, standard axioms), 31 pre-registered verdict rows (PREREG00-27) with tamper-evident hashes, machine-readable bands.yaml contract, 5-minute toy-to-real calibration harness, and offline interactive field guide.",
+  "creators": [
+    {
+      "name": "Fenn, Rohit",
+      "affiliation": "Sentry Bio, Inc., USA"
+    },
+    {
+      "name": "Fenn, Amit",
+      "affiliation": "Sentry Bio, Inc., USA"
+    }
+  ],
+  "keywords": [
+    "addressability limit",
+    "metric geometry",
+    "packing entropy",
+    "Lean 4",
+    "active geometry",
+    "phylogenomics",
+    "BRF2026",
+    "pre-registration"
+  ],
+  "access_right": "open",
+  "license": "MIT",
+  "notes": "Multi-licensed per LICENSES.md (Decision D5): MIT for Lean 4 modules and scripts, CC BY 4.0 for papers, registrations and documentation, CC BY-SA 4.0 for GTDB-derived artefacts. ORCID fields and DOI await human review prior to cutting tag v0.1.0-pre (Decision D10).",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/sentry-bio/addressability-limit",
+      "relation": "requires",
+      "resource_type": "software"
+    }
+  ]
+}

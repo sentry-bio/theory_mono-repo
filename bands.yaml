@@ -1,0 +1,265 @@
+# Machine-readable specification contract for BRF2026 (Task X1, theory half).
+# Public repository: sentry-bio/theory_mono-repo
+# Conforming implementations pin this file by tag and SHA-256 in bands.lock.yaml (Decision D3, D12).
+# Verified and rendered to STATUS.md / status.json by: python3 build/check_bands.py
+
+schema_version: 1
+updated: "2026-11-24"
+
+programme:
+  name: "The Addressability Programme"
+  theory_release_target: "v0.1.0-pre"
+  release_status: "pre-release"
+  the_one_inequality: "D^{-1} * d_S(u, v) - K <= d_M(addr u, addr v)"
+  addressability_corridor: "2 * rho < beta <= C_A(M, c) <= c * h_pack(M)"
+  datum_edition_id: "brf2026_alpha"
+  datum_spec_sheet: "brf2026/BRF2026_spec_sheet.tex"
+  datum_spec_version: "Draft 0.2 (21 November 2026)"
+  basemap_recipe_fingerprint: "sha256:3b92fc2b9f721a26a41633728079694301deb726a0397bbc7fd0a1cfec0a17fa"
+  lean_kernel_repo: "sentry-bio/addressability-limit"
+  lean_kernel_commit: "97e31280b726dcd5deea2f0b56b3e691508fd471"
+  lean_toolchain: "leanprover/lean4:v4.34.0-rc1"
+  mathlib_rev: "51c80a99cdb5"
+  allowed_axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  evidence_kinds:
+    - Proved
+    - Registered
+    - "Measured, not registered"
+    - Stated
+    - Engineered
+
+bands:
+  - id: base_map
+    name: "Base map"
+    what_it_reads: "Whitened 4-mers, 136 coordinates (Euclidean); genus and family neighbourhoods"
+    operating_band: "Genus and family neighbourhoods (pairwise horizon t_0.75 = 0.105 subst/site); clade centroids hold to phylum depth; silent on pairwise deep branching"
+    licensing_evidence_kind: Proved
+    lean_declarations:
+      - "ActiveGeometry.Packing.convergent_rate_addressability_limit"
+      - "ActiveGeometry.Heredity.card_spectra_le"
+      - "ActiveGeometry.CoarseConverse.coarse_packing_converse"
+      - "ActiveGeometry.CoarseConverse.packingRate_scale_invariant"
+    paper_sections:
+      - "Paper I §2, §3.4, §4"
+      - "Paper II §3.3, §5.2"
+    measurement_evidence_kind: Registered
+    registrations:
+      - "registrations/PREREG17_composition_worth.md"
+      - "registrations/PREREG20_closure.md"
+      - "registrations/PREREG21_horizon.md"
+      - "registrations/PREREG26_atlas_horizon.md"
+    ledger_rows: ["17", "20", "21", "26"]
+    measured_not_registered:
+      - "Base Map v1.0 validation: 96.7% same-genus witness (113,747 quartets), 91.6% family / 86.1% genus nearest, 95.3% unseen r226 witness, deep quartets 54%/47% vs 33%"
+    measured_rung_reached: partial
+    measured_verdict_note: "PREREG26 A1 passed all 4 clauses (t_0.75 = 0.105, rho = -0.929, n = 1,846), raw LOO centroids 0.85-0.92 through t = 1.45 in both domains; PREREG21 HORIZON READ in bacteria / FAIL in archaea; PREREG17 NOT PREDICTED on length-ratio band"
+    falsifier: "Deep-quartet recovery that rises with genome length; a pairwise composition reader resolving splits past the measured t_0.75=0.105 horizon at tau in [0.05,0.20]"
+    falsifier_status: run
+    open_items:
+      - "O-E3: Calibrate anisotropic family kernel for Archaea (2x lower effective rank: 33.2 vs 67.3) with nested validation"
+
+  - id: containment
+    name: "Containment"
+    what_it_reads: "k-mer sets; species and below"
+    operating_band: "Species and below"
+    licensing_evidence_kind: Proved
+    lean_declarations:
+      - "ActiveGeometry.Window.identity_sites"
+      - "ActiveGeometry.Window.identified_of_sites"
+      - "ActiveGeometry.Window.identified_mono"
+    paper_sections:
+      - "Paper I §4"
+      - "Paper II §3.1"
+    measurement_evidence_kind: "Measured, not registered"
+    registrations: []
+    ledger_rows: []
+    measured_not_registered:
+      - "Datum validation: two DNA-disjoint halves land on the same genome or species 98.9% (99.7% same genus)"
+    measured_rung_reached: false
+    measured_verdict_note: "No ledger row yet; datum validation only (Measured, not registered)"
+    falsifier: "Identity failing at a faster clock (impossible under the theorem; a failure would indicate a reader, not a frame, defect)"
+    falsifier_status: not_yet_run
+    open_items:
+      - "Register blind GTDB r232 replication to promote from Measured, not registered to Registered"
+
+  - id: backbone
+    name: "Backbone"
+    what_it_reads: "Marker-protein tree, charted hyperbolically (H^n_kappa)"
+    operating_band: "How lineages branch (93% branching in 2-D hyperbolic chart, 98% in 8-D)"
+    licensing_evidence_kind: Stated
+    lean_declarations:
+      - "ActiveGeometry.Rigidity.maximal_separated_isNet"
+      - "ActiveGeometry.Rigidity.quasiIsometric_of_net"
+    stated_citations:
+      - "Hyperbolic equality C_rel(H^n_kappa) = c(n-1)sqrt(kappa) via Skenderi (2026, J. Topology, DOI 10.1112/topo.70087)"
+    paper_sections:
+      - "Paper I §3.6, §3.7"
+      - "Note §4, §5"
+    measurement_evidence_kind: "Measured, not registered"
+    registrations: []
+    ledger_rows: []
+    measured_not_registered:
+      - "September chart runs: 93% of branching kept in a 2-D hyperbolic chart, 98% in 8-D"
+    measured_rung_reached: false
+    measured_verdict_note: "No ledger row yet; chart runs only (Measured, not registered)"
+    falsifier: "A bounded-valence genealogy that the chart cannot hold at the backbone's growth rate; a saturated chart that is not tree-like at the reader's scale"
+    falsifier_status: not_yet_run
+    open_items:
+      - "O-M3: Formalize Skenderi hyperbolic equality in Lean 4"
+      - "Register hyperbolic chart replication in the ledger"
+
+  - id: witness
+    name: "Witness"
+    what_it_reads: "Independent marker quartets certifying or refusing splits region by region"
+    operating_band: "Right or wrong, region by region (113,747 quartets)"
+    licensing_evidence_kind: Stated
+    lean_declarations:
+      - "ActiveGeometry.ClockUniversality.fourPoint_of_ultrametric"
+    stated_citations:
+      - "Buneman four-point condition <=> tree (Buneman 1971); block-structure permutation discriminator"
+    paper_sections:
+      - "Paper I §3.5"
+      - "Paper II §1, §3.6"
+    measurement_evidence_kind: Registered
+    registrations:
+      - "registrations/PREREG19_testB.md"
+      - "registrations/RESULTS_PREREG19_and_19b.md"
+    ledger_rows: ["19", "19b"]
+    measured_not_registered:
+      - "113,747 marker-protein witness quartets on GTDB bac120/ar53"
+    measured_rung_reached: true
+    measured_verdict_note: "PREREG19b: BLOCK DISCRIMINATOR WORKS (mixing 94-100% blocked, heterotachy 4-6%)"
+    falsifier: "A witness that disagrees with the backbone on taxonomy-concordant splits at rates above its stated error"
+    falsifier_status: registered
+    open_items: []
+
+  - id: sextant
+    name: "Sextant"
+    what_it_reads: "Aligned markers; genealogical depth set by marker length L and site-rate spectrum"
+    operating_band: "Depth set by marker length and rate spectrum (t* ~ L^{1/(2(a+1))} unweighted vs L^{1/(a+2)} rate-weighted)"
+    licensing_evidence_kind: Proved
+    lean_declarations:
+      - "ActiveGeometry.Window.window"
+      - "ActiveGeometry.Window.readable_depth_le"
+      - "ActiveGeometry.Window.readable_branch_lower"
+      - "ActiveGeometry.RateTail.unweightedExp_lt_weightedExp"
+      - "ActiveGeometry.RateTail.unweighted_depth_bound"
+      - "ActiveGeometry.RateTail.weighted_depth_bound"
+    paper_sections:
+      - "Paper I §4"
+      - "Paper II §3.2, §5.3"
+    measurement_evidence_kind: Registered
+    registrations:
+      - "registrations/PREREG22_two_reader_horizon.md"
+      - "registrations/PREREG23_rate_class_real_alignment.md"
+      - "registrations/PREREG23b_mitogenome_rate_tail.md"
+    ledger_rows: ["22", "23", "23b"]
+    measured_not_registered: []
+    measured_rung_reached: partial
+    measured_verdict_note: "PREREG22: LAW CONFIRMED IN SIMULATION (V1-V5 passed); PREREG23/23b: NOT SUPPORTED AS REGISTERED on real alignments (short-edge floor 0.19->0.09; finite-L prediction within 0.025 at L<=512)"
+    falsifier: "Observed t*(L) outside +-20% of the parameter-free prediction at any resolved L>=128; a rate-weighted reader that does not beat the shuffled control beyond depth 3a/8"
+    falsifier_status: run
+    open_items:
+      - "O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II §7.2)"
+
+  - id: gate
+    name: "Conformal gate"
+    what_it_reads: "Search and refusal policy halting placement past the measured horizon"
+    operating_band: "Refuse beyond the horizon (growth-class gate certified 13/13 on synthetic hosts; KEGG certified polynomial)"
+    licensing_evidence_kind: Proved
+    lean_declarations:
+      - "ActiveGeometry.CoarseConverse.coarse_packing_converse"
+      - "ActiveGeometry.RateTail.corridor_nonempty_iff"
+      - "ActiveGeometry.RateTail.corridor_empty_of_zero_capacity"
+      - "ActiveGeometry.RateTail.phase_trichotomy"
+    paper_sections:
+      - "Paper I §3.4"
+      - "Paper II §2, §8"
+    measurement_evidence_kind: Registered
+    registrations:
+      - "registrations/PREREG18_gate.md"
+    ledger_rows: ["18"]
+    measured_not_registered: []
+    measured_rung_reached: partial
+    measured_verdict_note: "PREREG18: S1 CERTIFIED POLYNOMIAL on v3.5's own sample; S2 indeterminate"
+    falsifier: "A gate that returns a placement past the measured horizon with stated confidence"
+    falsifier_status: not_yet_run
+    open_items:
+      - "Production conformal gate reader to be implemented and tested in conforming implementation"
+
+  - id: novelty
+    name: "Novelty"
+    what_it_reads: "New address: out-of-catalogue identity distance (unused block capacity)"
+    operating_band: "New address outside catalogue (median distance 0.62 in-catalogue -> 2.55 species -> 4.51 genus -> 4.98 family)"
+    licensing_evidence_kind: Proved
+    lean_declarations:
+      - "ActiveGeometry.Packing.distinguishable_le_min"
+      - "ActiveGeometry.Packing.card_le_packingCount"
+      - "ActiveGeometry.Packing.history_card_le_packingCount"
+      - "ActiveGeometry.Heredity.card_spectra_le"
+    paper_sections:
+      - "Paper I §2"
+      - "Paper II §3.3"
+    measurement_evidence_kind: "Measured, not registered"
+    registrations: []
+    ledger_rows: []
+    measured_not_registered:
+      - "Datum validation: median distance 0.62 in catalogue, 2.55 new species, 4.51 new genus, 4.98 new family (6.36 Archaea new family)"
+    measured_rung_reached: false
+    measured_verdict_note: "No ledger row yet; base map novelty medians only (Measured, not registered)"
+    falsifier: "Novelty distance that does not plateau at depth (would contradict composition saturation)"
+    falsifier_status: not_yet_run
+    open_items:
+      - "Register novelty distance saturation test on unseen GTDB r232 strata"
+
+  - id: chimera
+    name: "Chimera"
+    what_it_reads: "Lateral record / mixing detected via block structure rather than a floor alone"
+    operating_band: "Lateral record separation (mixing 94-100% blocked vs heterotachy 4-6%)"
+    licensing_evidence_kind: Stated
+    lean_declarations:
+      - "ActiveGeometry.Heredity.histories_le_composition_room"
+    stated_citations:
+      - "Block-structure vs site-permutation null discriminator (Paper II §3.4, §3.6)"
+    paper_sections:
+      - "Paper II §3.4, §3.6"
+    measurement_evidence_kind: Registered
+    registrations:
+      - "registrations/RESULTS_PREREG19_and_19b.md"
+    ledger_rows: ["19b"]
+    measured_not_registered: []
+    measured_rung_reached: true
+    measured_verdict_note: "PREREG19b: BLOCK DISCRIMINATOR WORKS (mixing 94-100% blocked, heterotachy 4-6%)"
+    falsifier: "Chimeras detected by a floor alone at the discriminator's rate"
+    falsifier_status: registered
+    open_items: []
+
+  - id: audit
+    name: "Audit"
+    what_it_reads: "Five efficiency factors (availability, writing, retention, collisions, reading) locating where each instrument loses"
+    operating_band: "Where each instrument loses (eta = prod of 5 ratios <= 1; Atlas eta ~ 0.01, recorder eta ~ 1/5 in states / 0.10-0.16 within-colony MI)"
+    licensing_evidence_kind: Proved
+    lean_declarations:
+      - "ActiveGeometry.AuditFactors.Chain.efficiency_eq_product"
+      - "ActiveGeometry.AuditFactors.Chain.factors_le_one"
+      - "ActiveGeometry.AuditFactors.Chain.efficiency_le_one"
+      - "ActiveGeometry.RateTail.realized_corridor_subset"
+    paper_sections:
+      - "Paper I §5"
+      - "Paper II §4"
+    measurement_evidence_kind: Registered
+    registrations:
+      - "registrations/PREREG20_closure.md"
+      - "registrations/PREREG24_mi_closure.md"
+      - "registrations/PREREG25_mi_within_colony.md"
+    ledger_rows: ["20", "24", "25"]
+    measured_not_registered: []
+    measured_rung_reached: partial
+    measured_verdict_note: "PREREG20: recorder CLOSURE LOCATED, Atlas reported (eta ~ 0.01); PREREG24 pooled MI estimator retired; PREREG25: NOT AS REGISTERED on full rule (W1, W2, W4_ns PASS both splits; null-subtracted MI closes g=1-4, isolating -0.09 g=1 residual)"
+    falsifier: "An audit factor above one in within-colony information; a closure that locates no stage"
+    falsifier_status: run
+    open_items:
+      - "O-E2: Model first-division (g = 1) sister-clade editing kinetics behind the -0.09 LOO residual"

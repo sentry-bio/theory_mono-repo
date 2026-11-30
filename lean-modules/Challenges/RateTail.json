@@ -1,0 +1,35 @@
+{
+  "module": "ActiveGeometry.RateTail",
+  "challenge": "Challenges/RateTail.lean",
+  "theorems": [
+    "censusRatio_eq",
+    "censusRatio_tendsto_atTop",
+    "censusRatio_tendsto_zero",
+    "unweightedExp_pos",
+    "weightedExp_pos",
+    "unweightedExp_lt_weightedExp",
+    "unweightedExp_strictAnti",
+    "weightedExp_strictAnti",
+    "unweightedExp_tendsto_zero",
+    "weightedExp_tendsto_zero",
+    "unweighted_depth_bound",
+    "weighted_depth_bound",
+    "corridor_nonempty_iff",
+    "corridor_empty_of_zero_capacity",
+    "hyperbolic_curvature_floor",
+    "hyperbolic_kappa_lower_bound",
+    "realized_corridor_subset",
+    "phase_trichotomy"
+  ],
+  "definitions": [
+    "censusRatio",
+    "unweightedExp",
+    "weightedExp",
+    "InCorridor"
+  ],
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

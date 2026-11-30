@@ -1,0 +1,76 @@
+name: Theory Mono-Repo Verification CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  integrity-and-contract:
+    name: Contract, Ledger, Record Hashes, LaTeX & Calibration
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Python verification dependencies
+        run: python3 -m pip install --upgrade pip pyyaml numpy scipy
+
+      - name: Verify Master Epistemic Ledger (LEDGER.md)
+        run: python3 build/check_ledger.py
+
+      - name: Verify bands.yaml contract and STATUS ladder (Task X1)
+        run: python3 build/check_bands.py --check-only
+
+      - name: Verify tamper-evident registered record hashes (Task T3)
+        run: python3 build/check_record.py
+
+      - name: Verify Lean static invariants and Challenges parity (Task T1 static)
+        run: python3 lean-modules/verify_ci.py
+
+      - name: Verify Papers <-> Lean cross-references (Task T5)
+        run: python3 build/check_lean_xref.py --check-only
+
+      - name: Verify public-repository boundary and secret hygiene
+        run: python3 build/check_public_boundary.py
+
+      - name: Static LaTeX checks across manuscripts and BRF2026 spec sheet
+        run: >-
+          python3 paper1/texcheck.py
+          paper1/paper1_vG.tex
+          paper1/paper1_vGh.tex
+          paper1/structured-addressability-note_vG.tex
+          paper2/paper2_vG.tex
+          brf2026/BRF2026_spec_sheet.tex
+
+      - name: Run 5-minute Toy-to-Real Calibration Harness (Artifact 10)
+        run: python3 calibration/run_calibration.py
+
+  lean-kernel-build:
+    name: Lean 4 Standalone Build & Axiom Audit (Task T1)
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' || contains(github.event.pull_request.title, '[lean]') || github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch Mathlib cache and build ActiveGeometryDownstream (zero sorry)
+        working-directory: lean-modules
+        run: |
+          lake exe cache get || true
+          lake build
+
+      - name: Build Challenges (statement-only twins) and verify axioms
+        run: python3 lean-modules/verify_ci.py --run-lake

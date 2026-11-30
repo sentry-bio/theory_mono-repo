@@ -1,0 +1,579 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/v3/}{../figures/v3/}}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\raggedbottom
+
+% ---------- Theorem environments ----------
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+% ---------- Macros ----------
+\newcommand{\hpack}{h_{\mathrm{pack}}}
+\newcommand{\hvol}{h_{\mathrm{vol}}}
+\newcommand{\heff}{h_{\mathrm{eff}}}
+\newcommand{\Crel}{C_{\mathrm{rel}}}
+\newcommand{\Cblock}{C_{\mathrm{block}}}
+\newcommand{\Hk}{\mathbb{H}^n_\kappa}
+\newcommand{\Htwo}{\mathbb{H}^2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cert}[1]{{\footnotesize\ [\textsc{Lean}: \texttt{#1}]}}
+
+\begin{document}
+
+\title[The Addressability Limit]{The Addressability Limit:\\ A Geometric Capacity Bound for Information-Generating Hierarchies}
+
+\author{Rohit Fenn}
+\author{Amit Fenn}
+\address{Sentry Bio, Inc., USA}
+\email{research@sentry.bio}
+
+\subjclass[2020]{Primary 51K05, 53C23, 94A24; Secondary 20F67, 22E40, 37C35}
+\keywords{Metric packing, information capacity, hyperbolic geometry, coding theorems, volume entropy, critical exponent}
+\date{Version 3, November 2026}
+
+\begin{abstract}
+A process cannot retain distinguishable histories faster than its representation gains room to keep them apart: for retained-history growth $\beta$, radial rate $c$, and host packing entropy $\hpack$, $\beta\le c\,\hpack$ holds in every proper metric space with no curvature, tree, or stationarity hypothesis, and is attained identically by block codes. Preserving \emph{genealogy}, not merely identity, is a sharper demand. Over bounded-valence (metric-ULF) sources, relational codes are bounded by packing entropy at \emph{every} scale; an explicit proper host of entropy $\log2$ achieves full capacity $\log2$ at the block, persistent, and causal rungs while its relational capacity vanishes, isolating the lower coarse inequality $D^{-1}d_S(u,v)-K\le d_M(\mathrm{addr}\,u,\mathrm{addr}\,v)$ as the sole source of capacity tax, whereas bounded geometry closes the scale gap and Metric Ramsey universality closes it over unbounded-valence (clock-ULF) sources. In real hyperbolic space $\Hk$, weighted relational capacity attains block capacity with zero tax, $\Crel^{\mathrm{wt}}(\Hk,c;\eps)=c(n-1)\sqrt\kappa$, and exact saturation with bounded distortion forces a tree at the reader's scale. On a noisy finite tape, the same inequality produces a two-edged readable window and squeezes every branching medium inside the \emph{Addressability Corridor} $2\rho<\beta\le C_{\mathcal A}(M,c)\le c\,\hpack(M)$, forcing $\sqrt\kappa>2\rho/(c(n-1))$ in $\Hk$, while realized efficiency factors into five experimental ratios $\eta=\prod_{i=1}^5 f_i\le1$. The mathematical kernel and downstream theorems are machine-checked in Lean~4.
+\end{abstract}
+
+\maketitle
+
+% =====================================================================
+\section{Introduction}\label{sec:intro}
+% =====================================================================
+
+A process that generates and retains distinguishable histories needs somewhere to put them. Naming a lineage and remembering where it came from appear at first glance to be the same task, and inside a small finite catalogue they are easily confused; in a growing hierarchy they come apart completely. The first asks only for an \emph{address}---a state separated from every other retained state at the working resolution. The second asks for a \emph{route}---a metric geometry whose pairwise distances preserve ancestral paths. Because any representation offers only finitely many separated locations within a given reach, unbounded historical memory inside a bounded radius is not merely hard but impossible. The central fact of this paper is that the wall is an exact capacity ceiling, standing precisely where counting puts it.
+
+\medskip
+\noindent\textbf{What kind of statement this is.} The result is a \emph{limit principle}, in the sense Carnot's efficiency bound and Shannon's channel capacity are limit principles: an inequality that cannot be beaten, whose equality case is an idealized realization no natural system is assumed to reach. The converse half of the bound is a count; the deeper mathematics lies in the separation between addressing and genealogy (\S\ref{sec:balloon}), in the finite-tape timing wall and resulting two-sided corridor (\S\ref{sec:window}), in the zero-tax hyperbolic equality (\S\ref{sec:relational}), and in the rigidity forced by exact saturation (\S\ref{sec:IIb}). Every conditional premise is separated by a strict firewall from the unconditional theorems. No biological claim enters any proof below.
+
+\medskip
+\noindent\textbf{Cast of characters and minimal statement.} Five quantities govern the entire theory: retained-history growth rate $\beta$ (nats per generative step; effective bit rate $\heff:=\beta/\ln2$), radial conversion rate $c$ (host length per step), host packing entropy $\hpack(M,o;\eps)$ at working resolution $\eps$, channel forgetting rate $\rho$, and realized audit efficiency $\eta:=\beta/(c\,\hpack)\in(0,1]$. Unconditionally in every proper metric space,
+\[
+\boxed{\ \text{retained exponential novelty}\ \Longrightarrow\ \beta\le c\,\hpack\ }\qquad
+\boxed{\ D_\eps(R_\tau)\le\min\bigl(|S_\tau|,\,P(A_\tau,\eps)\bigr)\ }.
+\]
+Coupling the geometric packing ceiling to stochastic erasure on a noisy branching tape squeezes every historical medium into the \emph{Addressability Corridor} (\S\ref{sec:corridor}):
+\[
+\boxed{\ 2\rho\;<\;\beta\;\le\;C_{\mathcal A}(M,c)\;\le\;c\,\hpack(M)\ },
+\]
+which collapses to empty in every Euclidean host ($\hpack(\mathbb R^d)=0$) and opens in constant-curvature hyperbolic space $\Hk$ only above the curvature--forgetting floor $\sqrt\kappa>2\rho/(c(n-1))$. Separately, full $O(d)$ isotropy (Assumption~A3) forces $M=\Hk$ by Schur (\S\ref{sec:chart}), and exact saturation with bounded relational distortion forces a tree at scale $\eps$ (\S\ref{sec:balloon}). The ``state equation'' $\bar\kappa^*=(\heff\ln2/(n-1))^2$ of earlier drafts survives strictly as the idealized upper saturation boundary in an isotropic host (Appendix~\ref{app:continuity}).
+
+\medskip
+\noindent\textbf{Evidentiary altitudes.} The paper is organized into explicit layers; no statement is invoked above its layer:
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.2cm}>{\raggedright\arraybackslash}p{7.1cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+\textbf{Layer} & \textbf{Statement} & \textbf{Status} \\
+\midrule
+\textbf{I} (\S\ref{sec:limit}--\S\ref{sec:balloon}) & Bound $\beta\le c\,\hpack$, min form, exact block identity $\Cblock=c\,\hpack$; trichotomy; four-rung ladder with bounded geometry closing rung~2 and the balloon separating rungs~1--3 from rung~4; coarse packing converse over metric-ULF sources; Metric Ramsey universality over clock-ULF sources. Curvature-free. & \textbf{Proved} (Lean~4: finite/convergent, 4-rung separation; clock-ULF via \cite{blmn2005}) \\
+\textbf{Window \& Corridor} (\S\ref{sec:window}) & On a finite tape, identity is one-sided while genealogy lies in a two-edged clock window; readable depth scales as $\ln L$ at one rate and obeys $1/(2(a+1))<1/(a+2)$ under $\mathrm{Gamma}(a)$ rates; coupled corridor $2\rho<\beta\le C_{\mathcal A}\le c\,\hpack$ and hyperbolic floor $\sqrt\kappa>2\rho/(c(n-1))$. & \textbf{Proved} (Lean~4: \texttt{Window}, \texttt{RateTail}); optimal-reader line named hypothesis \\
+\textbf{Bridge} (\S\ref{sec:classifier}) & Four-point condition $\Leftrightarrow$ additive tree; $n=2$ smooth embeddability floor. & \textbf{Proved} (classical) \\
+\textbf{Host-specific} (\S\ref{sec:relational}) & Relational capacity $\Crel^{\mathrm{wt}}(\Hk)=c(n-1)\sqrt\kappa$; zero relational tax. \emph{Not} Layer-I universal. & \textbf{Proved} (uses \cite{skenderi2026}) \\
+\textbf{Audit} (\S\ref{sec:slack}) & Realized efficiency factors into five ratios, each $\le1$. & \textbf{Proved} (Lean~4); empirical content in companion \\
+\textbf{IIa} (\S\ref{sec:chart}) & Assumption~A3 (full $O(d)$ symmetry) $\Rightarrow M=\Hk$; diagnostic symmetry breaking. & \textbf{Proved} (Schur); A3 \emph{asserted} \\
+\textbf{IIb} (\S\ref{sec:IIb}) & Exact saturation with bounded tax forces a tree at scale $\eps$ (Theorem~\ref{thm:rigid}); variational selection of boundary. Does nature saturate? & Rigidity \textbf{proved}; saturation \textbf{open} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\medskip
+\noindent\textbf{Formal verification and relation to companion papers.}\label{sec:lean}
+Every theorem tagged [\textsc{Lean}: \texttt{name}] is machine-checked in Lean~4 against Mathlib using strictly the standard axioms (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), with zero \texttt{sorry} outside statement-only challenge files; the full inventory is documented in the companion mathematical note \cite{fennfennnote}. The empirical companion, \emph{Evolution as Active Geometry} \cite{fennfenn2026ii}, imports exactly five objects from this paper---the min-form bound, the four-rung ladder, the five-factor audit, the four-point bridge, and the finite-tape window/corridor---and feeds no empirical premise back here. Continuity with the superseded Version~2 preprint (Zenodo record \href{https://zenodo.org/records/21383132}{21383132}, under concept DOI \href{https://doi.org/10.5281/zenodo.19381557}{10.5281/zenodo.19381557}) is summarized in Appendix~\ref{app:continuity}.
+
+\subsection{Relation to existing work}\label{sec:related}
+
+The pairing of trees with negatively curved hosts has a rich literature; it is worth isolating which question is already settled and which one this paper opens.
+
+\emph{Embedding results.} Sarkar embeds any finite weighted tree in the hyperbolic plane with edge weights realized exactly and distortion below $1+\eps$ \cite{sarkar2011}. Bonk and Schramm embed any Gromov hyperbolic space of bounded growth roughly isometrically into $\mathbb H^n$ \cite{bonkschramm2000}. Buyalo and Schroeder embed every Gromov hyperbolic group quasi-isometrically into a finite product of binary trees with a sharp factor count \cite{buyaloschroeder2005,buyaloschroeder2007}. These settle \emph{whether} an object embeds, at what distortion, into how many factors. Our question is different in kind: fixing a working resolution $\eps$ and a radial budget $d(o,f(v))\le c\,\tau(v)+A_0$ converts embeddability into a \emph{rate} problem---the supremum of exponential growth rates over admissible codes, rather than the distortion of any single tree. Neither determines the other, because a low-distortion embedding of one fixed tree may consume arbitrary radius. Kolmogorov--Tikhomirov $\eps$-capacity is the block case without a clock; the radial budget and generative clock turn counting into a coding capacity.
+
+\emph{Critical exponents.} The lower bound in $\Hk$ belongs to the Patterson--Sullivan tradition, where a cocompact lattice's critical exponent equals ambient volume entropy and, for geometrically finite Kleinian groups, limit-set Hausdorff dimension \cite{patterson1976,sullivan1979,bishopjones1997}. We require a sharper object: a free sub-semigroup with $\eps$-separated orbit whose critical exponent approaches ambient volume entropy, which is supplied by Skenderi's construction \cite{skenderi2026}. Earlier constructions by Tessera \cite{tessera2008} and Kerr \cite{kerr2022} yield positivity of relational capacity in broad homogeneous classes; exact equality is established here for the rank-one hyperbolic host.
+
+\emph{Terminology.} Throughout, \emph{capacity} denotes an exponential growth rate of an admissible code (never capacity dimension \cite{buyaloschroeder2005}), \emph{host} denotes the ambient metric space $(M,d,o)$, and \emph{clock} denotes the path-length metric $\tau$ of an edge-weighted tree.
+
+% =====================================================================
+\section{The limit and the admissibility ladder}\label{sec:limit}
+% =====================================================================
+
+\subsection{Definitions}
+
+\begin{definition}[Retained-history growth]
+Let $\mathcal H_R$ be the histories retained through generative depth $R$, with $\mathcal H_R\subseteq\mathcal H_{R+1}$, and $N(R):=|\mathcal H_R|$. The retained-history growth rate is
+\[
+\beta:=\limsup_{R\to\infty}\frac{\log N(R)}{R}\qquad\text{(nats per generative step).}
+\]
+\end{definition}
+
+The word \emph{retained} is load-bearing: a process that overwrites its past so that $\mathcal H_R$ stays bounded has $\beta=0$ regardless of instantaneous churn. The effective bit rate $\heff:=\beta/\ln2$ is a unit conversion, not a physical hypothesis; an empirical Shannon entropy estimator tracks $\heff$ only when a coding or typical-set argument ties it to retained distinguishable histories.
+
+\begin{definition}[Faithful representation at finite radial rate]
+For a pointed metric space $(M,d,o)$, a family $f_R:\mathcal H_R\to M$ is \emph{$\eps$-faithful at finite radial rate} when (1) $f_R$ is injective; (2) $d(f_R(x),f_R(y))\ge\eps$ for distinct $x,y$; (3) $f_R(\mathcal H_R)\subseteq B(o,r(R))$; and (4) $c:=\limsup_R r(R)/R<\infty$.
+\end{definition}
+
+The conversion factor $c$ carries units of geometric length per generative step; setting $c=1$ (the \emph{process-time gauge}) is a coordinate convention, not a theorem, and $c$ cannot be dropped when comparing curvatures across different radial rulers.
+
+\begin{definition}[Packing entropy]
+With $P(B(o,\rho),\eps)$ the supremum cardinality of an $\eps$-separated subset of $B(o,\rho)$,
+\[
+\hpack(M,o;\eps):=\limsup_{\rho\to\infty}\frac{\log P(B(o,\rho),\eps)}{\rho}.
+\]
+\end{definition}
+
+Because $\hpack$ requires only a metric, it applies seamlessly to trees, graphs, statistical manifolds, learned representations, and Riemannian manifolds alike. On a complete Riemannian manifold with uniform positive-lower and finite-upper volume bounds on fixed-radius balls, $\hpack$ coincides with volume entropy $\hvol$ at exponential order.
+
+\paragraph{The room's five classical names.}
+The single invariant $\hpack$ appears across mathematics under five classical names, each under stronger hypotheses: \emph{volume entropy} $\hvol$ in bounded-geometry Riemannian manifolds; \emph{topological entropy} of the geodesic flow on closed negatively curved manifolds (Manning \cite{manning1979}); the \emph{critical exponent} $\delta(\Gamma)$ of the Poincar\'e series for cocompact lattices \cite{patterson1976,sullivan1979}; the \emph{Hausdorff dimension of the limit set} for geometrically finite Kleinian groups \cite{bishopjones1997}; and \emph{Liouville entropy}, which lies strictly below topological entropy except on locally symmetric metrics where known (Katok \cite{katok1982}). Theorem~\ref{thm:bound} requires none of those hypotheses. Read through Manning's name, it states simply that a lineage cannot branch faster than its medium's geodesics diverge.
+
+\subsection{The ceiling, its exact block converse, and the min form}\label{sec:minform}
+
+\begin{theorem}[Addressability bound]\label{thm:bound}
+If a process of rate $\beta$ admits an $\eps$-faithful representation at finite radial rate $0<c<\infty$ in a host of finite packing entropy $\hpack$, with $r(R)\to\infty$, then $\beta\le c\,\hpack$.
+\end{theorem}
+
+\begin{proof}
+Faithfulness yields $N(R)\le P(B(o,r(R)),\eps)$. For every $\delta>0$, eventually $r(R)\le(c+\delta)R$, so monotonicity gives $P(B(o,r(R)),\eps)\le P(B(o,(c+\delta)R),\eps)$. Finiteness of the limsup gives $\log P(B(o,\rho),\eps)\le(\hpack+\delta)\rho$ at large radii. Dividing by $R$, taking $\limsup_R$, and letting $\delta\downarrow0$ yields $\beta\le c\,\hpack$.
+\end{proof}\cert{convergent\_rate\_addressability\_limit}
+
+\begin{definition}[Block address capacity]
+Set $A_{\mathrm{block}}(\rho,\eps):=\max\{|C|:C\subseteq B(o,\rho),\ d(x,y)\ge\eps\ \forall x\ne y\}$ and $\Cblock(c,\eps):=\limsup_R R^{-1}\log A_{\mathrm{block}}(cR,\eps)$.
+\end{definition}
+
+\begin{theorem}[Exact block-addressability identity]\label{thm:block}
+In every proper metric space $(M,d,o)$, closed balls are compact, so $A_{\mathrm{block}}(\rho,\eps)=P(B(o,\rho),\eps)$ for all $\rho,\eps$, and consequently $\Cblock(c,\eps)=c\,\hpack(M,o;\eps)$.
+\end{theorem}
+
+\begin{proof}
+Compactness of closed balls makes the packing supremum an attained maximum; sampling the monotone function $\rho\mapsto\log P(B(o,\rho),\eps)$ along linearly spaced radii $\rho=cR$ preserves its radial limsup.
+\end{proof}
+
+Tightness separates a capacity from a loose bound: nothing exceeds $c\,\hpack$ and block codes attain it in every proper space without tree, curvature, or stationarity assumptions.
+
+\begin{corollary}[Polynomial-growth exclusion; the trichotomy]\label{cor:poly}
+If $\beta>0$ and $c<\infty$, then $\hpack>0$: no host of polynomial packing growth can faithfully represent retained exponential novelty at finite radial rate.
+\end{corollary}
+
+In plain language: \emph{remembering while creating requires an exponential-growth host}---on pain of either unbounded radial blow-up or forgetting. Positive packing entropy does not by itself force negative curvature; hyperbolic space becomes canonical only under the isotropy convention of \S\ref{sec:chart}.
+
+At any single finite depth $\tau$, measurements see a count rather than an asymptotic limit.
+
+\begin{theorem}[Min form]\label{thm:minform}
+Let $S_\tau$ be the histories at depth $\tau$, $x:S_\tau\to M$ their images, $R_\tau:=x(S_\tau)$, and $A_\tau\supseteq R_\tau$ any region of the host. Let $D_\eps(R_\tau)$ be the number of single-linkage $\eps$-clusters of $R_\tau$ (equivalence classes of the transitive closure of $d\le\eps$), the number of histories distinguished by a reader of resolution $\eps$. Then
+\[
+D_\eps(R_\tau)\ \le\ \min\bigl(|S_\tau|,\,P(R_\tau,\eps)\bigr)\ \le\ \min\bigl(|S_\tau|,\,P(A_\tau,\eps)\bigr).
+\]
+If $|S_\tau|\le e^{\beta\tau}$, $R_\tau\subseteq B(o,c\tau)$, and $\log P(B(o,r),\eps)\le\hpack(\eps)\,r+o(r)$, then $\tau^{-1}\log D_\eps(R_\tau)\le\min(\beta,\,c\,\hpack(\eps))+o(1)$.
+\end{theorem}
+
+\begin{proof}
+Pick one representative per single-linkage cluster. Representatives from distinct clusters sit at distance $>\eps$, else they would be linked; hence they form an $\eps$-separated subset of $R_\tau$, giving $D_\eps(R_\tau)\le P(R_\tau,\eps)$. Monotonicity of $P$ in the set gives the second inequality, while $D_\eps\le|S_\tau|$ is immediate. Taking logarithms yields the rate form.
+\end{proof}\cert{distinguishable\_le\_min}
+
+Because the middle term $P(R_\tau,\eps)$ counts distinguishable \emph{states}, correlations among histories are priced in automatically without any independence assumption. The filling fraction $\varphi_\eps(\tau):=D_\eps(R_\tau)/\min(|S_\tau|,P(A_\tau,\eps))\in[0,1]$ is the finite-depth form of the audit efficiency $\eta$ in \S\ref{sec:slack}.
+
+\begin{remark}[Buying room: dimension versus curvature]\label{rem:dimcurv}
+At finite depth $\tau$ with $|S_\tau|=e^{\beta\tau}$, Theorem~\ref{thm:minform} exposes two distinct ways to purchase exponential packing room. In a flat Euclidean ball $B_{\mathbb R^d}(0,R)$, elementary volume comparison gives $\log P(B_{\mathbb R^d}(0,R),\eps)\le d\log(1+2R/\eps)$, so maintaining $\eps$-separated states inside radius $R$ forces ambient dimension $d\ge\beta\tau/\log(1+2R/\eps)$---dimension must scale linearly with historical depth (extensive hardware cost). By contrast, a constant-curvature hyperbolic host $\Hk$ achieves $\log P(B(o,c\tau),\eps)\asymp(n-1)\sqrt\kappa\,c\tau$ in fixed small dimension $n\ge2$.
+\end{remark}
+
+\subsection{The four-rung admissibility ladder}\label{sec:ladder}
+
+Block codes settle only the weakest demand: keeping terminal endpoints distinct. Stronger senses of ``representing a hierarchy'' form an ordered ladder of obligations $\mathcal A$, each inducing $C_{\mathcal A}\le\Cblock$:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \textbf{Block:} terminal histories are $\eps$-separated inside the radial budget.
+\item \textbf{Persistent:} a single nested address family retains prior histories without moving them (\texttt{Stable}~$0$).
+\item \textbf{Causal:} parent-to-child transitions obey a per-step motion bound $m$ (the \emph{upper} Lipschitz half).
+\item \textbf{Relational:} the code preserves the source's pairwise metric up to distortion $(D,K)$---a uniform quasi-isometric embedding, imposing the \emph{lower} coarse bound $D^{-1}d_S(u,v)-K\le d_M(\mathrm{addr}\,u,\mathrm{addr}\,v)$.
+\end{enumerate}
+
+Keeping the source family $\mathfrak S$ and the code obligation $\mathcal A$ distinct yields the \emph{Structured Addressability Limit}:
+\[
+\beta\ \le\ C_{\mathfrak S,\mathcal A}(c)\ \le\ C_{\mathfrak S,\mathrm{block}}(c)\ =\ c\,\hpack.
+\]
+Two source finiteness conditions must never be conflated. \emph{Clock-ULF} (\texttt{Source.ULF}) bounds census growth, $|\sigma(R{+}1)|\le K\,|\sigma(R)|$. \emph{Metric-ULF} (\texttt{Source.MetricULF}) bounds balls of the source metric uniformly, $|\{v\in\sigma(R):d_S(u,v)\le t\}|\le f(t)$ (bounded valence for trees). A binary tree satisfies both; a star with $2^R$ leaves satisfies only the first. The entire mathematical content of the ladder lies in when the middle inequality is strict.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p1_fig1_ladder_balloon.pdf}
+\caption{\textbf{Names versus paths, and the scale gap that separates them.} \emph{A.} The four-rung admissibility ladder over bounded-valence (metric-ULF) sources. On the balloon host $B$, neither permanent nesting (rung~2) nor bounded parent-to-child velocity (rung~3) incurs any capacity tax; capacity collapses from $\log2$ to $0$ exclusively when the lower relational inequality $D^{-1}d_S-K\le d_M$ is imposed (Theorem~\ref{thm:causal}). In constant-curvature hyperbolic space $\Hk$, all four rungs reunite at $c(n-1)\sqrt\kappa$ with zero tax (Theorem~\ref{thm:relational}). \emph{B.} The balloon host $B$: at fine scale $\eps=1$, all $2^i$ leaves of $\mathsf{hub}(i)$ are separated by distance $2$ ($\hpack(B;1)=\log2$); at coarse scale $\eps'=2$, every star collapses to a single point ($\hpack(B;2)=0$).}
+\label{fig:ladder_balloon}
+\end{figure}
+
+\begin{theorem}[The persistent rung]\label{thm:persistent}
+Let $M$ be proper, $\eps>0$, $c>0$, and let the packing rates at resolutions $\eps$ and $2\eps$ converge. Then
+\[
+c\,\hpack(2\eps)\ \le\ C_{\mathrm{pers}}(\eps)\ \le\ \Cblock(\eps)\ =\ c\,\hpack(\eps).
+\]
+If moreover every ball of radius $2\eps$ packs at most $N_0$ points at resolution $\eps$ uniformly in the centre (bounded geometry at this pair of scales), then $\hpack(2\eps)=\hpack(\eps)$ and $C_{\mathrm{pers}}(\eps)=\Cblock(\eps)=c\,\hpack$: block capacity is achieved by a single nested family of immovable addresses.
+\end{theorem}
+
+\begin{proof}
+Construct $A_0\subseteq A_1\subseteq\cdots$ of $\eps$-separated sets with $A_R\subseteq B(o,cR)$ by adjoining to $A_R$ a maximal $\eps$-separated subset of $B(o,c(R{+}1))\setminus\bigcup_{x\in A_R}B(x,\eps)$. Each $A_R$ is $\eps$-separated, nested in $A_{R+1}$, and $\eps$-covers $B(o,cR)$, so $|A_R|\ge P(B(o,cR),2\eps)$ (any $2\eps$-separated set injects into an $\eps$-cover by nearest points). Thinning $A_R$ inductively to nested censuses of exact size $P(B(o,cR),2\eps)$ produces a persistent code growing at rate $c\,\hpack(2\eps)$. The upper bound is Theorem~\ref{thm:bound}; the bounded-geometry clause follows from Theorem~\ref{thm:scaleinv}.
+\end{proof}\cert{capacity\_stable\_eq\_packing\_of\_boundedGeometry}
+
+Rung~3 (causality) supplies the upper Lipschitz half of relational preservation; on the balloon host of \S\ref{sec:balloon}, neither persistence nor causality costs a single bit of capacity.
+
+\begin{theorem}[The causal rung and sharp four-rung separation]\label{thm:causal}
+\emph{(i)} On a parent-closed binary tree source, every \texttt{Causal} code with step bound $m\ge0$ obeys the upper Lipschitz bound $d_M(\mathrm{addr}_R u,\mathrm{addr}_R v)\le m\,d_S(u,v)$ with zero additive constant (\texttt{causal\_upper\_lipschitz}), and when the root maps to $o$, automatically satisfies the radial budget $d_M(o,\mathrm{addr}_R w)\le m\,|w|$. \emph{(ii)} On the balloon $B$ at $\eps=c=1$, the retentive binary tree (words of length $\le R$, which is retentive, parent-closed, clock-ULF, and metric-ULF with ball bound $(2t+1)2^t$) admits a permanent, causal code ($w\mapsto\mathsf{leaf}(|w|,\mathrm{val}(w))$, step bound~$3$) of growth $\log2$. Hence over metric-ULF sources, for every lawful distortion,
+\[
+\Crel(B)\;=\;0\;<\;\log2\;=\;C_{\mathrm{Stable}\,0\,\wedge\,\mathrm{Causal}\,3}(B)\;=\;C_{\mathrm{caus}}(B)\;=\;C_{\mathrm{pers}}(B)\;=\;\Cblock(B).
+\]
+\end{theorem}
+
+\begin{proof}
+Part~(i) sums the step bound along parent edges from $u$ and $v$ to their longest common prefix via the triangle inequality. For~(ii), words of distinct lengths sit on distinct hubs at distance $|i-j|+2\ge3>1$, words of equal length share a hub at distance $2>1$, every word of length $\le R$ sits inside radius $R+1$, the address depends only on $w$ (\texttt{Stable}~$0$), and every child sits on an adjacent hub to its prefix parent at distance $1+2=3$ (\texttt{Causal}~$3$). Combining with Corollary~\ref{thm:sepcap} gives the chain.
+\end{proof}\cert{balloon\_four\_rung\_separation}
+
+The moral is surgical: where the ladder levies a capacity tax on the balloon, it levies it \emph{exclusively} at the lower relational inequality $D^{-1}d_S(u,v)-K\le d_M(\mathrm{addr}\,u,\mathrm{addr}\,v)$---the single inequality running through both this paper and its empirical companion.
+
+% =====================================================================
+\section{Addresses without genealogy: the scale gap and rigidity}\label{sec:balloon}
+% =====================================================================
+
+Packing entropy settles addressing completely and genealogy not at all because of scale: block capacity reads packing entropy at the reader's working scale $\eps$, whereas a relational code over bounded-valence sources is held to packing entropy at \emph{every} scale $\eps'>0$.
+
+\begin{theorem}[Coarse packing converse]\label{thm:coarse}
+Let $M$ be proper, $\sigma$ metric-ULF with ball bound $f$, and $\kappa$ a code satisfying Base at resolution $\eps$ and the relational obligation at distortion $(D,K)$. Then for every $\eps'>0$ and depth $R$,
+\[
+|\sigma(R)|\;\le\;f\bigl(\lceil D(2\eps'+K)\rceil\bigr)\cdot P\bigl(\bar B(o,r(R)),\eps'\bigr),
+\]
+and consequently, over metric-ULF sources,
+\[
+\Crel(M;c,\eps)\;\le\;c\inf_{\eps'>0}\hpack(M,o;\eps').
+\]
+\end{theorem}
+
+\begin{proof}
+A maximal $\eps'$-separated subset $Y\subseteq\bar B(o,r(R))$ is an $\eps'$-cover of size $P(\bar B(o,r(R)),\eps')$. Assign each history to a point of $Y$ within $\eps'$ of its address. Any two histories assigned to the same point have addresses within $2\eps'$, hence by the lower relational bound lie within source distance $D(2\eps'+K)$; metric-ULF caps each fibre at $f(\lceil D(2\eps'+K)\rceil)$. Taking logarithms and dividing by $R$ sends the constant fibre factor to zero.
+\end{proof}\cert{coarse\_packing\_converse}
+
+\begin{theorem}[Bounded geometry closes the scale gap]\label{thm:scaleinv}
+Let $M$ be proper and $0<\eps\le\eps'$. If every ball of radius $\eps'$ packs at most $N_0$ points at resolution $\eps$, uniformly in the centre, then $P(\bar B(o,\rho),\eps')\le P(\bar B(o,\rho),\eps)\le N_0\,P(\bar B(o,\rho),\eps')$ for all $\rho\ge0$, so the packing rates at $\eps$ and $\eps'$ agree.
+\end{theorem}\cert{packingRate\_scale\_invariant}
+
+The infimum $\inf_{\eps'>0}\hpack(M,o;\eps')$ is the coarse growth rate of $M$, a quasi-isometry invariant. The gap between addressing and genealogy can therefore open only in hosts lacking bounded geometry: spaces whose exponential room is fine-scale dust that vanishes under coarse-graining. Here is the minimal example (Figure~\ref{fig:ladder_balloon}B).
+
+\begin{definition}[Balloon host]
+Let $B$ consist of hubs $\mathsf{hub}(i)$ ($i\in\mathbb N$) and leaves $\mathsf{leaf}(i,a)$ ($a\in\mathbb Z/2^i$), with $d(\mathsf{hub}\,i,\mathsf{hub}\,j)=|i-j|$, $d(\mathsf{hub}\,i,\mathsf{leaf}(j,b))=|i-j|+1$, and $d(\mathsf{leaf}(i,a),\mathsf{leaf}(j,b))$ equal to $0$ if $(i,a)=(j,b)$, $2$ if $i=j$ and $a\ne b$, and $|i-j|+2$ otherwise.
+\end{definition}
+
+Closed balls in $B$ are finite, so $B$ is proper; $\hpack(B,\mathsf{hub}\,0;\eps)=\log2$ for $\eps\le1$, whereas $\hpack(B;\eps')=0$ for $\eps'\ge2$ because every star collapses to a single point above scale~$2$ \cert{balloon\_coarse\_entropy\_zero}. Unbounded hub degree breaks bounded geometry and opens the scale gap.
+
+\begin{corollary}[Strict block--relational separation]\label{thm:sep}\label{thm:sepcap}
+Let $\sigma_2$ be the rooted binary tree with unit-edge clock (metric-ULF with $f(t)=2^t$, growth $\log2$). \emph{(i)} At $\eps=c=1$, rate $\log2$ is achievable for $\sigma_2$ in $B$ at the block rung and, for every lawful distortion, not at the relational rung. \emph{(ii)} Over all metric-ULF sources, no source of positive growth is relationally representable in $B$; hence at $\eps=c=1$,
+\[
+\Crel(B)\;=\;0\;<\;\log2\;=\;\Cblock(B).
+\]
+\end{corollary}
+
+\begin{proof}
+For the block rung, send $\{0,1\}^R$ injectively onto the leaves of $\mathsf{hub}(R)$ (distance $2\ge\eps$ inside radius $R+1$). For the relational rung, apply Theorem~\ref{thm:coarse} at $\eps'=2$: $\beta\le c\,\hpack(B;2)=0$ for every metric-ULF source, while the single-history source achieves $0$. Only the lower side of the relational inequality is used.
+\end{proof}\cert{balloon\_capacity\_strict}
+
+\begin{remark}[What the balloon actually is]\label{rem:balloon}
+Corollary~\ref{thm:sepcap} does not extend to clock-ULF sources: $B$ is itself a tree metric (a star phylogeny after an explosive radiation), so its own leaf census is clock-ULF (not metric-ULF) and embeds isometrically at growth $\log2$. The balloon is not room without genealogy; it is room dedicated to a single star genealogy, incapable of carrying any bounded-valence descent.
+\end{remark}
+
+Remarkably, dropping bounded valence collapses the capacity gap in \emph{every} proper metric space.
+
+\begin{theorem}[Clock-ULF universality]\label{thm:clockuniv}
+Let $M$ be proper, $\eps>0$, $c>0$, with convergent $\hpack>0$.
+\emph{(i) Unconditional isometry universality:} thinning optimal $\eps$-packings yields exact $(1,0)$-isometric clock-ULF sources of every growth $\beta<c\,\hpack$, so $C_{\mathrm{clock\text{-}ULF},\,\mathrm{Rel}(1,0)}(c)=c\,\hpack=\Cblock(c)$.
+\emph{(ii) Tree-metric universality via Metric Ramsey:} every finite ultrametric satisfies Buneman's four-point condition (\texttt{fourPoint\_of\_ultrametric}) and is a tree metric. By the Metric Ramsey theorem \cite{blmn2005,mendelnaor2007}, for every $\eta\in(0,1)$ there exists $D(\eta)\ge1$ such that every finite metric space $X$ contains $Y\subseteq X$ with $|Y|\ge|X|^{1-\eta}$ that is $D(\eta)$-bi-Lipschitz to an ultrametric. Applying this to optimal $\eps$-packings of $\bar B(o,cR)$ yields, for every $\beta<(1-\eta)c\,\hpack$, a clock-ULF ultrametric tree source of growth $\beta$ that is $\mathrm{Relational}(D(\eta),0)$-representable at rate $c$. Hence, in every proper host,
+\[
+\sup_{D\ge1}\,C_{\mathrm{clock\text{-}ULF\ trees},\,\mathrm{Rel}(D,0)}(M;c,\eps)\;=\;c\,\hpack\;=\;\Cblock(M;c,\eps).
+\]
+\end{theorem}\cert{clock\_ulf\_tree\_universality}
+
+Bounded valence (\emph{metric-ULF}) is therefore not a technical convenience in Theorem~\ref{thm:coarse}: it is the exact phase boundary between universal Ramsey tree embeddability and genuine geometric obstruction.
+
+\begin{question}[Fixed-distortion and retentive clock-ULF tree separation]\label{q:sep}
+Two sharper questions remain open over unbounded-valence trees: \emph{(a)} if distortion $D\ge1$ is fixed \emph{before} taking the supremum, does a proper host of positive packing entropy (such as high-girth expanders) strictly separate $C_{\mathrm{clock\text{-}ULF\ trees},\,\mathrm{Rel}(D,0)}<c\,\hpack$? \emph{(b)} If the tree source must also be retentive ($\sigma(R)\subseteq\sigma(R{+}1)$ inside one nested tree metric), can a capacity gap reopen?
+\end{question}
+
+\begin{remark}[One obstruction, one route, and Manning's inequality]\label{rem:twogaps}
+Bounded geometry removes the scale-gap obstruction (Theorem~\ref{thm:scaleinv}) and leaves achievability as the constructive half. Gromov hyperbolicity with bounded growth provides one route (via Bonk--Schramm \cite{bonkschramm2000} and Theorem~\ref{thm:relational}), not a unique necessity: a regular tree times a line is not Gromov hyperbolic yet embeds the binary tree at full rate, and conjugate points do not obstruct quasi-isometric capacity. Manning's inequality ($\hvol\le h_{\mathrm{top}}$, equal in nonpositive curvature \cite{manning1979}) gives Theorem~\ref{thm:relational} a dynamical face inside $\Hk$, without entering the coarse capacity classification.
+\end{remark}
+
+Exact saturation at finite depth produces the cleanest rigidity theorem of the coarse theory.
+
+\begin{theorem}[Rigidity of exact saturation]\label{thm:rigid}
+Let $X=x(V_{\le\tau})$ be the image of a tree $T_{\le\tau}$ in a host $M$, and $A\supseteq X$. Suppose (i) $X$ is a maximal $\eps$-separated subset of $A$, attaining $|X|=P(A,\eps)$; and (ii) the code has bounded relational tax: $D^{-1}d_T(u,v)-K\le d(x_u,x_v)\le D\,d_T(u,v)+K$. Then $A$ is quasi-isometric to $T_{\le\tau}$: the nearest-point projection $\pi:A\to V_{\le\tau}$ with $d(a,x_{\pi a})\le\eps$ is surjective and obeys
+\[
+D^{-1}d(a,b)-K-2\eps\ \le\ d_T(\pi a,\pi b)\ \le\ D\,d(a,b)+K+2\eps.
+\]
+If moreover $A$ is a geodesic space, then $A$ is $\delta$-hyperbolic with $\delta$ depending only on $(D,K,\eps)$.
+\end{theorem}
+
+\begin{proof}
+Maximality makes $X$ an $\eps$-net in $A$, yielding $\pi$ with $\pi(x_v)=v$ (surjective). The triangle inequality places $d(x_{\pi a},x_{\pi b})$ within $2\eps$ of $d(a,b)$; applying~(ii) yields the quasi-isometry. Trees are $0$-hyperbolic, and Gromov hyperbolicity of geodesic spaces is a quasi-isometry invariant \cite{gromov1987}.
+\end{proof}\cert{Rigidity.quasiIsometric\_of\_net}
+
+In words: a lineage that fills its room exactly with bounded relational tax forces the room to have tree geometry at the working resolution. Holding packing entropy fixed is essential; without it, every finite tree embeds isometrically into $\ell_1$ or $\ell_\infty^n$ by spending dimension instead of curvature.
+
+% =====================================================================
+\section{Finite tapes, the random writer's window, and the Addressability Corridor}\label{sec:window}
+% =====================================================================
+
+A finite register of $L$ coordinates has bounded diameter, so its asymptotic radial rate is $c=0$ and the finite-depth min form (Theorem~\ref{thm:minform}) governs instead. Ask how long a \emph{random} writer on $L$ independent coordinates with second-eigenvalue forgetting rate $\rho$ continues to honour the one inequality---distant histories stay distant in the record. On any $q$-ary symmetric channel with contrast $\gamma_q=(q-1)/q$, or any standardized continuous Ornstein--Uhlenbeck register ($\gamma=1$), the scaling laws below are invariant to $\gamma$; we state the explicit Lean-certified constants for the canonical four-letter benchmark ($\gamma_4=\tfrac34$).
+
+\begin{proposition}[Identity edge; one-sided]\label{prop:identity}
+Let $p(\rho,\ell)=\tfrac14+\tfrac34e^{-\rho\ell}$ be the agreement probability of two letters separated by path duration $\ell$. On $L\ge\log(N/\delta)/(-\log p)$ sites, $N$ sister pairs at duration $\ell$ are all mutually distinct with probability at least $1-\delta$ \cert{identified\_of\_sites}; if clock rate $\rho_1$ achieves this, so does every $\rho_2\ge\rho_1$ \cert{identified\_mono}. Identity costs $O(\log N)$ sites and never fails from speed.
+\end{proposition}
+
+\begin{theorem}[Genealogy edges; the window]\label{thm:window}
+Let a four-point distance reader on $L$ sites test a split at depth $t$ with internal branch $\tau$, succeeding when expected per-site contrast times $\sqrt L$ clears a threshold $\kappa>0$: $\kappa\le\sqrt L\cdot\tfrac34e^{-2\rho t}(1-e^{-\rho\tau})$. Then
+\[
+\frac{-\log\bigl(1-\tfrac{4\kappa}{3\sqrt L}\bigr)}{\tau}\;\le\;\rho\;\le\;\frac{\log\bigl(\tfrac{3\sqrt L}{4\kappa}\bigr)}{2t}
+\]
+\cert{window}. Equivalently, readable depth at uniform rate $\rho$ obeys $t\le\log(3\sqrt L/4\kappa)/(2\rho)$ \cert{readable\_depth\_le}, logarithmic in tape length. The lower edge is the internal branch going unwritten \cert{readable\_branch\_lower}; the upper edge is deep-contrast saturation. Both are the lower relational inequality at two depths. The Kesten--Stigum line $b\lambda^2=1\iff\beta=2\rho$ \cert{kestenStigum\_iff\_rate} governs linear and census readers across all $q$ and Gaussian registers, and is exact for optimal reconstruction on binary and Gaussian channels (while optimal nonlinear decoders on symmetric channels with $q\ge5$ can reconstruct strictly below $\beta=2\rho$ \cite{mossel2001}); it is carried here as a named hypothesis (\texttt{ReconstructionThreshold}).
+\end{theorem}
+
+Notice the opposing dependence on register size $L$ already built into the symmetric channel: preserving an \emph{exact} $L$-coordinate configuration across duration $\ell$ decays multiplicatively as $p(\rho,\ell)^L$ (degraded by larger $L$), whereas recovering a past split aggregates Fisher contrast additively across coordinates (improved by larger $L$). When coordinate rates vary as $\mathrm{Gamma}(a)$ ($a>0$), the slow rate tail replaces $\ln L$ by a power of $L$ whose exponent depends strictly on the reader: $L^{1/(2(a+1))}$ for an unweighted mismatch reader versus $L^{1/(a+2)}$ for a rate-weighted reader, strictly ordered for every $a>0$ and both collapsing to $0$ as $a\to\infty$ \cert{RateTail.unweightedExp\_lt\_weightedExp} (Figure~\ref{fig:window_ratetail}). For a census reader averaging $N(\tau)=e^{\beta\tau}$ leaves at central-limit resolution $\eps/\sqrt{N(\tau)}$, the signal-to-resolution ratio $\eps^{-1}e^{(\beta-2\rho)\tau/2}$ reduces the Kesten--Stigum threshold directly to the min form.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p1_fig3_window_ratetail.pdf}
+\caption{\textbf{The random writer's window and Gamma rate-tail scaling.} \emph{A.} Expected four-point split contrast versus site clock $\rho$ at fixed tape length $L=16{,}384$, depth $t=0.55$, and internal branch $\tau=0.25$: ancestry is readable only inside the shaded window between the unwritten-branch lower edge and deep-saturation upper edge (Theorem~\ref{thm:window}). \emph{B.} Under a $\mathrm{Gamma}(a)$ site-rate spectrum, readable depth $t^*(L)$ shifts from $\ln L$ (uniform rates, $a=\infty$) to a reader-dependent power law $L^{1/(2(a+1))}<L^{1/(a+2)}$; solid/dashed curves are exact parameter-free finite-$L$ predictions, overlaid with pre-registered simulation checkpoints (PREREG22, \cite{fennfenn2026ii}).}
+\label{fig:window_ratetail}
+\end{figure}
+
+\subsection{The Addressability Corridor}\label{sec:corridor}
+
+Putting Theorem~\ref{thm:bound} (the geometric packing wall) beside Kesten--Stigum erasure (the stochastic timing wall) closes the phase structure of any branching historical medium into one two-sided feasibility region (Figure~\ref{fig:corridor}).
+
+\begin{corollary}[The Addressability Corridor and three-phase trichotomy]\label{cor:corridor}
+Let a branching process of rate $\beta$ and channel forgetting rate $\rho\ge0$ operate in a host $M$ of admissible capacity $C_{\mathcal A}(M,c)\le c\,\hpack(M)$ at realized audit efficiency $\eta\in(0,1]$. Deep genealogy stays both un-erased and uncrowded only inside the \emph{Addressability Corridor}
+\[
+2\rho\;<\;\beta\;\le\;\eta\,C_{\mathcal A}(M,c)\;\le\;c\,\hpack(M),
+\]
+which is nonempty if and only if $2\rho<\eta\,C_{\mathcal A}(M,c)$ \cert{RateTail.corridor\_nonempty\_iff} and shrinks strictly inside the ideal corridor whenever $\eta\le1$ \cert{RateTail.realized\_corridor\_subset}. Every operating point $(\rho,\beta)$ falls into exactly one of three regimes \cert{RateTail.phase\_trichotomy}: \emph{stochastic amnesia} ($\beta\le2\rho$), the \emph{active corridor} ($2\rho<\beta\le\eta C_{\mathcal A}$), or \emph{geometric crowding} ($\beta>\eta C_{\mathcal A}$). In any zero-capacity (e.g.\ Euclidean) host, the corridor is empty for every $\rho\ge0$ \cert{RateTail.corridor\_empty\_of\_zero\_capacity}; in $\Hk$ ($n\ge2$, $c>0$), nonemptiness forces the hyperbolic curvature--forgetting floor
+\[
+\sqrt{\kappa}\;>\;\frac{2\rho}{c(n-1)}
+\]
+\cert{RateTail.hyperbolic\_curvature\_floor}.
+\end{corollary}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p1_fig2_corridor.pdf}
+\caption{\textbf{The Addressability Corridor phase diagram (Corollary~\ref{cor:corridor}).} \emph{A.} The $(\rho,\beta)$ phase plane partitions all branching historical media into three exact regimes: stochastic amnesia ($\beta\le2\rho$), the active corridor ($2\rho<\beta\le C_{\mathcal A}$, narrowed to $\eta C_{\mathcal A}$ by finite audit efficiency), and geometric crowding ($\beta>C_{\mathcal A}$), closing at $\rho_{\max}=C_{\mathcal A}/2$. \emph{B.} In constant-curvature hyperbolic space $\Hk$, keeping the corridor open against forgetting rate $\rho$ forces $\sqrt\kappa>2\rho/(c(n-1))$; flat Euclidean space ($\kappa=0$) lies permanently in the unaddressable region for every $\rho>0$.}
+\label{fig:corridor}
+\end{figure}
+
+% =====================================================================
+\section{Closing the gap: the hyperbolic host and the five-factor audit}\label{sec:relational}
+% =====================================================================
+
+\emph{Theorem~\ref{thm:relational} below is host-specific, not Layer-I universal.} Real hyperbolic space closes the gap opened by the balloon with zero exponential tax.
+
+\subsection{The four-point bridge}\label{sec:classifier}
+For any four points, form $S_1=d(a,b)+d(c,d)$, $S_2=d(a,c)+d(b,d)$, and $S_3=d(a,d)+d(b,c)$. A finite metric is an additive weighted-tree metric if and only if the two largest of $S_1,S_2,S_3$ coincide on every quartet \cite{buneman1971}; in geodesic spaces, $0$-hyperbolicity is the $\mathbb R$-tree condition \cite{gromov1987}. Quartet defect $\delta$ tests tree-likeness and fixes neither curvature magnitude nor growth class. One structural floor follows immediately: a genuinely branching tree cannot embed isometrically into a one-dimensional connected manifold, so $n=2$ is the minimal smooth hyperbolic ambient dimension for low-distortion branching trees---a topological floor, not a fitted parameter.
+
+\subsection{The hyperbolic equality}
+
+\begin{proposition}[Finite-depth obstruction]\label{prop:finitedepth}
+Fix $\eps>0$ and $0<c<\eps$. If every rooted tree $T$ must obey $f(T_R)\subseteq B(o,cR)$ for every integer depth $R$ with $f(\mathrm{root})=o$ and $\eps$-separated vertices, only the one-vertex tree is admissible.
+\end{proposition}
+
+\begin{proof}
+Any child $v\in T_1$ must satisfy both $d(o,f(v))\le c$ and $d(o,f(v))\ge\eps>c$, a contradiction.
+\end{proof}
+
+Charging every discrete edge exactly one unit with zero startup allowance creates an artificial unit mismatch; the proper formulation calibrates edges by a positive duration clock.
+
+\begin{definition}[Weighted relational code]
+For a rooted locally finite tree $T$ with positive edge durations $a(e)$, cumulative clock $\tau(v):=\sum_{e\subset[\mathrm{root},v]}a(e)$, and $T_R^\tau:=\{v:\tau(v)\le R\}$, a map $f:V(T)\to\Hk$ is a \emph{weighted relational code} at rate $c$ and resolution $\eps$ if $f(\mathrm{root})=o$, distinct vertices are $\eps$-separated, $D^{-1}d_\tau(u,v)-K\le d(f(u),f(v))\le Dd_\tau(u,v)+K$ for some $D\ge1,K\ge0$, and $d(o,f(v))\le c\,\tau(v)+A_0$ for depth-independent $A_0$. Set $\Crel^{\mathrm{wt}}(\kappa,n,c;\eps):=\sup_{(T,a,f)}\limsup_R R^{-1}\log|T_R^\tau|$.
+\end{definition}
+
+\begin{theorem}[Relational capacity of real hyperbolic space]\label{thm:relational}
+For every $\kappa>0$, $n\ge2$, $c>0$, and $\eps>0$,
+\[
+\Crel^{\mathrm{wt}}(\kappa,n,c;\eps)\;=\;c(n-1)\sqrt\kappa\;=\;\Cblock(\Hk,o;c,\eps).
+\]
+\end{theorem}
+
+\begin{proof}
+Write $h:=(n-1)\sqrt\kappa$. Because $\Hk$ has bounded geometry (Bishop--Gromov), $\hpack(\Hk,o;\eps)=\hvol(\Hk)=h$ at every resolution, so Theorem~\ref{thm:block} gives $\Cblock(\Hk,o;c,\eps)=ch$.
+
+\smallskip
+\noindent\emph{Upper bound.} For any weighted relational code $(T,a,f)$ and $v\in T_R^\tau$, $d(o,f(v))\le cR+A_0$, hence $|T_R^\tau|\le P(B(o,cR+A_0),\eps)$. Since $\log P(B(o,\rho),\eps)=h\rho+o(\rho)$, the additive offset $A_0$ vanishes in the exponential rate, giving $\limsup_R R^{-1}\log|T_R^\tau|\le ch$.
+
+\smallskip
+\noindent\emph{Lower bound.} Fix any $0<a<h$.
+\emph{(1) Cocompact lattice.} Choose a torsion-free cocompact lattice $\Lambda<\mathrm{Isom}(\Hk)$ \cite{borel1963}; its Poincar\'e critical exponent satisfies $\delta(\Lambda)=h$ \cite{patterson1976,sullivan1979}.
+\emph{(2) $\eps$-separated subgroup.} Proper discontinuity makes $F_\eps:=\{\gamma\in\Lambda\setminus\{1\}:d(o,\gamma o)<\eps\}$ finite; residual finiteness of finitely generated linear groups \cite{malcev1940} yields a finite-index normal subgroup $\Lambda_\eps\triangleleft\Lambda$ disjoint from $F_\eps$, with $\eps$-separated orbit $\Lambda_\eps o$ and $\delta(\Lambda_\eps)=h$.
+\emph{(3) Free sub-semigroup.} Because $\Hk$ is Gromov hyperbolic with expanding Busemann cocycle (Skenderi \cite{skenderi2026}, Ex.~2.8), Theorem~3.1 and Proposition~3.2(4) of \cite{skenderi2026} produce a finite set $S\subset\Lambda_\eps$ generating a free sub-semigroup $\Sigma$ whose word-tree orbit map is a quasi-isometric embedding into $\Hk$ satisfying $\sum_{s\in S}e^{-a\,d(o,so)}\ge1$.
+\emph{(4) Weighted code.} Equip each edge $s\in S$ of the word tree $T$ with duration $a_s:=d(o,so)/c$ and set $f(w):=(s_1\cdots s_k)o$. Then $f(\mathrm{root})=o$, images are $\eps$-separated, $f$ is a quasi-isometric embedding for $d_\tau$, and telescoping gives $d(o,f(w))\le c\,\tau(w)$ ($A_0=0$).
+\emph{(5) Growth rate.} Freeness factors the weighted counting series as $Z(q)=\sum_{k\ge0}g(q)^k$ with $g(q)=\sum_{s\in S}e^{-qa_s}$, whose convergence abscissa $q^*$ satisfies $g(q^*)=1$. At $q=ca$, $g(ca)=\sum_{s\in S}e^{-a\,d(o,so)}\ge1$, so $q^*\ge ca$. Letting $a\uparrow h$ yields $\Crel^{\mathrm{wt}}=ch$.
+\end{proof}
+
+\begin{remark}[Single contemporary dependency]
+Steps~(1), (2), and~(5) are classical; only step~(3) depends on Skenderi \cite{skenderi2026}. Positivity of relational capacity in wider homogeneous classes follows from \cite{tessera2008,kerr2022}, while exact equality outside $\Hk$ remains open.
+\end{remark}
+
+\begin{corollary}[Zero relational tax]\label{cor:zerotax}
+In $\Hk$, the relational tax $\Gamma:=\Cblock-\Crel^{\mathrm{wt}}$ vanishes at exponential order as a supremum over weighted-clock quasi-isometric tree codes. This guarantees neither endpoint attainment nor zero tax for every prescribed genealogy outside this class.
+\end{corollary}
+
+\subsection{Slack, efficiency, and the five-factor audit}\label{sec:slack}
+
+Writing $B:=c\,\hpack$ and $\eta:=\beta/B\le1$, block slack decomposes cleanly into geometric tax and utilization slack:
+\[
+B-\beta=\underbrace{(B-\Crel)}_{\text{relational tax }\Gamma\ge0}+\underbrace{(\Crel-\beta)}_{\text{utilization slack}\ge0},\qquad
+\eta=\underbrace{\tfrac{\Crel}{B}}_{\text{availability}}\cdot\underbrace{\tfrac{\beta}{\Crel}}_{\text{utilization}}.
+\]
+Utilization refines further across the physical chain separating what a medium can carry from what a reader actually recovers.
+
+\begin{proposition}[The five-factor audit identity]\label{prop:audit}
+For positive rates $\Cblock\ge\Crel$ and $\beta_{\mathrm{written}}$, $\beta_{\mathrm{kept}}$, $\beta_{\mathrm{distinct}}$, $\beta_{\mathrm{read}}$,
+\[
+\eta=\frac{\beta_{\mathrm{read}}}{\Cblock}
+=\frac{\Crel}{\Cblock}\cdot\frac{\beta_{\mathrm{written}}}{\Crel}\cdot\frac{\beta_{\mathrm{kept}}}{\beta_{\mathrm{written}}}\cdot\frac{\beta_{\mathrm{distinct}}}{\beta_{\mathrm{kept}}}\cdot\frac{\beta_{\mathrm{read}}}{\beta_{\mathrm{distinct}}},
+\]
+and whenever each stage is lossy, every factor lies in $(0,1]$ and $\eta\le1$.
+\end{proposition}\cert{Chain.efficiency\_eq\_product}
+
+As algebra, Proposition~\ref{prop:audit} asserts nothing about nature; its scientific power is experimental closure---estimating each factor from its own physical mechanism and checking whether the product matches observed recovery, so any residual pinpoints an unnamed loss. Two methodological rules follow immediately: (i) because a noisy reader can fabricate spurious distinct states while losing information, mutual information with the source (automatically ordered by the data-processing inequality) must replace raw state counts when readout is noisy; and (ii) an $\eta$ whose numerator and denominator share one representation is an internal consistency check, never a test of saturation.
+
+\begin{theorem}[Radial concentration]\label{thm:radial}
+Let a weighted relational code in $\Hk$ with $h=(n-1)\sqrt\kappa$, radial rate $c$, and offset $A_0$ satisfy $|T_R^\tau|\ge B^{-1}e^{(ch-\Delta)R}$. For $0<\delta<1$, put $E_\delta(R):=\{v\in T_R^\tau:d(o,f(v))\le(1-\delta)c\,\tau(v)+A_0\}$. Then $|E_\delta(R)|/|T_R^\tau|\le C\,e^{-(h\delta c-\Delta)R}$ for a constant $C=C(\eps,n,\kappa,A_0,B)$.
+\end{theorem}
+
+\begin{proof}
+Points of $E_\delta(R)$ are $\eps$-separated inside $B(o,(1-\delta)cR+A_0)$, giving $|E_\delta(R)|\le C_1 e^{h(1-\delta)cR}$; divide by the growth lower bound.
+\end{proof}
+
+At near-capacity operation in $\Hk$, virtually all mass concentrates on the outer radial frontier; ``radius equals accumulated information'' is therefore a joint consequence of hyperbolic geometry \emph{and} near-capacity coding, never an unconditional claim about arbitrary systems.
+
+% =====================================================================
+\section{Which host: isotropy and diagnostic symmetry}\label{sec:chart}
+% =====================================================================
+
+Packing entropy does not by itself single out a curvature. Identifying $\Hk$ uniquely requires an explicit symmetry premise.
+
+\begin{definition}[Isotropy convention, Assumption~A3]
+The host $M$ is complete, simply connected, unbounded, and homogeneous negatively curved---by Heintze \cite{heintze1974} a solvable Lie group $N\rtimes_\varphi\mathbb R$ with nilpotent $N$ and positive-real-part derivation $\varphi$ of $\mathfrak n:=\mathrm{Lie}(N)$. The generating process carries no directional structure beyond a real inner product on $\mathfrak n$, so its symmetry acts as the full orthogonal group $O(d)$ ($d:=\dim\mathfrak n$) by Lie-algebra automorphisms.
+\end{definition}
+
+\begin{proposition}[Full symmetry forces isotropy]\label{prop:schur}
+Under A3, $\mathfrak n$ is abelian and $\varphi$ is a positive scalar multiple of the identity; equivalently $M=\Hk$, with $\hvol=(n-1)\sqrt\kappa$.
+\end{proposition}
+
+\begin{proof}
+Apply Schur's lemma twice. The Lie bracket $\Lambda^2\mathfrak n\to\mathfrak n$ is $O(d)$-equivariant: for $d\ne3$, $\Lambda^2\mathbb R^d$ and $\mathbb R^d$ have distinct dimensions, while at $d=3$ they carry opposite parity under $-\mathrm{Id}\in O(3)$; hence the bracket vanishes and $\mathfrak n$ is abelian. Then $\varphi\in\mathrm{End}_{O(d)}(\mathbb R^d)=\mathbb R\cdot\mathrm{Id}$, and positivity forces a positive scalar, yielding the horospherical presentation of $\Hk$.
+\end{proof}
+
+\begin{remark}[A falsifiable symmetry diagnostic]\label{rem:diagnostic}
+Heintze's generic member is anisotropic, not $\Hk$. Under A3 exactly, $\Hk$ is unique; reducing symmetry to a proper subgroup ($U(n)$, $\mathrm{Sp}(n)\!\cdot\!\mathrm{Sp}(1)$, $G_2$) selects the complex, quaternionic, or octonionic hyperbolic spaces. Asking which invariant tensor survives in a system's boundary data is a sharper diagnostic than fitting a scalar curvature.
+\end{remark}
+
+\begin{theorem}[Curvature floor]\label{thm:floor}
+Under A3, Theorem~\ref{thm:bound} yields $\beta\le c(n-1)\sqrt\kappa$. In unit-invariant curvature $\bar\kappa:=c^2\kappa$,
+\[
+\bar\kappa\;\ge\;\Big(\frac{\heff\ln2}{n-1}\Big)^2.
+\]
+\end{theorem}
+
+% =====================================================================
+\section{Saturation: the equality case and what it forces}\label{sec:IIb}
+% =====================================================================
+
+Two notions of equality must be kept strictly apart. \emph{Exponential} equality ($\beta=c\,\hpack$) is achieved by block codes in every proper metric space (Theorem~\ref{thm:block}) and constrains nothing about host geometry. \emph{Exact} finite-depth saturation with bounded relational distortion forces the host to be quasi-isometric to a tree at working resolution (Theorem~\ref{thm:rigid}).
+
+\begin{proposition}[Exponential saturation and the state equation]\label{prop:sat}
+If the limits defining $\beta,c,\hpack$ along $r(R)$ exist and $\log P(B(o,r(R)),\eps)-\log N(R)=o(R)$, then $\beta=c\,\hpack$. Combined with A3, this produces the conditional equality
+\[
+\boxed{\ \bar\kappa^*=\Big(\frac{\heff\ln2}{n-1}\Big)^2\ },
+\]
+retained strictly as this idealized boundary remark.
+\end{proposition}
+
+\begin{remark}[What classical rigidities do not prove]\label{rem:symmetry}
+Besson--Courtois--Gallot \cite{bcg1995} (locally symmetric metrics minimize volume entropy at fixed volume) and Katok \cite{katok1982} (Liouville equals topological entropy only on locally symmetric surfaces) govern when the room's five classical invariants agree; none implies that a capacity-filling process must inhabit a symmetric host. Saturation belongs to codes, symmetry to hosts, and A3 is the sole bridge.
+\end{remark}
+
+\noindent\textbf{Variational selection without dynamics.} For any representation objective whose geometric cost increases strictly with host capacity subject to lossless retention $c\,\hpack\ge\beta$, the least-capacity minimizer lies on $\hpack^*=\beta/c$. Like a reversible Carnot cycle or a capacity-achieving channel code, equality is the ideal boundary of an inequality, not a dynamical attractor. Testing whether a real system approaches it requires an $\eta=\beta/(c\,\hpack)$ whose numerator and denominator have independent provenance; back-solving $n$ or $\kappa$ from an assumed equality tests nothing.
+
+% =====================================================================
+\section{The firewall and open questions}\label{sec:open}\label{sec:firewall}
+% =====================================================================
+
+Theorems~\ref{thm:bound}, \ref{thm:block}, \ref{thm:minform}, \ref{thm:persistent}, \ref{thm:causal}, \ref{thm:coarse}, \ref{thm:scaleinv}, \ref{thm:clockuniv}, \ref{thm:rigid}, \ref{thm:window}, \ref{thm:relational}, and~\ref{thm:radial}, Corollaries~\ref{cor:poly}, \ref{thm:sepcap}, \ref{cor:corridor}, and~\ref{cor:zerotax}, and Propositions~\ref{prop:identity}, \ref{prop:finitedepth}, and~\ref{prop:audit} are unconditional (with Theorem~\ref{thm:clockuniv}(ii) citing \cite{blmn2005,mendelnaor2007} and Theorem~\ref{thm:relational} citing \cite{skenderi2026}). Theorem~\ref{thm:floor} requires only Assumption~A3. Nothing here asserts that any natural system saturates its capacity or forces a hyperbolic host over another exponential space.
+
+Three frontiers remain open:
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+\item \emph{Capacity classification of hosts.} For which proper hosts is $\hpack$ a complete invariant for bounded-valence relational capacity? Real hyperbolic space $\Hk$ answers yes, the balloon answers no, and rank-one symmetric spaces are the next tractable family (positivity known \cite{tessera2008,kerr2022}, equality open), alongside the fixed-distortion and retentive clock-ULF questions (Question~\ref{q:sep}).
+\item \emph{Optimal-reader window and hyperbolic branching diffusion.} Theorem~\ref{thm:window} fixes both window edges for a four-point distance reader; establishing the matching two-sided corridor for the \emph{optimal} reader---coupling Kesten--Stigum erasure to the recurrence threshold $\beta=(n-1)^2/4$ of hyperbolic branching Brownian motion \cite{lalleysellke1997,kps1998}---is the natural next derivation.
+\item \emph{Empirical proximity to the wall.} The mathematics proves a ceiling exists and can be reached by designed codes; whether living or cognitive systems operate near $c\,\hpack$ or orders of magnitude inside it is an empirical question requiring independent measurements of $\beta$ and $\hpack$, taken up in the companion paper \cite{fennfenn2026ii}.
+\end{enumerate}
+
+% =====================================================================
+\appendix
+\section{Continuity with Version~2 and the Geometric State Equation}\label{app:continuity}
+% =====================================================================
+
+This manuscript is Version~3 of the theory record maintained under Zenodo concept DOI \href{https://doi.org/10.5281/zenodo.19381557}{10.5281/zenodo.19381557}, superseding Version~2 (\emph{A Geometric State Equation for Information-Generating Hierarchies}, Zenodo record \href{https://zenodo.org/records/21383132}{21383132}). Version~2 presented the curvature--entropy relation $\bar\kappa=(\heff\ln2/(n-1))^2$ as a headline equality. Subsequent mathematical and empirical auditing revealed that the unconditional law is an \emph{inequality}, that the deepest geometric content lies in the separation between addressing and genealogy, and that noisy finite tapes introduce a lower forgetting wall. Table~\ref{tab:v2v3} maps every Version~2 element directly to its Version~3 status.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{5.2cm}@{}}
+\toprule
+\textbf{Version~2 Element} & \textbf{Why Revised} & \textbf{Version~3 Status} \\
+\midrule
+State equation $\bar\kappa=(\heff\ln2/(n-1))^2$ & Equality requires both saturation and isotropy; neither is forced by packing alone. & Preserved strictly as the idealized upper saturation boundary under A3 (Proposition~\ref{prop:sat}), paired with the lower floor $\sqrt\kappa>2\rho/(c(n-1))$ (Corollary~\ref{cor:corridor}). \\
+Single capacity ceiling & Block addressing and genealogy preservation obey different scale laws. & Replaced by the four-rung ladder and sharp Balloon separation ($\Crel=0<\log2=\Cblock$; Theorems~\ref{thm:causal}, \ref{thm:coarse}, \ref{thm:clockuniv}). \\
+Hyperbolic host necessity & Positive $\hpack$ does not imply negative curvature without isotropy or exact saturation. & Separated into Layer-I curvature-free bound, zero-tax $\Hk$ equality (Theorem~\ref{thm:relational}), Schur isotropy (A3), and exact-saturation rigidity (Theorem~\ref{thm:rigid}). \\
+Curvature--noise coupling & Finite-tape overwriting was outside the static geometric bound. & Integrated into the random writer's window, $\mathrm{Gamma}(a)$ rate-tail law, and Addressability Corridor (\S\ref{sec:window}), verified in Lean~4. \\
+\bottomrule
+\end{tabular}
+\caption{Direct continuity from Version~2 (Zenodo record 21383132) to Version~3.}
+\label{tab:v2v3}
+\end{table}
+
+\begin{thebibliography}{9}\small
+\bibitem{fennfennnote} Fenn, R.\ \& Fenn, A.\ \emph{The Structured Addressability Limit: a note for independent review of the core mathematics}, version Gf (2026). With Lean~4 inventory, challenge files, and verification logs.
+\bibitem{skenderi2026} Skenderi, A.\ Free semigroups of large critical exponent. \emph{J.\ Topology} (2026). DOI \href{https://doi.org/10.1112/topo.70087}{10.1112/topo.70087}.
+\bibitem{tessera2008} Tessera, R.\ Quasi-isometrically embedded free sub-semigroups. \emph{Geom.\ Topol.} \textbf{12}, 461--473 (2008).
+\bibitem{kerr2022} Kerr, A.\ \emph{Quasi-trees and product set growth}. DPhil thesis, Oxford (2022).
+\bibitem{blmn2005} Bartal, Y., Linial, N., Mendel, M.\ \& Naor, A.\ On metric Ramsey-type phenomena. \emph{Ann.\ of Math.} \textbf{162}, 643--709 (2005).
+\bibitem{mendelnaor2007} Mendel, M.\ \& Naor, A.\ Ramsey partitions and proximity data structures. \emph{J.\ Eur.\ Math.\ Soc.} \textbf{9}, 253--275 (2007).
+\bibitem{bishopjones1997} Bishop, C.J.\ \& Jones, P.W.\ Hausdorff dimension and Kleinian groups. \emph{Acta Math.} \textbf{179}, 1--39 (1997).
+\bibitem{patterson1976} Patterson, S.J.\ The limit set of a Fuchsian group. \emph{Acta Math.} \textbf{136}, 241--273 (1976).
+\bibitem{sullivan1979} Sullivan, D.\ The density at infinity of a discrete group. \emph{Publ.\ Math.\ IH\'ES} \textbf{50}, 171--202 (1979).
+\bibitem{manning1979} Manning, A.\ Topological entropy for geodesic flows. \emph{Ann.\ of Math.} \textbf{110}, 567--573 (1979).
+\bibitem{katok1982} Katok, A.\ Entropy and closed geodesics. \emph{Ergodic Theory Dynam.\ Systems} \textbf{2}, 339--365 (1982).
+\bibitem{bcg1995} Besson, G., Courtois, G.\ \& Gallot, S.\ Entropies et rigidit\'es des espaces localement sym\'etriques de courbure strictement n\'egative. \emph{Geom.\ Funct.\ Anal.} \textbf{5}, 731--799 (1995).
+\bibitem{bonkschramm2000} Bonk, M.\ \& Schramm, O.\ Embeddings of Gromov hyperbolic spaces. \emph{GAFA} \textbf{10}, 266--306 (2000).
+\bibitem{buyaloschroeder2005} Buyalo, S.\ \& Schroeder, V.\ Embedding of hyperbolic spaces in the product of trees. \emph{Geom.\ Dedicata} (2005).
+\bibitem{buyaloschroeder2007} Buyalo, S.\ \& Schroeder, V.\ Embedding of hyperbolic groups into products of binary trees. \emph{Invent.\ Math.} \textbf{169}, 153--192 (2007).
+\bibitem{sarkar2011} Sarkar, R.\ Low distortion Delaunay embedding of trees in hyperbolic plane. In \emph{Graph Drawing (GD 2011)}, LNCS (Springer, 2011).
+\bibitem{heintze1974} Heintze, E.\ On homogeneous manifolds of negative curvature. \emph{Math.\ Ann.} \textbf{211}, 23--34 (1974).
+\bibitem{borel1963} Borel, A.\ Compact Clifford--Klein forms of symmetric spaces. \emph{Topology} \textbf{2}, 111--122 (1963).
+\bibitem{malcev1940} Mal'cev, A.I.\ On isomorphic matrix representations of infinite groups. \emph{Mat.\ Sb.} \textbf{8}, 405--422 (1940).
+\bibitem{buneman1971} Buneman, P.\ The recovery of trees from measures of dissimilarity. In \emph{Mathematics in the Archaeological and Historical Sciences}, 387--395 (1971).
+\bibitem{gromov1987} Gromov, M.\ Hyperbolic groups. In \emph{Essays in Group Theory}, 75--263 (Springer, 1987).
+\bibitem{fennfenn2026ii} Fenn, R.\ \& Fenn, A.\ \emph{Evolution as Active Geometry: Descent Under the Addressability Limit}, Version~3 (2026). Companion manuscript.
+\bibitem{mossel2001} Mossel, E.\ Reconstruction on trees: beating the second eigenvalue. \emph{Ann.\ Appl.\ Probab.} \textbf{11}, 285--300 (2001).
+\bibitem{lalleysellke1997} Lalley, S.P.\ \& Sellke, T.\ Hyperbolic branching Brownian motion. \emph{Probab.\ Theory Related Fields} \textbf{108}, 171--192 (1997).
+\bibitem{kps1998} Karpelevich, F.I., Pechersky, E.A.\ \& Suhov, Yu.M.\ A phase transition for hyperbolic branching processes. \emph{Comm.\ Math.\ Phys.} \textbf{195}, 627--642 (1998).
+\end{thebibliography}
+
+\end{document}

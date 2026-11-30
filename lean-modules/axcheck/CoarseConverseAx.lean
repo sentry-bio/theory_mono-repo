@@ -392,6 +392,23 @@ theorem balloon_relational_rate_nonpos (q : Distortion) {σ : Source S} (hσ : �
 
 end ActiveGeometry.Constrained
 
+namespace ActiveGeometry.Packing
+
+open scoped NNReal
+
+theorem distinguishable_le_min
+    {H M : Type*} [MetricSpace M] [DecidableEq M]
+    (o : M) (ε : ℝ≥0) (ρ : ℝ) (s : Finset H) (addr : H → M) (r : Finset M)
+    (hρ : (0 : ℝ) ≤ ρ) (hfinite : HasFinitePacking o ε)
+    (hsub : r ⊆ s.image addr)
+    (hsep : Metric.IsSeparated ε (r : Set M))
+    (hcontained : (r : Set M) ⊆ Metric.closedBall o ρ) :
+    r.card ≤ min s.card (packingCount o ε ρ) :=
+  le_min ((Finset.card_le_card hsub).trans Finset.card_image_le)
+    (card_le_packingCount o ε ρ r hρ hfinite hsep hcontained)
+
+end ActiveGeometry.Packing
+
 #print axioms ActiveGeometry.Constrained.census_card_le_coarse_packing
 #print axioms ActiveGeometry.Constrained.coarse_packing_converse
 #print axioms ActiveGeometry.Constrained.balloon_packingCount_le
@@ -400,3 +417,4 @@ end ActiveGeometry.Constrained
 #print axioms ActiveGeometry.Constrained.packingCount_le_mul_packingCount
 #print axioms ActiveGeometry.Constrained.packingRate_scale_invariant
 #print axioms ActiveGeometry.Constrained.balloon_relational_rate_nonpos
+#print axioms ActiveGeometry.Packing.distinguishable_le_min

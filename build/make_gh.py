@@ -45,7 +45,7 @@ t = t[:i] + ("{\\small\\noindent\\emph{On this manuscript.} This paper supersede
              "\\href{https://doi.org/10.5281/zenodo.19381557}{10.5281/zenodo.19381557}) whose public face was an "
              "\\emph{equality} between curvature and entropy rate; that equality survives only as the named equality case of "
              "an inequality (\\S\\ref{sec:IIb}), and the content is now the separation between two capacities. The companion, "
-             "\\emph{Evolution as Active Geometry} (Fenn \\& Fenn), instantiates the bound and ladder on genomic data under its "
+             "\\emph{Evolution as Active Geometry} \\cite{fennfenn2026ii}, instantiates the bound and ladder on genomic data under its "
              "own evidentiary standard; it is cited, not fed back into any theorem below. No biological claim appears here.\\par}") + t[j:]
 
 # ---- §1: verification paragraph + minimal statement, placed before "Relation to existing work"
@@ -76,6 +76,10 @@ replace("(\\texttt{readable\\_branch\\_lower})", "\\cert{readable\\_branch\\_low
 replace("(\\texttt{kestenStigum\\_iff\\_rate})", "\\cert{kestenStigum\\_iff\\_rate}", "cert ks")
 replace(" Machine-checked (\\texttt{Persistent.lean}: \\texttt{achievable\\_stable\\_persistent}, \\texttt{capacity\\_stable\\_between}, \\texttt{capacity\\_stable\\_eq\\_packing\\_of\\_boundedGeometry}, Appendix~B).\n\\end{proof}\n",
         "\n\\end{proof}\\cert{capacity\\_stable\\_eq\\_packing\\_of\\_boundedGeometry}\n", "cert persistent")
+replace(" Machine-checked (\\texttt{CausalSeparation.lean}: \\texttt{balloon\\_four\\_rung\\_separation}, Appendix~B).\n\\end{proof}\n",
+        "\n\\end{proof}\\cert{balloon\\_four\\_rung\\_separation}\n", "cert causal")
+replace("(\\texttt{RateTail.lean}: \\texttt{censusRatio\\_eq}, \\texttt{unweightedExp\\_lt\\_weightedExp}, \\texttt{unweighted\\_depth\\_bound}, \\texttt{weighted\\_depth\\_bound}, Appendix~B)",
+        "\\cert{RateTail.unweightedExp\\_lt\\_weightedExp}", "cert ratetail")
 replace("it remains the named hypothesis of Appendix~B.", "it remains a named hypothesis (\\texttt{ReconstructionThreshold}).", "ks hypothesis")
 
 # ---- pull the rigidity theorem out of §8 (statement + proof + following paragraph)
@@ -125,7 +129,8 @@ scaleinv = grab("\\begin{theorem}[Bounded geometry closes the scale gap]", "So t
 scaleinv = scaleinv.replace(" (\\texttt{packingRate\\_scale\\_invariant})", "").replace("\\end{theorem}\n", "\\end{theorem}\\cert{packingRate\\_scale\\_invariant}\n", 1)
 balloon_def = grab("\\begin{definition}[Balloon]", "$B$ is a ray", "balloon def")
 twogaps = grab("\\begin{remark}[One obstruction, one route; Manning's inequality]", "\\begin{remark}[What the separation does and does not say]", "twogaps")
-whatsays = grab("\\begin{remark}[What the separation does and does not say]", "\\begin{question}", "whatsays").replace("Theorem~\\ref{thm:sepcap}", "Corollary~\\ref{thm:sepcap}")
+whatsays = grab("\\begin{remark}[What the separation does and does not say]", "\\begin{theorem}[Clock-ULF universality]", "whatsays").replace("Theorem~\\ref{thm:sepcap}", "Corollary~\\ref{thm:sepcap}")
+clockuniv = grab("\\begin{theorem}[Clock-ULF universality]", "\\begin{question}", "clockuniv").replace("\\end{theorem}\n", "\\end{theorem}\\cert{clock\\_ulf\\_tree\\_universality}\n", 1)
 question = grab("\\begin{question}", "% =====", "question").replace("Theorem~\\ref{thm:sepcap}", "Corollary~\\ref{thm:sepcap}")
 
 NEW_S3 = S3_START + "\n" + SEP + r"""
@@ -147,7 +152,7 @@ $B$ is a ray with a star of $2^i$ leaves at the $i$th hub. Its closed balls are 
 \emph{Block.} Send $\{0,1\}^R$ injectively onto the leaves of $\mathsf{hub}(R)$: distinct leaves are at distance $2\ge\eps$ inside $\bar B(\mathsf{hub}\,0,R+1)$, so $r(R)/R\to1$. \emph{Relational.} Theorem~\ref{thm:coarse} at any $\eps'\ge2$ gives $\beta\le c\,\hpack(B;\eps')=0$ for every metric-ULF source, $\sigma_2$ among them. The one-history source is relationally representable at growth $0$, and the right-hand equality is the block identity $\Cblock=c\,\hpack$ with $\hpack(B;1)=\log2$. Only the lower side of the relational sandwich is used, here and everywhere in this paper's separation.
 \end{proof}\cert{balloon\_capacity\_strict}
 
-""" + whatsays + "\n" + question + "\n" + twogaps + r"""
+""" + whatsays + "\n" + clockuniv + "\n" + question + "\n" + twogaps + r"""
 Exact saturation is the other rigid statement of coarse geometry, and it uses the same net.
 
 """ + rig + SEP
@@ -171,8 +176,8 @@ t = t[:i] + t[j:]
 replace("\\section{The firewall, and what is open}\\label{sec:open}\\label{sec:firewall}\n" + SEP + "\n",
         "\\section{The firewall, and what is open}\\label{sec:open}\\label{sec:firewall}\n" + SEP + "\n" + fw.strip() + "\n\n", "firewall move")
 t = t.replace(SEP + "\n" + SEP, SEP)
-replace("Theorems~\\ref{thm:bound}, \\ref{thm:block}, \\ref{thm:minform}, \\ref{thm:sep}, \\ref{thm:sepcap}, \\ref{thm:coarse}, \\ref{thm:scaleinv}, \\ref{thm:window}, \\ref{thm:relational}, \\ref{thm:rigid}, Proposition~\\ref{prop:identity} and Corollary~\\ref{cor:poly} are unconditional.",
-        "Theorems~\\ref{thm:bound}, \\ref{thm:block}, \\ref{thm:minform}, \\ref{thm:coarse}, \\ref{thm:scaleinv}, \\ref{thm:rigid}, \\ref{thm:window} and \\ref{thm:relational}, Corollaries~\\ref{cor:poly} and~\\ref{thm:sepcap}, and Proposition~\\ref{prop:identity} are unconditional.", "firewall list")
+replace("Theorems~\\ref{thm:bound}, \\ref{thm:block}, \\ref{thm:minform}, \\ref{thm:persistent}, \\ref{thm:causal}, \\ref{thm:sep}, \\ref{thm:sepcap}, \\ref{thm:coarse}, \\ref{thm:scaleinv}, \\ref{thm:clockuniv}, \\ref{thm:window}, \\ref{thm:relational}, \\ref{thm:rigid}, Proposition~\\ref{prop:identity} and Corollary~\\ref{cor:poly} are unconditional (with Theorem~\\ref{thm:clockuniv}(ii) resting on \\cite{blmn2005,mendelnaor2007} and Theorem~\\ref{thm:relational} on \\cite{skenderi2026}).",
+        "Theorems~\\ref{thm:bound}, \\ref{thm:block}, \\ref{thm:minform}, \\ref{thm:persistent}, \\ref{thm:causal}, \\ref{thm:coarse}, \\ref{thm:scaleinv}, \\ref{thm:clockuniv}, \\ref{thm:rigid}, \\ref{thm:window} and \\ref{thm:relational}, Corollaries~\\ref{cor:poly} and~\\ref{thm:sepcap}, and Proposition~\\ref{prop:identity} are unconditional (with Theorem~\\ref{thm:clockuniv}(ii) resting on \\cite{blmn2005,mendelnaor2007} and Theorem~\\ref{thm:relational} on \\cite{skenderi2026}).", "firewall list")
 
 # ---- appendices removed (A moved to §1; B replaced by the verification paragraph + tags)
 i = t.index("\\clearpage\n\\appendix"); j = t.index("\\begin{thebibliography}")
@@ -188,7 +193,7 @@ if "Appendix~B" in t:
     sys.exit("ABORT: Appendix~B still referenced")
 
 # ---- version line
-replace("\\date{Version G, October 2026}", "\\date{Version Gh, 14 October 2026}", "version")
+replace("\\date{Version G2, November 2026}", "\\date{Version Gh2, 21 November 2026}", "version")
 
 OUT = ROOT / "paper1" / "paper1_vGh.tex"
 OUT.write_text(t)

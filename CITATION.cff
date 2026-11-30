@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+title: "The Addressability Programme (theory_mono-repo): The Addressability Limit, Evolution as Active Geometry, and the BRF2026 Datum Specification"
+message: "If you use these theorems, Lean 4 modules, pre-registered records, or the BRF2026 specification sheet, please cite this release."
+type: software
+version: "0.1.0-pre"
+date-released: "2026-11-24"
+repository-code: "https://github.com/sentry-bio/theory_mono-repo"
+license: MIT
+authors:
+  - family-names: "Fenn"
+    given-names: "Rohit"
+    affiliation: "Sentry Bio, Inc., USA"
+    email: "research@sentry.bio"
+    # orcid: "TODO: add ORCID before v0.1.0 release"
+  - family-names: "Fenn"
+    given-names: "Amit"
+    affiliation: "Sentry Bio, Inc., USA"
+    email: "research@sentry.bio"
+    # orcid: "TODO: add ORCID before v0.1.0 release"
+keywords:
+  - "addressability limit"
+  - "metric geometry"
+  - "packing entropy"
+  - "Lean 4"
+  - "phylogenomics"
+  - "active geometry"
+  - "BRF2026"
+  - "pre-registration"
+abstract: >-
+  Canonical public specification, Lean 4 formalizations, pre-registered empirical ledger
+  (PREREG00-27, 31 verdict rows), calibration harness, and BRF2026 datum specification sheet
+  for the Addressability Programme. Everything rests on the one inequality
+  D^{-1} d_S(u, v) - K <= d_M(addr u, addr v) and the Addressability Corridor
+  2 rho < beta <= C_A(M, c) <= c h_pack(M).
+# doi: "TODO: mint Zenodo concept DOI after v0.1.0-pre tag and licence review (Decision D10)"

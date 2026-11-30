@@ -1,0 +1,11 @@
+/Users/rohitfenn/theory_mono-repo/lean-modules/axcheck/CoarseConverseAx.lean:75:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+/Users/rohitfenn/theory_mono-repo/lean-modules/axcheck/CoarseConverseAx.lean:289:18: warning: `dif_pos` has been deprecated: Use `dite_eq_left` instead
+'ActiveGeometry.Constrained.census_card_le_coarse_packing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.coarse_packing_converse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloon_packingCount_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloon_coarse_entropy_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.packingCount_anti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.packingCount_le_mul_packingCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.packingRate_scale_invariant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloon_relational_rate_nonpos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Packing.distinguishable_le_min' depends on axioms: [propext, Classical.choice, Quot.sound]

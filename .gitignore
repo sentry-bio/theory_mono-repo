@@ -15,6 +15,7 @@ __pycache__/
 *.blg
 build/Gf/*.log
 build/Gh/*.log
+build/v3/*.log
 
 # Lean build products (modules are compiled in the kernel repository)
 .lake/

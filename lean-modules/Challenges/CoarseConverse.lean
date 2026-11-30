@@ -116,3 +116,20 @@ theorem balloon_relational_rate_nonpos (q : Distortion) {σ : Source S} (hσ : �
   sorry
 
 end Challenges.CoarseConverse
+
+namespace Challenges.Packing
+
+open scoped NNReal
+
+open ActiveGeometry.Packing in
+theorem distinguishable_le_min
+    {H M : Type*} [MetricSpace M] [DecidableEq M]
+    (o : M) (ε : ℝ≥0) (ρ : ℝ) (s : Finset H) (addr : H → M) (r : Finset M)
+    (hρ : (0 : ℝ) ≤ ρ) (hfinite : HasFinitePacking o ε)
+    (hsub : r ⊆ s.image addr)
+    (hsep : Metric.IsSeparated ε (r : Set M))
+    (hcontained : (r : Set M) ⊆ Metric.closedBall o ρ) :
+    r.card ≤ min s.card (packingCount o ε ρ) := by
+  sorry
+
+end Challenges.Packing

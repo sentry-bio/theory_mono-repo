@@ -5,30 +5,35 @@ reference frame it licenses. Everything here is either a theorem (machine-checke
 reaches, cited where it does not), a registered measurement (registration dated before its data, verdict scored
 by the registered rule, readings kept separate), or a named open question. Nothing else ships.
 
-**Authors.** Rohit Fenn and Amit Fenn (Sentry Bio). Snapshot of 14 October 2026.
+**Authors.** Rohit Fenn and Amit Fenn (Sentry Bio). Release candidate `v0.1.0-pre` (24 November 2026).
 
-## The one inequality
+## The one inequality and the Addressability Corridor
 
 Histories that are far apart must stay far apart in the record:
 
     D⁻¹ · d_S(u, v) − K  ≤  d_M(addr u, addr v)
 
 At the distance of sisters this is the resolution condition that gives *identity*; at the distance of deep cousins
-it is the condition that keeps *genealogy*. Paper I asks which hosts honour it at exponential census rate and proves
-the ceiling `β ≤ C_𝒜 ≤ C_block = c · h_pack` with its separations. Paper II asks how long a random writer honours it
-on a finite tape and what a reader can recover, and measures the answer under pre-registration. The note is the
-mathematical brief that states exactly what is proved. The BRF2026 datum specification sheet is where the three
-meet an artefact: every band of the Biosphere Reference Frame carries the theorem that licenses it, the registration
-that measured it, and the observation that would falsify it.
+it is the condition that keeps *genealogy*. Combining Paper I's upper packing wall (`β ≤ C_𝒜 ≤ c · h_pack`) with
+Paper II's lower Kesten–Stigum erasure wall (`2ρ < β`) yields **The Addressability Corridor** (`RateTail.lean`):
+
+    2ρ  <  β  ≤  C_𝒜(M, c)  ≤  c · h_pack(M)
+
+Below `2ρ`, stochastic overwriting erases deep ancestry; above `C_𝒜`, deterministic packing collisions fold deep
+cousins together. Flat Euclidean hosts collapse the corridor to empty (`C_rel = 0` over bounded-valence sources);
+hyperbolic hosts `ℍ^n_κ` open it only when `√κ > 2ρ / (c(n − 1))`. Paper I asks which hosts honour the inequality
+at exponential census rate; Paper II asks how long a random writer honours it on a finite tape and measures the
+answer under pre-registration; the note states exactly what is proved; and the BRF2026 datum specification sheet
+(and machine-readable `bands.yaml`) is where the three meet an artefact.
 
 ## The four documents
 
 | Document | What it is | Evidentiary standard | Source | Compiled |
 |---|---|---|---|---|
-| **Paper I**, *The Addressability Limit* | What a medium can hold: the packing converse, the block identity, the admissibility ladder (block, persistent, causal, relational), the balloon separation, the coarse packing converse, bounded geometry and scale invariance, the hyperbolic equality, rigidity of exact saturation, the distance reader's window | Unconditional theorems; Lean certificate per theorem | `paper1/paper1_vG.tex` (pre-pass source), `paper1/paper1_vGh.tex` (structural pass, candidate release text) | `build/Gf/paper1_addressability_limit_vGf.pdf` (17 pp), `build/Gh/paper1_addressability_limit_vGh.pdf` (14 pp) |
-| **Paper II**, *Evolution as Active Geometry: Descent Under the Addressability Limit* | What a lineage keeps: the window, the audit in five factors, the rate-tail law, the genealogy horizon, the registered record | Registered measurements, PREREG00–25; imports five objects from Paper I and re-derives none | `paper2/paper2_vG.tex`, `paper2/RATE_TAIL_DERIVATION.md` | `build/Gf/paper2_evolution_as_active_geometry_vGf.pdf` (17 pp) |
-| **The note**, *The Structured Addressability Limit* | The mathematical brief: definitions, the three stacked facts, the persistent rung, the separations, a status table of what is and is not established, the Lean inventory by module | Theorems with Lean status per row | `paper1/structured-addressability-note_vG.tex` | `build/Gf/structured-addressability-note_vGf.pdf` (7 pp) |
-| **BRF2026 datum specification sheet**, draft 0.1 | One row per component of the reference frame (base map, containment, backbone, witness, sextant, gate, novelty, chimera, audit): band claimed, licensing theorem or Lean declaration, registration and number, falsifier; the open items; the realisation rule | Inherits the standards above; re-issued with every realisation | `brf2026/BRF2026_spec_sheet.tex` | `brf2026/BRF2026_spec_sheet.pdf` (2 pp) |
+| **Paper I**, *The Addressability Limit* | What a medium can hold: the packing converse, the block identity, the four-rung admissibility ladder (block, persistent, causal, relational) with sharp balloon separation isolating the lower relational bound, clock-ULF universality via Metric Ramsey, the coarse packing converse, bounded geometry and scale invariance, the hyperbolic equality, rigidity of exact saturation, the distance reader's window, rate-tail exponent hierarchy, and Addressability Corridor | Unconditional theorems; Lean certificate per theorem | `paper1/paper1_v3.tex` (v3 release candidate, 3 figures), `paper1/paper1_vGh.tex` (vGh2), `paper1/paper1_vG.tex` (master vG) | `build/v3/paper1_addressability_limit_v3.pdf`, `build/Gh/paper1_addressability_limit_vGh.pdf`, `build/Gf/paper1_addressability_limit_vGf.pdf` |
+| **Paper II**, *Evolution as Active Geometry: Descent Under the Addressability Limit* | What a lineage keeps: the window, the audit in five factors (in states and within-colony mutual information), the 4-mer Atlas horizon and Archaea anisotropy diagnosis, the rate-tail law, the genealogy horizon, the two faces of heredity, the registered record | Registered measurements, PREREG00–27 (31 verdict rows); imports five objects from Paper I and re-derives none | `paper2/paper2_v3.tex` (v3 release candidate, 5 figures), `paper2/paper2_vG.tex` (vG2), `paper2/RATE_TAIL_DERIVATION.md` | `build/v3/paper2_evolution_as_active_geometry_v3.pdf`, `build/Gf/paper2_evolution_as_active_geometry_vGf.pdf` |
+| **The note**, *The Structured Addressability Limit* | The mathematical brief: definitions, the three stacked facts, the persistent and causal rungs, the separations and clock-ULF universality, a status table of what is and is not established, the Lean inventory by module | Theorems with Lean status per row | `paper1/structured-addressability-note_vG.tex` | `build/Gf/structured-addressability-note_vGf.pdf` |
+| **BRF2026 datum specification sheet**, draft 0.2 | One row per component of the reference frame (base map, containment, backbone, witness, sextant, gate, novelty, chimera, audit): band claimed, licensing theorem or Lean declaration, registration and number, falsifier; the open items; the realisation rule | Inherits the standards above; re-issued with every realisation | `brf2026/BRF2026_spec_sheet.tex` | `brf2026/BRF2026_spec_sheet.pdf` |
 
 How they cohere: Paper I takes the supremum over codes, Paper II studies the code nature runs, the note states the
 mathematics without the biology, and the spec sheet says which theorem and which registration stand behind each
@@ -38,37 +43,44 @@ of `registrations/README.md`.
 ## Map of the repository
 
 ```
+CLAUDE.md         Governance brief, public invariants, five evidentiary kinds, and contract rules
+GOVERNANCE.md     Open metrology, sovereign-offline computability, geo-privacy & CARE/Local Contexts principles
+LEDGER.md         Master Epistemic Ledger: formal 4-bucket registry + 31 empirical rows + datum validation + falsifiers
+bands.yaml        Machine-readable nine-band BRF2026 contract pinned by tag + SHA-256 in conforming implementations
+STATUS.md         Computed five-rung status ladder (generated by build/check_bands.py; JSON twin in status.json)
+LICENSES.md       Directory-by-directory licence map (MIT, CC BY 4.0, CC BY-SA 4.0; Decision D5) + CITATION.cff
 paper1/           Paper I sources (vG, vGh) and the note; texcheck.py (static checks); archive/ (v2 and the additions)
 paper2/           Paper II source; the rate-tail derivation; archive/ (the v4 experiments-and-mathematics draft)
-build/            make_gf.py (typographic pass), make_gh.py (structural pass), note_inventory.py, replace_abstract.py;
-                  Gf/ and Gh/ hold the compiled sources and PDFs with GF_HASHES.txt
-brf2026/          The datum specification sheet
-lean-modules/     Lean 4 modules added to the kernel sentry-bio/addressability-limit (ActiveGeometry/), challenge files
-                  and job JSONs (Challenges/), axiom checks (axcheck/), INTEGRATION.md and its 14 Oct addendum
-registrations/    The ledger: every registration PREREG00–25 with results, index in README.md
+build/            make_gf.py, make_gh.py, note_inventory.py, check_{ledger,bands,record,lean_xref,public_boundary}.py;
+                  Gf/ and Gh/ hold compiled sources and PDFs with GF_HASHES.txt
+brf2026/          The datum specification sheet (Draft 0.2)
+lean-modules/     Standalone Lean 4 package (lean-toolchain, lakefile.lean, verify_ci.py, 11 modules / 179 theorems),
+                  Challenges/ twins, axcheck/ logs, DECL_INDEX.json, and INTEGRATION.md addenda
+registrations/    The ledger: PREREG00–27 (31 rows), RECORD_HASHES.tsv (221 hashed files), record_index.tsv
 experiments/      One folder per experiment: registration, frozen scripts, run.log with clock times and hashes, results
-docs/             The closure plan, the package notes of 14 Oct, the status note of 9 Oct
+calibration/      5-minute Toy-to-Real Calibration Harness: zero-download Python verification suite
+guide/            Self-contained Interactive Field Guide: offline HTML/JS sandbox (`guide/index.html`)
+figures/          Editorial vector graphical abstract (`graphical_abstract.*`) & phase diagram (`phase_diagram.*`)
+docs/             Closure plan, package notes, RELEASE_CHECKLIST.md, LEAN_XREF.md, and PAPER_III_BLUEPRINT.md
 ```
 
 ## Reading order
 
-1. `brf2026/BRF2026_spec_sheet.pdf` — two pages: what the datum is and what stands behind each band.
-2. Paper I (`build/Gh/…vGh.pdf`) §1–§4: the bound, the min form, the ladder with the persistent rung, the coarse
-   packing converse, bounded geometry, the balloon as a corollary, the window.
-3. The note's status table (§ "What is and is not established") and its inventory by module.
-4. Paper II §1 (the one inequality and the five imports), §3–§5 (window, audit, rate-tail law), §7 (frontier),
-   Appendix C (the registered record).
-5. `registrations/README.md`, then any experiment folder.
+1. `guide/index.html` & `figures/graphical_abstract.png` — 60-second visual and interactive entry point.
+2. `LEDGER.md` (`python3 build/check_ledger.py`) — one auditable table linking every theorem, registration, and falsifier.
+3. `calibration/run_calibration.py --plot` — 5-minute toy-to-real verification on your own laptop (zero downloads).
+4. `brf2026/BRF2026_spec_sheet.pdf` — three pages: what the datum is and what stands behind each band.
+5. Paper I (`build/Gh/…vGh.pdf`) §1–§4, the note (`build/Gf/…note_vGf.pdf`), and Paper II (`build/Gf/…paper2…vGf.pdf`).
 
 ## Lean
 
 The kernel lives in `sentry-bio/addressability-limit`. The modules here (`BalloonCapacity`, `BalloonPacking`,
-`CoarseConverse`, `Persistent`, `Heredity`, the `Window` extension, `AuditFactors`, `Rigidity`) were compiled against
-that repository's pinned library (Lean 4.34.0-rc1, Mathlib as pinned) with every theorem on `propext`,
-`Classical.choice`, `Quot.sound` and no `sorry`; the axiom-check files and logs are in `lean-modules/axcheck/`. Each
-module ships a challenge file (the same statements with every proof replaced by `sorry`, type-checked) and a job JSON
-naming theorems, definitions and permitted axioms. `lean-modules/INTEGRATION.md` and the addendum say how they go
-into the kernel.
+`CoarseConverse`, `Persistent`, `CausalSeparation`, `ClockUniversality`, `Heredity`, the `Window` extension,
+`RateTail`, `AuditFactors`, `Rigidity`) were compiled against that repository's pinned library (Lean 4.34.0-rc1,
+Mathlib as pinned) with every theorem on `propext`, `Classical.choice`, `Quot.sound` and no `sorry`; the
+axiom-check files and logs are in `lean-modules/axcheck/`. Each module ships a challenge file (the same statements
+with every proof replaced by `sorry`, type-checked) and a job JSON naming theorems, definitions and permitted
+axioms. `lean-modules/INTEGRATION.md` and its addenda say how they go into the kernel.
 
 ## The registered record
 
@@ -77,12 +89,19 @@ data they concern; smoke tests are disclosed; one verdict per claim, scored by t
 reported beside the verdict, never in its place. Clock times come from `date` and the run logs. The index with
 every verdict is `registrations/README.md`.
 
-## Building
+## Building and verification
 
-The manuscripts compile with Tectonic 0.15 (`tectonic -X compile <file>.tex`). `build/make_gf.py` derives the Gf
-sources from the vG sources (typographic fixes only; it aborts if any replacement misses); `build/make_gh.py` derives
-Paper I's structural pass; `build/note_inventory.py` regenerates the note's inventory section from Paper I's
-appendix table. `paper1/texcheck.py` is the static check (environments, refs, cites, braces).
+- **Lean 4 (standalone, Task T1):** `cd lean-modules && lake build` builds all 11 downstream modules (179 theorems, zero `sorry`) against the pinned `sentry-bio/addressability-limit` kernel (`97e31280`) and Mathlib (`51c80a99cdb5`); `python3 lean-modules/verify_ci.py [--run-lake]` enforces zero `sorry` outside `Challenges/`, exact `Challenges/` parity, and standard axioms only.
+- **Contract, ledger, record integrity & cross-references:**
+  ```bash
+  python3 build/check_ledger.py
+  python3 build/check_bands.py --check-only
+  python3 build/check_record.py
+  python3 build/check_lean_xref.py --check-only
+  python3 build/check_public_boundary.py
+  python3 calibration/run_calibration.py
+  ```
+- **Manuscripts:** Compile with Tectonic 0.15 (`tectonic -X compile <file>.tex`). `build/make_gf.py` derives the Gf sources from the vG sources (typographic fixes only; aborts if any replacement misses); `build/make_gh.py` derives Paper I's structural pass; `build/note_inventory.py` regenerates the note's inventory section from Paper I's appendix table; `paper1/texcheck.py` runs static LaTeX checks.
 
 ## Data not in this repository
 
@@ -93,22 +112,15 @@ and derived alignments are excluded; each experiment's `run.log` carries the has
 Atlas base map v1.0 (186,527 genomes, recipe fingerprint `3b92fc2b…`) is referenced, not stored. See
 `experiments/README.md`.
 
-## Status, 15 October 2026
+## Status, 21 November 2026
 
-- PREREG23b (the rate-tail law on vertebrate mitogenomes) reported on the evening of 14 October: NOT SUPPORTED AS
-  REGISTERED (the registered truth-set rule's second clause was unsatisfiable by construction; recorded as a dated
-  amendment before any reader result); readings: the parameter-free finite-length prediction holds within 0.025 at
-  every tape length up to 512 for every reader; across the two real alignments the rate-weighted reader's gain is
-  absent where the spectrum is flat (α = 1.74) and present, of the predicted and growing size, where it has a slow
-  tail (a = 0.43), and absent under shuffled weights; the full-length shortfall below prediction is a function of
-  the reader (0.19 → 0.14 → 0.12 → 0.09 across the four readers) and sits on short internal edges, a bias that more
-  sequence does not average away (`experiments/horizon23b/RESULTS_PREREG23b.md`, readings 6–7 post hoc and dated;
-  ledger row 25). The depth exponents remain untested; the third design is Paper II §7.2 item (1).
-- Paper II (15 October): the PREREG23b readings folded into §5.3 with the shortfall table, §7.2 and Appendix C;
-  the three-lever pass run to the extent the paper needed it (abstract and version note cut, three paragraphs
-  compressed, ledger as a breakable table, bibliography coherence); 17 pages. The pre-pass source is kept in
-  `paper2/archive/`.
-- Paper I version Gh is the candidate release text pending one end-to-end read; Gf is the pre-pass text.
-- The spec sheet needs the realisation name, the partner institutions and the archaeal band label.
-- Open mathematically: the clock-ULF separation question, the best-reader window, the hyperbolic equality's
-  formalisation (Skenderi), and the persistent rung outside bounded geometry (pinned to the scale gap).
+- **Three new Lean 4 modules compiled, axiom-checked (`[propext, Classical.choice, Quot.sound]`, zero `sorry`), and challenge-checked:**
+  - `CausalSeparation.lean`: proves causality is the upper Lipschitz half (`causal_upper_lipschitz`), and proves the sharp four-rung separation on the balloon (`balloon_four_rung_separation`: `C_rel = 0 < log 2 = C_{Stable 0 ∧ Causal 3} = C_caus = C_pers = C_block`), isolating the lower relational bound ("the one inequality") as the sole source of capacity tax.
+  - `ClockUniversality.lean`: resolves Paper I's Question 3.4 in favour of universality — unconditional `(1,0)`-isometry universality over arbitrary clock-ULF sources (`clock_ulf_isometry_capacity`), plus reduction from the named `MetricRamsey` hypothesis (BLMN 2005 / Mendel–Naor 2007) to universal clock-ULF ultrametric (4-point tree) capacity `sup_D C_{clock-ULF trees, Rel(D,0)} = c · h_pack` (`clock_ulf_tree_universality`), narrowing Question 3.4 to fixed-`D` and retentive clock-ULF trees.
+  - `RateTail.lean`: machine-checks the census-reader Kesten–Stigum min-form reduction (`censusRatio_eq`) and the strict rate-tail exponent hierarchy `1/(2(a+1)) < 1/(a+2)` with exact finite-`L` power-law inversions.
+- **Three new pre-registered empirical loops completed (PREREG25–27; 31 verdict rows total in `registrations/README.md`):**
+  - **PREREG25** (`experiments/closure/mi_within/`): retired PREREG24's pooled-colony MI estimator by synthetic control (`+1.31` bits fake MI on a symmetric binary tree, `-0.95 ± 0.07` bits on its own exact model) and ran strictly within-colony DPI + matched null-subtracted MI + LOO Hamming decoding on both splits. Verdict `NOT AS REGISTERED` on full rule (`W1`, `W2`, `W4_ns` all PASS on both splits): within-colony null-subtracted MI closes at `g = 1–4` (`+0.034` to `-0.166` log-error), raw empirical MI closes within `0.7–3%`, LOO accuracy closes at `g = 3–4` and isolates a localized `-0.09` first-division residual.
+  - **PREREG26** (`experiments/horizon26_atlas/`): closed BRF2026 Open Item (1) and diagnosed Open Item (2) on raw frozen 136-D 4-mer coordinates across 77,330 bacterial + 5,867 archaeal GTDB r220 genomes. `A1` PASSES all 4 clauses (`t_0.75 = 0.105` subst/site, `ρ = −0.929`, `n = 1,846`); leak-free LOO Euclidean centroids hold `0.85–0.92` through `t = 1.45`; Archaea is `2×` more anisotropic (`eff_rank = 33.2` vs `67.3`, top-10 variance `44.5%` vs `25.4%`) with intact raw centroid separability (`0.86–0.92`). (Leaky Mahalanobis arm retired.)
+  - **PREREG27** (`experiments/two_faces/`): tested the Two Faces of Heredity in Wright–Fisher populations. Missed threshold margins by `0.01–0.04` (`NOT AS REGISTERED`), establishing two clean readings: crossing Eigen's error threshold flips both faces simultaneously (`f_master 0.318 → 0.000`, `g_read 0.334 → 0.771`), and purifying selection compresses coalescent depth `11.6×` (`125 → 10.8` gens), erasing genealogy at low `μ` (`0.95 → 0.34`, Quadrant 2 realized) while pulling saturated high-`μ` branches back inside the window (`0.56 → 0.996`).
+- **All four documents (Paper I vGh2/vG2f, Paper II vG2f, Note vG2f, BRF2026 v0.2) and the graphical abstract (`figures/graphical_abstract.{png,pdf,svg}`) compiled cleanly with Tectonic 0.15 and verified with `paper1/texcheck.py`.**
+- **Remaining open items:** mathematically, fixed-distortion and retentive clock-ULF tree separation (Question 3.4), the best-reader window, Skenderi formalisation, and the persistent rung outside bounded geometry; empirically, the third rate-class test on real alignments (Paper II §7.2(1)), first-division intMEMOIR editing (§7.2(2)), and anisotropic archaeal kernel calibration (§7.2(3)).

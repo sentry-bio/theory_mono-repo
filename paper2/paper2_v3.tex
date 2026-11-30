@@ -1,0 +1,446 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,colorlinks=false,pdfborder={0 0 0}]{hyperref}
+\usepackage{caption}
+\usepackage{xcolor}
+
+\graphicspath{{figures/v3/}{../figures/v3/}}
+\raggedbottom
+
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.7ex plus 1ex minus .2ex}{1ex}
+\titlespacing*{\subsection}{0pt}{1.3ex plus .8ex minus .2ex}{0.6ex}
+\setlength{\parindent}{1.4em}\setlength{\parskip}{0pt}
+\renewcommand{\headrulewidth}{0.4pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Fenn \& Fenn}
+\fancyhead[R]{\small\scshape Evolution as Active Geometry (v3)}
+\fancyfoot[C]{\small\thepage}
+\captionsetup{font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+
+\newcommand{\hpack}{h_{\mathrm{pack}}}
+\newcommand{\heff}{h_{\mathrm{eff}}}
+\newcommand{\Crel}{C_{\mathrm{rel}}}
+\newcommand{\Cblock}{C_{\mathrm{block}}}
+\newcommand{\Hk}{\mathbb{H}^n_\kappa}
+\newcommand{\Htwo}{\mathbb{H}^2}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+{\LARGE\bfseries Evolution as Active Geometry}\\[4pt]
+{\Large\bfseries Descent Under the Addressability Limit}\\[14pt]
+{\large Rohit Fenn\textsuperscript{1}\ \ and\ \ Amit Fenn\textsuperscript{1}}\\[4pt]
+{\small\textsuperscript{1}Sentry Bio, Inc., USA \quad $\cdot$ \quad Correspondence: \texttt{research@sentry.bio}}\\[3pt]
+{\small\itshape Version 3 --- November 2026 \quad (Supersedes bioRxiv 2026.03.09.710612v2; continuity table in Appendix~A)}
+\end{center}
+
+\vspace{6pt}\noindent\rule{\textwidth}{0.4pt}\vspace{6pt}
+
+\noindent\textbf{Abstract.}
+Heredity has two faces. The forward face, framed by Maynard Smith and Szathm\'ary, asks how many distinct types a replicator can maintain for selection to choose among. The backward face asks how much of a lineage's ancestry its present genome still makes readable. Every newly arising lineage demands both an \emph{address} that distinguishes it from living cousins and a \emph{route} back to its parent. A companion paper proves that any system meeting both demands operates inside a two-sided \emph{Addressability Corridor} between stochastic forgetting and geometric packing, $2\rho<\beta\le C_{\mathcal A}(M,c)\le c\,\hpack(M)$. Here we measure where biological descent actually sits inside that corridor under pre-registered decision rules (31 registrations, Appendix~\ref{app:record}). Life almost never runs short of room; it runs short of time. Identity is kept cheaply---logarithmic in lineage count and aided by faster mutation---whereas genealogy is dear and changes scaling class across the Kesten--Stigum line $\beta=2\rho$ within $3\%$ of a parameter-free prediction (price ratio within $7\%$). Alignment-free composition readers carry the genealogical worth of only $1$--$2$ aligned sites regardless of genome length: on a frozen 136-dimensional 4-mer base map across $83{,}197$ GTDB genomes, pairwise quartet recovery crosses $0.75$ at $0.105$ substitutions per site while clade centroids stay at $0.85$--$0.92$ through phylum depth, diagnosing a $2\times$ covariance anisotropy in Archaea. Genealogy fails in two separable ways---quietly under finite-tape erasure (repaired by sequence length) or wrongly under horizontal mixing (flat floor, localized in alignment blocks separating mixing $94$--$100\%$ from heterotachy $4$--$6\%$). On an engineered cellular lineage recorder (intMEMOIR), a six-factor audit closes in states and within-colony mutual information ($\eta_{\mathrm{MI}}=0.10$--$0.16$) and isolates a localized first-division editing residual. Under heterogeneous site rates, readable depth obeys a power law identical in form to multiscale synaptic memory, holding without free parameters to $512$ sites on vertebrate mitogenomes before hitting a reader-dependent short-edge floor. In Wright--Fisher populations, crossing Eigen's error threshold switches type maintenance off and genealogy readability on simultaneously. No measured biological medium approaches its geometric ceiling.
+
+\vspace{5pt}
+\noindent{\small\itshape\sloppy Keywords: phylogenetics; horizontal gene transfer; information capacity; Kesten--Stigum threshold; lineage recorders; alignment-free methods; addressability\par}
+
+\vspace{6pt}\noindent\rule{\textwidth}{0.4pt}\vspace{8pt}
+
+% =====================================================================
+\section{Heredity's two faces, and the compass of this paper}\label{sec:intro}
+% =====================================================================
+
+Heredity carries two obligations that look alike at short range and pull apart at depth. Maynard Smith and Szathm\'ary distinguished limited from unlimited heredity along its \emph{forward} face: how many distinct types a carrier holds for natural selection to choose among, separating template replicators ($a^L$ states) from compositional ensembles (polynomial in $L$) \cite{maynardsmithszathmary1995,szathmary2000}. This paper investigates heredity's \emph{backward} face: how much of a lineage's branching past its present record still preserves, and what a bounded reader can recover from it.
+
+Every newly arising lineage needs two different objects from its genome. It needs an \emph{identity}---an address distinguishable from every other living lineage without collision. And it needs a \emph{genealogy}---a metric route back through its ancestors. Cast formally, both demands flow from one geometric inequality established in our companion paper \cite{fennfenn2026}:
+\[
+D^{-1}d_S(u,v)-K\;\le\;d_M(\mathrm{addr}\,u,\mathrm{addr}\,v),
+\]
+which at sister distance is the resolution condition for identity and at cousin distance is the separation condition that keeps ancestry legible. Every empirical breakdown documented below is a failure of that single inequality at some depth.
+
+\medskip
+\noindent\textbf{The Addressability Corridor.} We import five proved results from Paper~I \cite{fennfenn2026} without re-deriving them: the packing ceiling $\beta\le c\,\hpack$ (and finite-depth min form), the four-rung ladder separating block identity from relational genealogy, the five-factor audit identity $\eta=\prod_{i=1}^5 f_i\le1$, Buneman's four-point tree classifier \cite{buneman1971}, and the random writer's finite-tape window. Together, packing and stochastic erasure squeeze every branching historical medium inside two walls:
+\[
+\boxed{\ 2\rho\;<\;\beta\;\le\;\eta\,C_{\mathcal A}(M,c)\;\le\;c\,\hpack(M)\ }.
+\]
+Below the left wall ($\beta\le2\rho$), stochastic overwriting erases deep ancestry; above the right wall ($\beta>C_{\mathcal A}$), deterministic packing collisions fold distant cousins together. In any Euclidean host, $\hpack(\mathbb R^d)=0$ collapses the corridor to empty for every $\rho\ge0$; in constant-curvature hyperbolic space $\Hk$, keeping the corridor open requires $\sqrt\kappa>2\rho/(c(n-1))$. Like Shannon's channel capacity, the right wall is a ceiling that uncoded processes rarely approach. Heredity, we will show, is uncoded: natural genomes sit orders of magnitude below the right wall ($\eta\approx10^{-6}\text{--}0.02$) and live against the left wall and its slow-rate tails.
+
+\medskip
+\noindent\textbf{The compass: room, tape, and reader.} One three-way distinction governs every experiment in this paper. The \emph{room} is the branching process of descent itself. The \emph{tape} is the finite genome written by mutation after the fact. The \emph{reader} is the algorithm that translates the tape back into identities or trees. Conflating those three objects was the root error of earlier versions of this work, which tried to read curvature or exponential growth of the room directly off a bounded reader's image of the tape; both earlier claims are retired by name and audited in Appendix~\ref{app:continuity}.
+
+\medskip
+\noindent\textbf{Instruments that refuse and registrations that can fail.} Every empirical result below rests on an instrument capable of returning \emph{no signal} past its horizon and on a dated pre-registration written before the data were read (31 registrations, Appendix~\ref{app:record}). Roughly half missed one or more registered clauses; every miss is reported alongside every pass, because an evidentiary frame that never triggers its own kill lines has never been tested. Table~\ref{tab:claims} summarizes what this paper claims and the exact evidentiary layer of each result.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.5cm}>{\raggedright\arraybackslash}p{1.6cm}>{\raggedright\arraybackslash}p{6.2cm}@{}}
+\toprule
+\textbf{Finding} & \textbf{Layer} & \textbf{Evidentiary Status} \\
+\midrule
+Remembering descent requires exponential room & Theorem & Deduced from Paper~I; \emph{not} measured here (KEGG pathway metric certified polynomial, PREREG18, \S\ref{sec:room}). \\
+Identity is cheap; genealogy changes scaling class at $\beta=2\rho$ (\S\ref{sec:prices}) & Ladder / Window & Measured within $3\%$ (line) and $7\%$ (price ratio) of parameter-free prediction (PREREG15--16). \\
+Composition readers equal $1$--$2$ aligned sites regardless of length (\S\ref{sec:comp_worth}) & Reader & Closed-form prediction confirmed in 24/24 cells within 3~SE (PREREG17; length-ratio rule missed). \\
+Poverty recovers; mixing floors in alignment blocks (\S\ref{sec:exits}) & Diagnostic & Two-part discriminator separates mixing ($94$--$100\%$ blocked) from heterotachy ($4$--$6\%$, PREREG19b). \\
+Six-factor audit closes on intMEMOIR recorder (\S\ref{sec:audit}) & Audit & Closes in states ($\eta=0.12$--$0.20$, PREREG20) and within-colony MI ($\eta_{\mathrm{MI}}=0.10$--$0.16$, PREREG25), isolating a $-0.09$ $g=1$ residual. \\
+4-mer base map pairwise horizon $t_{0.75}=0.105$; centroids hold to phylum depth (\S\ref{sec:atlas}) & Reader & Measured on $83{,}197$ GTDB r220 genomes (PREREG26 A1 pass); diagnoses $2\times$ archaeal covariance anisotropy. \\
+Gamma rate-tail power law $L^{1/(2(a+1))}<L^{1/(a+2)}$ (\S\ref{sec:ratetail}) & Law-shaped & Exact finite-$L$ curves confirmed in simulation (PREREG22); mitogenomes match to $L=512$ before short-edge floor (PREREG23/23b). \\
+Forward type vs.\ backward genealogy flip across Eigen threshold (\S\ref{sec:twofaces}) & Two faces & Wright--Fisher flip ($L=32\to64$: master $0.318\to0$, genealogy $0.334\to0.771$) and $11.6\times$ purifying compression (PREREG27). \\
+Hyperbolic host forced / process saturates room & IIa, IIb & Open; \emph{not} claimed. Every measured $\eta\ll1$; v2 state-equation estimator retired (Appendix~\ref{app:continuity}). \\
+\bottomrule
+\end{tabular}
+\caption{Layer-by-layer summary of claims in this paper.}
+\label{tab:claims}
+\end{table}
+
+% =====================================================================
+\section{The room: what the theorem proves, and what the kill line retired}\label{sec:room}
+% =====================================================================
+
+Figure~\ref{fig:quadrant} sets the geometry of the entire paper on two independent axes: \emph{growth class} (how fast ball occupancy grows with radius) and \emph{quartet defect $\delta$} (how far pairwise distances depart from an additive tree). A silent third coordinate asks whether the metric being plotted is the room, the tape, or a reader's projection of the tape.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[scale=0.96,every node/.style={font=\small}]
+  \def\x{4.4}\def\y{2.3}
+  \draw[thick,-Latex] (0,0) -- (0,2*\y+0.55) node[above,rotate=90,anchor=south] {\textbf{growth class}};
+  \draw[thick,-Latex] (0,0) -- (2*\x+0.55,0) node[right] {\textbf{tree defect} $\delta$};
+  \draw[thick] (0,\y) -- (2*\x,\y);\draw[thick] (\x,0) -- (\x,2*\y);
+  \node at (\x/2,2*\y+0.32) {\itshape tree-like ($\delta\!\approx\!0$)};
+  \node at (\x+\x/2,2*\y+0.32) {\itshape reticulate ($\delta\!>\!0$)};
+  \node[rotate=90] at (-0.78,1.5*\y) {\itshape exponential};
+  \node[rotate=90] at (-0.78,0.5*\y) {\itshape polynomial};
+  \node[align=center] at (\x/2,1.5*\y) {\bfseries descent itself\\[2pt]\small by Paper~I theorem;\\ not measured here};
+  \node[align=center] at (\x+\x/2,1.5*\y) {\bfseries HGT-rich descent\\[2pt]\small \S\ref{sec:exits}: mixed cell\\ (flat floor + block structure)};
+  \node[align=center] at (\x/2,0.5*\y) {\small \bfseries KEGG functional metric\\[2pt]\small tree-like by quartets ($0.32$),\\ polynomial by growth (PREREG18):\\ a bounded reader's image};
+  \node[align=center] at (\x+\x/2,0.5*\y) {\small networked \&\\ capacity-limited};
+\end{tikzpicture}
+\caption{\textbf{The governing compass: growth class against tree defect $\delta$.} Exponential room for remembering descent follows deductively from Paper~I. When tested by the pre-registered growth-class gate (PREREG18), the $868$-dimensional KEGG functional metric proved tree-like by quartets ($0.323$) yet polynomial in ball growth---landing cleanly in the lower-left cell as a bounded reader's image.}
+\label{fig:quadrant}
+\end{figure}
+
+By Paper~I (Corollary~2.4), any process retaining exponentially accumulating lineages occupies exponential room. An earlier draft (v3.5) sought to \emph{measure} that exponential room directly in KEGG ortholog profiles across $1{,}935$ genomes \cite{kanehisa2000}, whose four-point defect ratio is $0.323$ against a dimension-matched Euclidean null. That draft named a single decisive kill line: run a certified growth-class gate (verified $13/13$ on synthetic exponential and polynomial hosts, Appendix~\ref{app:certs}) on the KEGG metric.
+
+Under PREREG18, the kill line fired cleanly. From $25$ centres, $21$ read polynomial and only $1$ exponential (compared with $24$ polynomial on a matched Gaussian null; a random replicate read $18$ polynomial and $5$ exponential), with ball occupancy scaling as $r^2$ to $r^4$. The lesson matches Paper~I's bridge exactly: four-point defect tests tree-likeness, not growth class, and an $868$-coordinate pathway vector is a bounded reader's image of a genome (\S\ref{sec:comp_worth}), which can grow polynomially even when the underlying descent is exponential. We retire the claim that exponential room has been measured in functional space, and turn to the tape and the reader---where the measurements bind.
+
+% =====================================================================
+\section{Identity is cheap; ancestry is dear}\label{sec:prices}
+% =====================================================================
+
+Paper~I's four-rung ladder separates \emph{identity} (distinguishable endpoints) from \emph{genealogy} (preserved ancestral routes). On a biological tape written by mutation, those two tasks obey completely opposite economics.
+
+\subsection{The line and the price wedge}
+
+On a tree branching at rate $\beta$ with a four-letter Jukes--Cantor tape forgetting at rate $\rho=4\mu/3$, the Kesten--Stigum line $\beta=2\rho$ \cite{kestenstigum1966,ekps2000,mossel2004,dmr2011,rochsly2017} splits reconstruction into two scaling regimes. Above the line, recovering deep splits requires $O(\log n)$ sites; below it, the cost explodes as a power of $n$. Identity behaves in the opposite direction: naming $n$ lineages requires only $\sim\log_4 n$ sites and becomes \emph{cheaper} as substitution rises (Paper~I, Proposition~4.1).
+
+On a pre-registered synthetic Yule harness, a census reader reproduced all three genealogical growth classes (subcritical, critical, supercritical) within $3\%$ of the parameter-free transition $\beta=2\rho$ (PREREG15), while the ratio of genealogy cost to identity cost matched the closed-form prediction within $7\%$ at every rate (PREREG16). A companion test of four-letter binary tightness (PREREG15b) confirmed the transition cleanly in all four-letter cells while leaving its formal verdict open due to an over-tight stability rule on a two-letter control cell.
+
+\subsection{What a composition reader is worth}\label{sec:comp_worth}
+
+An alignment-free reader that inspects only $k$-mer counts rather than ordered sites is structurally bounded before any experiment runs: sequences of length $L$ over an $a$-letter alphabet admit $a^L$ ordered histories but at most $(L+2)^{a^k}$ distinct $k$-mer spectra (Szathm\'ary's template-versus-ensemble gap \cite{szathmary2000}, formalized in \texttt{Heredity.lean}).
+
+How many aligned sites is a $k$-mer spectrum worth for recovering ancestry? A closed-form mode analysis (PREREG16--17) predicts that letter counts equal $1$ aligned site below $\beta=2\rho$ (where clade composition is Gaussian) and rise modestly above it. Tested across rates, depths, and genome lengths in PREREG17, a 4-mer reader matched the closed-form level in $24/24$ cells within three standard errors: composition is worth $1.0$--$1.3$ aligned sites below the line and roughly $2$ sites at $1.5\times$ the line, decaying toward $1$ with depth regardless of genome length \cite{wan2010}. (PREREG17's formal verdict scored \texttt{NOT PREDICTED} on a secondary length-ratio band mis-sized against small-cell sampling variance; both the verdict and the 24/24 level match are reported in Appendix~\ref{app:record}.) Longer genomes cannot rescue pairwise composition past its horizon.
+
+\subsection{Two exits from genealogy, and the block-structure diagnostic}\label{sec:exits}
+
+When a reconstructed tree disagrees with true descent, two structurally different failures can be at work, and on known ground truth they separate cleanly (Figure~\ref{fig:poverty_mixing}A):
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \emph{Poverty (finite-tape erasure).} Under pure vertical substitution, identity remains near ceiling while deep quartets become undecidable. Yet the failure is quiet and recoverable: as alignment length increases toward $800{,}000$ sites, decided accuracy climbs steadily toward $1.0$ and undecidability shrinks logarithmically.
+\item \emph{Mixing (horizontal transfer).} Sweeping horizontal transfer upward leaves identity intact (even raising witness counts from $247$ to $254$) and drives undecidability to zero, yet pins decided accuracy to a flat, unrecoverable floor ($0.92$ at $f=0.15$; $0.86$ at $f=0.30$) across a $16\times$ increase in alignment length. Scored against both topologies, misplaced blocks point confidently to the donor tree ($98.7\%$).
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p2_fig2_poverty_mixing.pdf}
+\caption{\textbf{Poverty recovers; mixing floors in alignment blocks (PREREG19 \& 19b).} \emph{A.} Decided quartet accuracy versus alignment length $L$: vertical erasure (\emph{poverty}, $D=2.0,3.0$) recovers steadily with $L$, whereas horizontal transfer (\emph{mixing}, $f=0.15,0.30$) remains pinned at an unrecoverable floor across a $16\times$ increase in sequence. \emph{B.} Across-window variance ratio $\phi$ for wrong quartets ($20$ windows against the exact hypergeometric permutation null $\chi^2_{19}/19$): heterotachy tracks the null ($\phi_{\mathrm{med}}=0.94$--$0.97$, $4.5$--$6.4\%$ blocked), while mixing concentrates in contiguous blocks two to three orders of magnitude higher ($\phi_{\mathrm{med}}=208$--$880$, $94.2$--$100\%$ blocked).}
+\label{fig:poverty_mixing}
+\end{figure}
+
+Can model misspecification mimic a mixing floor? PREREG19 ran the control directly. Gamma rate variation and base-composition skew under a misspecified Jukes--Cantor reader recovered cleanly ($0.97$--$1.00$ by $800{,}000$ sites), whereas clade-specific \emph{heterotachy} produced a slow near-floor ($0.911\to0.927$). A recovery floor alone is therefore not specific to mixing.
+
+What separates them decisively is \emph{where} the wrong signal sits along the tape. A transferred segment lives in contiguous alignment blocks; heterotachy biases sites exchangeably across the genome. Summing per-site quartet margins across $20$ windows and normalizing across-window variance against its exact site-permutation null gives a statistic $\phi$ following $\chi^2_{19}/19$ under exchangeable sites (PREREG19b, Figure~\ref{fig:poverty_mixing}B). Under mixing, $100\%$ ($D=1$) and $94.2\%$ ($D=2$) of wrong quartets exceed the 95th percentile ($\phi_{\mathrm{med}}=880$ and $208$); under heterotachy, only $4.5\%$ and $6.4\%$ do ($\phi_{\mathrm{med}}=0.94$ and $0.97$, the nominal null itself). The specific diagnostic for real genomes is therefore two-part: a length-invariant recovery floor \emph{plus} block-structured wrong quartets.
+
+\subsection{Horizontal transfer in real genomes}
+
+Two independent analyses place real mobile gene families squarely in the mixed cell. Across COG functional categories \cite{tatusov2000}, four categories enriched for mobile and regulatory elements (V, W, B, X) demand sharply higher effective dimensionality than core pathways (mean elbow $k=57.7$ vs.\ $129$ at the tail). Independently, placement on a frozen single-tree coordinate chart fails $7.7\times$ more often for known horizontally transferred families than for vertical core metabolism (which shows zero placement failures), while distinguishability remains untouched.
+
+\subsection*{The reading}
+\begin{quote}\itshape
+Identity is an address on the tape; genealogy is a path in the room. The genome keeps the address cheaply and the path expensively, and the price of the path changes class at one line, where branching meets twice the tape's forgetting. When the encoding fails the path it fails quietly---which more sequence repairs---or wrongly, which it does not; and the wrong failure is written in blocks.
+\end{quote}
+
+% =====================================================================
+\section{The audit: where each medium loses its past}\label{sec:audit}
+% =====================================================================
+
+Paper~I factors realized efficiency against the packing ceiling into five stages,
+\[
+\eta=\frac{\beta_{\mathrm{read}}}{c\,\hpack}
+=\underbrace{\frac{\Crel}{\Cblock}}_{\text{availability}}\cdot\underbrace{\frac{\beta_{\mathrm{written}}}{\Crel}}_{\text{writing}}\cdot\underbrace{\frac{\beta_{\mathrm{kept}}}{\beta_{\mathrm{written}}}}_{\text{retention}}\cdot\underbrace{\frac{\beta_{\mathrm{distinct}}}{\beta_{\mathrm{kept}}}}_{\text{collisions}}\cdot\underbrace{\frac{\beta_{\mathrm{read}}}{\beta_{\mathrm{distinct}}}}_{\text{reading}}.
+\]
+As an identity this is algebra; as an experiment it is a budget. Estimate each ratio from its own physical mechanism, multiply, and compare with observed recovery; any residual exposes an unnamed loss.
+
+\subsection{Closure on an engineered cellular recorder (intMEMOIR)}
+
+The synthetic lineage recorder intMEMOIR (ten irreversible three-state integrase sites across $107$ imaged cell colonies, split $60$ train / $47$ test \cite{chow2021}) allows every stage to be parameterized independently from training colonies alone. Availability and retention are unity by the chemistry; writer speed, collisions, and readout noise ($13.6\%$ of cells read with $27\%$ per-site error) are fitted separately.
+
+In state counts (PREREG20), the five-factor independent-site chain over-predicted distinct lineages by $+9\%$ to $+31\%$ across generations $g=1\text{--}5$. Adding the sixth loss declared in advance---\emph{correlated writing} (clumped edits and heritable quiet sub-lineages)---closed the chain within $|\log(\text{pred}/\text{obs})|\le0.035$ at $g=1\text{--}4$ ($0.11$ at $g=5$; $\le0.09$ on the swap split), with state efficiency $\eta=0.12\text{--}0.20$. Yet raw state counts revealed Paper~I's exact caveat: noisy readout \emph{raised} distinct state counts by $3$--$16\%$ by fabricating spurious edits.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p2_fig3_recorder_audit.pdf}
+\caption{\textbf{Six-factor audit closes in within-colony mutual information and isolates first-division editing (PREREG25).} \emph{A.} Within-colony empirical mutual information on held-out intMEMOIR colonies (main and swap splits): the five-factor independent writer overshoots by $+15$--$18\%$, whereas the six-factor correlated writer matches observed MI within $0.7$--$3.0\%$ across $g=1\text{--}4$. \emph{B.} On a noise-immune leave-one-leaf-out (LOO) Hamming decoder, the six-factor model cuts five-factor error $5$--$10\times$ and closes cleanly at $g=3$--$4$ on both splits, isolating a localized $-0.09$ residual specifically at the first cell division ($g=1$).}
+\label{fig:recorder_audit}
+\end{figure}
+
+Moving from state counts to mutual information required catching a subtle statistical trap. Our first information registration (PREREG24) pooled $400$ simulated colonies into a single $3^{10}=59{,}049$-state histogram and failed closure with negative out-of-sample scores ($-0.35$ to $-0.98$ bits). A synthetic control proved this was a pooling artifact: pooling independent colonies measures \emph{marginal} MI (identically zero on a symmetric tree by label exchangeability), while $400$ draws in $59{,}049$ states overfit support by $+1.31$ bits in-sample and $-0.95\pm0.07$ bits out-of-sample on the exact generating model.
+
+Retiring PREREG24's pooled estimator and replacing it with strictly \emph{within-colony} estimators plus a noise-immune leave-one-leaf-out (LOO) Hamming decoder (PREREG25, Figure~\ref{fig:recorder_audit}) resolved the audit cleanly on both splits:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Strict data-processing order:} collisions ($0.979$--$0.994$), correlation ($0.815$--$0.933$), and reading ($0.927$--$0.968$) stay strictly below unity, and readout noise strictly reduces LOO bits at every generation, confirming that the state-count reading anomaly was purely the metric.
+\item \emph{Information closure:} null-subtracted within-colony MI closes across $g=1\text{--}4$ on both splits, raw empirical MI matches the six-factor writer within $0.7$--$3.0\%$ ($2.253$ vs.\ $2.255$ bits at $g=3$ main, against $2.596$ for five factors), and true information efficiency is $\eta_{\mathrm{MI}}=0.10$--$0.16$.
+\item \emph{Localized biology:} on the LOO Hamming decoder, the six-factor model cuts error $5$--$10\times$ and closes at $g=3$--$4$ on both splits, missing full registered closure solely by a $-0.09$ gap at the first division ($g=1$: $0.755$ vs.\ $0.850$ main; $0.742$ vs.\ $0.827$ swap), pointing directly to delayed or sister-correlated initial editing.
+\end{enumerate}
+
+\subsection{The cross-medium efficiency ledger}\label{sec:eff_table}
+
+Applying the same operational audit to the 136-dimensional bacterial composition base map ($186{,}527$ genomes) yields $\eta=0.008$--$0.02$ at genus depth: availability is the dominant loss ($0.62\to0.46$ in Bacteria; $0.35\to0.31$ in Archaea), retention is unity at genus scale, and real genera sit more compactly than isotropic Gaussian family kernels predict. Table~\ref{tab:efficiency} gathers every measured medium on one scale.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.9cm}>{\raggedright\arraybackslash}p{4.1cm}>{\raggedright\arraybackslash}p{3.0cm}@{}}
+\toprule
+\textbf{Medium} & \textbf{Realized $\boldsymbol\eta$} & \textbf{Binding Losses} & \textbf{Provenance} \\
+\midrule
+Engineered recorder (intMEMOIR) & $0.12$--$0.20$ (states); $0.10$--$0.16$ (within-colony MI) & Writer speed, correlated writing; localized $g=1$ LOO residual & PREREG20, PREREG25 (held-out splits) \\
+Genome sequence & $10^{-6}$--$10^{-5}$ & Room unused; erasure and reader bind & Analytic ($L=3\cdot10^6$, $p=0.1$) \\
+Genome composition (4-mer base map) & $0.008$--$0.02$ (genus depth) & Availability ($0.31$--$0.62$); intra-genus compaction & PREREG20 Atlas arm (on PREREG9 images) \\
+Natural CRISPR arrays & Horizon $10$--$100\times$ below capacity & Spacer erasure & PREREG10 ($56$ species) \\
+Hippocampal place code & $\approx0.38$ (Fisher-opt.\ $0.41$) & Reader-optimal interior (bridge refuted, PREREG14) & 2025 source data \\
+\bottomrule
+\end{tabular}
+\caption{Cross-medium audit efficiencies. No natural medium approaches its geometric ceiling ($\eta=1$).}
+\label{tab:efficiency}
+\end{table}
+
+No natural medium approaches its ceiling; even the engineered recorder reaches one-fifth of its room. (An earlier v3.5 comparison of patristic ball exponents $1.76$--$2.17$ bits per substitution-per-site against the two-bit-per-site alphabet ceiling is withdrawn as a units error; they are kept simply as descriptive ball-growth readings.)
+
+% =====================================================================
+\section{Horizons, the rate-tail law, and the two faces of heredity}\label{sec:horizons}
+% =====================================================================
+
+\subsection{Composition's pairwise horizon and archaeal anisotropy}\label{sec:atlas}
+
+For a mean-reverting compositional trait broadcast on a tree at mean-reversion rate $\theta$, the Gaussian broadcast threshold is again $\beta=2\theta$ \cite{mosselperes2003}. Yet two readers experience it completely differently: a \emph{pairwise} four-point reader pays an exponential cost in depth on either side of the line because it relies on a single pair's covariance, whereas an \emph{ancestor-aware} clade-centroid reader pools leaves to preserve signal whenever $\beta>2\theta$.
+
+Across $36$ held-out bacterial families (PREREG21), frozen family kernels predicted both readers with zero fitted parameters: pairwise recovery $0.733$ (predicted $0.726$) versus clade-centroid recovery $0.897$ (predicted $0.892$), with centroids winning in $32/36$ families. Every bacterial family sits deep in the supercritical regime ($\beta-2\theta\in[+6,+16]$). In Archaea ($9$ families), however, isotropic family kernels failed, under-predicting both readers just as in PREREG9.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p2_fig4_atlas_horizon.pdf}
+\caption{\textbf{The frozen 4-mer base map horizon and archaeal anisotropy (PREREG26).} \emph{A.} Across $1{,}846$ depth-balanced bacterial quartets on the raw frozen 136-D base map (GTDB r220), pairwise quartet recovery drops monotonically ($\rho=-0.929$), crossing $0.75$ at $t_{0.75}=0.105$ substitutions per site ($t_{0.80}=0.093$). By contrast, leak-free LOO Euclidean clade centroids remain at $0.85$--$0.92$ through phylum depth ($t=1.45$--$1.55$) in both Bacteria and Archaea, proving that $t_{0.75}=0.105$ is a \emph{reader} horizon. \emph{B.} Trait variogram and eigenspectrum across $77{,}330$ Bacterial and $5{,}867$ Archaeal genomes: Archaea carries half the effective rank ($33.2$ vs.\ $67.3$; top-10 variance $44.5\%$ vs.\ $25.4\%$), diagnosing why isotropic family kernels failed in Archaea while raw centroids held.}
+\label{fig:atlas_horizon}
+\end{figure}
+
+PREREG26 extended this test across the entire depth of GTDB r220 ($77{,}330$ bacterial and $5{,}867$ archaeal genomes \cite{parks2022}) on the raw, frozen 136-dimensional whitened 4-mer base map (Figure~\ref{fig:atlas_horizon}). Three crisp findings emerged:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Exact pairwise horizon:} across $1{,}846$ depth-balanced bacterial quartets ($\tau\in[0.05,0.20]$), pairwise accuracy fell monotonically ($\rho=-0.929$) from $0.872$ at $t=0.079$ to $0.436$ at $t=1.04$, crossing $0.75$ at $t_{0.75}=0.105$ subst/site---half the idealized neutral $0.20$ estimate, tracking the drop from $156$ neutral 4-mer channels to real bacterial genomes' effective rank of $67.3$ (passing all four A1 clauses).
+\item \emph{Deep clade-centroid persistence:} leak-free LOO Euclidean clade centroids beat pairwise quartets in all $10$ depth bins and never collapsed below $0.80$, holding $0.854$--$0.923$ to phylum splits at $t=1.45$ (so A2's collapse clause did not trigger). The $0.105$ wall is a \emph{pairwise reader} boundary, while the broadcast line $\beta=2\theta$ remains supercritical across phyla on dense trees.
+\item \emph{Archaeal diagnosis:} on the exact same raw coordinates, Archaea exhibits half Bacteria's effective rank ($33.2$ vs.\ $67.3$; top ten eigenvalues hold $44.5\%$ vs.\ $25.4\%$ of variance), yet its raw clade-centroid accuracy equals or exceeds Bacteria ($0.860$--$0.920$ through $t=1.55$). The earlier archaeal failure lay in isotropic family-kernel modeling, not in the base map. (A shrinkage-Mahalanobis arm in PREREG26 pooled covariance prior to leave-one-out split and is retired as leaky.)
+\end{enumerate}
+
+\subsection{The law-shaped claim: readable depth and the rate spectrum}\label{sec:ratetail}
+
+A copied genome is a palimpsest: the same substitution process writes recent splits and overwrites ancient ones. Under Jukes--Cantor at uniform site rate $r$, split Fisher information decays as $e^{-16rt/3}$ per site, yielding a readable depth logarithmic in sequence length, $t^*(L)\sim(3/16)\ln L$. When site rates follow a $\mathrm{Gamma}(a)$ distribution, however, the slow tail ($\propto r^{a-1}$ near zero) transforms the logarithm into a \emph{power law} whose exponent depends strictly on the reader:
+\[
+t^*_{\mathrm{unweighted}}(L)\;\sim\;L^{1/(2(a+1))}\qquad<\qquad t^*_{\mathrm{weighted}}(L)\;\sim\;L^{1/(a+2)}.
+\]
+The exact finite-$L$ curves hold in closed form (Paper~I, \S4, Fig.~2B). In pre-registered simulation (PREREG22), calibrating one threshold constant $\kappa$ per reader on a single cell ($a=0.5, L=256$) predicted every remaining cell across $L=256\text{--}32{,}768$ within $2.5\%$ (unweighted) and $8.4\%$ (weighted), with all five registered clauses passing and uniform rates matching the $3/16$ logarithmic slope ($0.190$).
+
+Two real-alignment tests bracketed the regime and exposed the exact empirical obstacle. On GTDB r232 bacterial markers ($5{,}008$ columns, nearly flat spectrum $\alpha=1.74$, PREREG23), recovery flattened at $0.70$--$0.85$ past $0.13$ subst/site and rate weighting matched shuffled weights as predicted at flat spectra. Moving to $1{,}500$ complete vertebrate mitogenomes (RefSeq~237, $11{,}422$ columns, heavy slow tail $a=0.43$, PREREG23b) failed its registered 1-D depth estimator (after a documented amendment to an unsatisfiable truth-set clause), yet established three sharp facts across $256$ quartets:
+\begin{enumerate}[leftmargin=1.8em,itemsep=2pt]
+\item \emph{Parameter-free finite-$L$ match:} from $L=64$ to $L=512$, every reader tracked the parameter-free model prediction within $0.025$ pooled (unweighted $0.380/0.375\to0.542/0.536$; weighted $0.463/0.438\to0.632/0.628$).
+\item \emph{Sign-specific spectrum gain:} rate weighting added zero gain at $\alpha=1.74$ and a growing gain at $a=0.43$ ($+0.08$ at $L=64$ to $+0.125$ at $8{,}192$, matching predicted $+0.06\to+0.10$ and vanishing under shuffled rates).
+\item \emph{A reader-dependent short-edge floor:} past $L=1{,}024$, recovery bent to a plateau concentrated on the shortest internal edges (median edge $0.035$ vs.\ $0.069$ for recovered quartets)---and the two prescriptions of the theory itself halved that shortfall (Table~\ref{tab:mito_floor}).
+\end{enumerate}
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+\textbf{Mitogenome reader (full length, $11{,}422$ sites)} & \textbf{Observed} & \textbf{Predicted} & \textbf{Shortfall} \\
+\midrule
+Unweighted, four letters & $0.69$ & $0.89$ & $0.19$ \\
+Rate-weighted, four letters & $0.82$ & $0.96$ & $0.14$ \\
+Unweighted, RY-coded & $0.77$ & $0.89$ & $0.12$ \\
+Rate-weighted, RY-coded & $0.86$ & $0.95$ & $0.09$ \\
+\bottomrule
+\end{tabular}
+\caption{Full-length vertebrate mitogenome quartet recovery (PREREG23b). Weighting slow sites and purging compositional transitions (RY coding) halves the short-edge shortfall ($0.19\to0.09$).}
+\label{tab:mito_floor}
+\end{table}
+
+Per-site rate optimality is classical \cite{goldman1998,yang1998,townsend2007}; integrating across a rate tail produces the exact power law that governs \emph{multiscale synaptic memory}---where uniform plasticity yields $\ln N$ retention \cite{fusi2005} and a cascade of slow timescales stretches retention to a power law \cite{roxinfusi2013,bennafusi2016}. Slow genomic sites carrying deep evolutionary time are the mathematical twin of synaptic consolidation. Confirming the depth exponents on real alignments free of the short-edge floor remains our primary open empirical test (\S\ref{sec:open}).
+
+\subsection{The two faces of heredity}\label{sec:twofaces}
+
+Maintaining a functional \emph{type} against mutation is a \emph{product} over sites: on a single-peak landscape, the master sequence survives only while $\sigma(1-\mu)^L>1$---Eigen's error threshold \cite{eigen1971,leuthausser1987}. Reading a \emph{genealogy} is a \emph{sum} over sites: any site carrying contrast contributes, governed by Kesten--Stigum's $b\lambda^2>1$ \cite{mezardmontanari2006}. Increasing genome length $L$ hurts the product and helps the sum; strong purifying selection preserves the type while erasing derived variation.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p2_fig5_two_faces.pdf}
+\caption{\textbf{The two faces of heredity pull in opposite directions (PREREG27).} \emph{A.} Wright--Fisher populations on a sharp-peak landscape ($\sigma=10$, $\mu=0.03$, Eigen threshold $L^*\approx77$): between $L=32$ and $L=64$, crossing the error threshold collapses forward type maintenance (conservation $0.949\to0.008$, master occupancy $0.318\to0.000$) while switching backward genealogy readability on from pure chance ($0.334\to0.771$, reaching $0.889$ at $L=512$). \emph{B.} Under multiplicative purifying selection ($L=128$), background selection compresses coalescent depth $11.6\times$ and acts on \emph{both} edges of Paper~I's window: erasing genealogy at low $\mu$ ($0.95\to0.34$, maintained type with unreadable tree) while rescuing saturated high-$\mu$ branches back inside the window ($0.56\to0.996$).}
+\label{fig:two_faces}
+\end{figure}
+
+PREREG27 tested this duality directly in discrete Wright--Fisher populations tracking exact parent--child coalescents (Figure~\ref{fig:two_faces}). Although each arm missed one pre-registered threshold margin by $0.01$--$0.04$ (formal verdict \texttt{NOT AS REGISTERED}, Appendix~\ref{app:record}), two dramatic mechanisms stood out cleanly:
+\begin{itemize}[leftmargin=1.5em,itemsep=3pt]
+\item \emph{Simultaneous phase flip:} on the sharp-peak landscape ($\sigma=10, \mu=0.03$), moving from $L=32$ to $L=64$ switched master occupancy from $0.318$ to $0.000$ (conservation $0.949\to0.008$) while lifting four-point genealogy recovery from random chance ($0.334$) to $0.771$ ($0.889$ at $L=512$).
+\item \emph{Two-edged purifying window:} multiplicative purifying selection compressed mean coalescent depth $11.6$-fold ($125.4\to10.8$ generations), pushing low-mutation populations below the unwritten edge (realizing ``maintained type, unreadable genealogy'': conservation $0.997$, recovery $0.342$) while pulling saturated high-mutation branches ($\mu=0.10$) back inside the readable window ($0.560\to0.996$).
+\end{itemize}
+
+Finally, Kesten--Stigum itself collapses into Paper~I's min form for a census reader: a clade of $N(\tau)\asymp e^{\beta\tau}$ leaves has mean signal radius $e^{-\rho\tau}$ resolved to central-limit precision $\varepsilon/\sqrt{N(\tau)}=\varepsilon e^{-\beta\tau/2}$, whose ratio is $\varepsilon^{-1}e^{(\beta-2\rho)\tau/2}$ (\texttt{RateTail.censusRatio\_eq}). The square in $b\lambda^2>1$ is simply central-limit resolution sharpening; the rest is packing.
+
+% =====================================================================
+\section{Four falsifiable biological predictions}\label{sec:predictions}
+% =====================================================================
+
+Viewed through the room--tape--reader compass, four classic biological debates sharpen into testable predictions with explicit kill lines:
+\begin{enumerate}[leftmargin=1.8em,itemsep=4pt]
+\item \emph{Signal loss is two phenomena, not one.} Treating finite-tape poverty and horizontal mixing as a single ``loss of phylogenetic signal'' obscures the cure. The two-part diagnostic (\S\ref{sec:exits}) distinguishes recoverable erasure from block-structured transfer before collecting further sequence.
+\item \emph{Taxon sampling versus sequence length.} Adding taxa raises the sampled branching rate $\beta$ and helps qualitatively whenever it lifts a site class across $\beta=2\rho$; thinning dense clades should trigger an abrupt class transition at the predicted sampling density.
+\item \emph{Hard polytomies are balloons.} Paper~I's balloon host is verbatim a rapid radiation: distinguishable endpoints whose branching order was never written. Run retrospectively on historically contested polytomies, our diagnostic predicts that soft polytomies recover with length while hard polytomies floor \emph{without} block structure.
+\item \emph{Speciation is a relational transition.} Within an interbreeding population, recombination continuously rewrites relational links while block distinguishability stays untouched. Speciation is the transition at which rewritable links freeze into a tree---explaining why the biological species concept (relational) and fixed nucleotide-identity cutoffs ($\sim95\%$ ANI, block) diverge between $90\%$ and $98\%$ identity \cite{diop2022}. Where the two disagree, quartet defect should track the recombination barrier rather than ANI \cite{fennfenn2026iii}; if it tracks ANI instead, this reading fails.
+\end{enumerate}
+
+% =====================================================================
+\section{The firewall and the ranked frontier}\label{sec:open}
+% =====================================================================
+
+\noindent\textbf{The firewall.} Three statements are deliberately \emph{not} claimed here: (1) that a hyperbolic host specifically is forced by genomic data (Layer~IIa); (2) that evolution saturates its geometric room (Layer~IIb; every measured $\eta\ll1$); or (3) that the v2 state equation holds empirically (it returns to evidence only through an independently measured $\eta$).
+
+\medskip
+\noindent\textbf{Five ranked experiments at the frontier.}
+(1)~\emph{Rate-class depth exponents (third round):} fit a single floor parameter, control internal-edge-to-depth ratio below $0.2$ subst/site, and pair with four-taxon maximum likelihood to resolve the empirical power-law exponents cleanly.
+(2)~\emph{First-division recorder kinetics:} model delayed or sister-correlated initial editing behind intMEMOIR's localized $-0.09$ $g=1$ LOO residual.
+(3)~\emph{Anisotropic archaeal kernels:} calibrate a strictly nested anisotropic family kernel for Archaea's $2\times$ lower effective rank ($33.2$ vs.\ $67.3$).
+(4)~\emph{Polytomy retrospective} (\S\ref{sec:predictions}).
+(5)~\emph{Matched-capacity host comparison} (opening Layer~IIa).
+
+\subsection*{Close}
+\begin{quote}\itshape
+Life has more than enough room to tell its lineages apart; what it runs short of is time. A family tree survives only while each split is written before the next arrives and each old record is copied faster than it fades. The tape keeps what a thing is cheaply and where it came from dearly, loses the second either quietly or wrongly, and is read to a depth set not by its size but by its slowest-changing parts.
+\end{quote}
+
+% =====================================================================
+\appendix
+\section{Continuity with Version~2 and the retired estimator}\label{app:continuity}
+% =====================================================================
+
+This Version~3 manuscript supersedes \emph{Evolution as Active Geometry: The Geometric State Equation of the Tree of Life} (bioRxiv \href{https://doi.org/10.64898/2026.03.09.710612}{10.64898/2026.03.09.710612v2}, March 2026) and the intermediate August v3.5 draft. Rather than obscuring what failed, we record both the full self-audit of the retired curvature estimator and a direct translation from v2/v3.5 into v3 (Table~\ref{tab:p2_v2v3}).
+
+\medskip
+\noindent\textbf{Why the v2 curvature estimator was retired.} The March 2026 bioRxiv draft read a fitted hyperbolic curvature off sequence distance matrices and treated it as a property of the room. Three controls established that the estimator was neither independent nor scale-consistent: across fifteen protein families, entropy regressed against fitted curvature dropped from $r=0.63$ (tree-derived entropy) to $r=0.29$ ($p=0.29$, tree-independent); two embedding pipelines on identical matrices at matched stress produced curvatures differing $2.3$--$4.2\times$ with scale-blind log--log slope $-0.11$ (where $-1$ is required); and on known-curvature synthetic hosts, stress-based fitting missed ground truth by $35$--$109\%$ while ball counting recovered truth to $1.08\%$. Retired by name: viral $r=0.996$, back-solved $n=2.00\pm0.05$, and protein-family mean curvature $3.80\pm0.60$. These retire an estimator, not the underlying geometric questions.
+
+\begin{table}[h]
+\centering\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{4.5cm}>{\raggedright\arraybackslash}p{5.5cm}@{}}
+\toprule
+\textbf{Earlier Claim} & \textbf{Kill Line / Audit Outcome} & \textbf{Version~3 Replacement} \\
+\midrule
+v2 fitted state equation $\kappa=(h\ln2/(n-1))^2$ & Estimator non-independent ($p=0.29$) and scale-blind; retired above. & Paper~I proves unconditional $\beta\le c\,\hpack$ and corridor floor $\sqrt\kappa>2\rho/(c(n-1))$; equality kept as ideal boundary only. \\
+v3.5 KEGG ``exponential room measured'' & PREREG18 growth-class gate certified KEGG polynomial (21/25 centres). & Clean Room vs.\ Tape vs.\ Reader compass (\S\ref{sec:room}): KEGG is a tree-like, polynomial bounded-reader image. \\
+v3.5 $1.76$--$2.17$ bits vs.\ 2-bit ceiling & Units mismatch (per-subst-per-site vs.\ per-site); withdrawn (\S\ref{sec:eff_table}). & Common operational audit $\eta\in[0,1]$ across 5 media (Table~\ref{tab:efficiency}). \\
+PREREG24 pooled recorder MI ($-0.98$ bits) & Synthetic control proved $-0.95$-bit pooling overfitting artifact. & PREREG25 strictly within-colony MI closes at $g=1$--$4$ ($\eta_{\mathrm{MI}}=0.10$--$0.16$) and isolates $g=1$ residual. \\
+v3.5 window-vote HGT statistic & Confounded with margin ($0.57$ heterotachy vs.\ $0.61$ mixing); withdrawn. & PREREG19b exact hypergeometric block-variance ratio $\phi$: $94$--$100\%$ mixing vs.\ $4.5$--$6.4\%$ heterotachy. \\
+\bottomrule
+\end{tabular}
+\caption{Evolution from bioRxiv v2 and August v3.5 into Version~3.}
+\label{tab:p2_v2v3}
+\end{table}
+
+\section{Instrument certifications}\label{app:certs}
+
+The growth-class gate classifies $13/13$ synthetic hosts without overlap (trees and $\Htwo$ exponential; grids and Euclidean MSTs polynomial), refuses radial windows too short to decide, and re-certified $13/13$ prior to PREREG18. Ball-count curvature recovery reaches $1.08\%$ error on known ground truth and reads zero on Euclidean nulls. The Test~A/C instrument (256-tip Yule tree, seed~42; $3{,}000$ quartets, seed~7; Jukes--Cantor four-point reader) ran PREREG19 and 19b unchanged, and its permutation null attains the nominal $4$--$6\%$ false-positive rate under heterotachy. The recorder simulators reproduce PREREG4 and PREREG9 aggregates before testing new quantities. The frozen polar chart is seed-stable ($r=0.948$) and collapses cleanly under structure-destroying controls.
+
+\section{The pre-registered record (PREREG00--27)}\label{app:record}
+
+Every registration was written before its data were read; amendments are dated inside each file prior to scoring; verdicts are recorded verbatim alongside SHA-256 locks in \texttt{registrations/RECORD\_HASHES.tsv}.
+
+{\small
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
+\toprule
+\textbf{Date} & \textbf{Registration} & \textbf{Verdict as registered} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Date} & \textbf{Registration} & \textbf{Verdict as registered} \\
+\midrule
+\endhead
+25 Sep & Hippocampal filling fraction & $\eta\approx0.38$; saturation rejected \\
+25--26 Sep & Atlas rounds 1--2 & D3 failed, D4 partial; clade subspaces sufficient, window rules failed, encoder reads composition \\
+26 Sep & Synthetic harness & H1, H2, H4--H6 passed; H3 failed absolute clause \\
+26 Sep & Recorder law (PREREG4) & R1, R2 failed; R3 (division recorded iff $\ge\ln2$ expected writes) passed \\
+28 Sep & Fusion; path entropy; tree-aware writer; packing law & refuted; refuted; supported; passed at $\varepsilon=1$ only \\
+28 Sep & Confirmation suite (PREREG9) & Atlas bacteria confirmed; archaea failed; recorder readout failed out-of-sample \\
+28 Sep & CRISPR arrays as tapes (PREREG10) & not supported: erasure-limited \\
+30 Sep & Genus-rate rung (PREREG11--13) & not derived; partial in archaea; Atlas derivation closed \\
+4 Oct & Hippocampal bridge (PREREG14) & refuted on two datasets; fine-resolution sign law held in 18/19 tracks \\
+8 Oct & Harness horizon (15); 4-letter tightness (15b); wedge (16) & within $3\%$; 4-letter transition clear (control cell indeterminate); ratio within $7\%$ \\
+9 Oct & Composition's worth (17) & NOT PREDICTED on length-ratio band; level 24/24 within 3~SE, decay and limit held \\
+9 Oct & Growth-class gate (18) & CERTIFIED POLYNOMIAL \\
+9 Oct & Test B (19); block structure (19b) & INCONCLUSIVE (heterotachy near-floor); BLOCK DISCRIMINATOR WORKS \\
+9 Oct & Closure of audit (20) & recorder CLOSURE LOCATED on both splits; Atlas arm reported \\
+9 Oct & Composition's horizon (21) & HORIZON READ in bacteria (readers predicted; line lacked contrast); FAIL in archaea \\
+14 Oct & Two-reader rate-spectrum horizon, synthetic (22) & LAW CONFIRMED IN SIMULATION (all 5 clauses pass): exact curves within $2.5\%$ (unweighted) and $8.4\%$ (weighted); uniform slope $0.190$ vs.\ $3/16$ \\
+14 Oct & Rate-class test, GTDB r232 bac120 (23) & NOT SUPPORTED AS REGISTERED: $\sim25\%$ depth-independent floor; rate-weighted equals shuffled at $\alpha=1.74$ \\
+14 Oct & Pooled MI audit, intMEMOIR (24) & NOT AS REGISTERED: MI1, MI2, MI4 pass; MI3 fails ($-0.35$ to $-0.98$ bits); later proved pooling artifact and retired \\
+14 Oct & Rate-tail law, vertebrate mitogenomes (23b) & NOT SUPPORTED AS REGISTERED (3-quartet draw; 256-quartet secondary unresolved): matches prediction within $0.025$ to $L=512$; rate-weighted gain confirmed at $a=0.43$; short-edge shortfall $0.19\to0.14\to0.12\to0.09$ \\
+21 Nov & Within-colony MI audit, intMEMOIR (25) & NOT AS REGISTERED on full rule (W1 DPI, W2 readout hurts LOO, W4\_ns MI closure all PASS both splits; W3, W4\_acc miss): null-subtracted MI closes $g=1$--$4$, raw MI within $0.7$--$3\%$, LOO closes $g=3$--$4$ isolating $-0.09$ $g=1$ residual \\
+21 Nov & 4-mer base map horizon \& Archaea diagnostic (26) & NOT AS REGISTERED (A1 PASSES all 4 clauses; A2/A3 fail; leaky Mahalanobis retired): pairwise $t_{0.75}=0.105$ ($\rho=-0.929$, $n=1{,}846$); LOO centroids $0.85$--$0.92$ to $t=1.45$; Archaea $2\times$ anisotropic (eff.\ rank $33.2$ vs.\ $67.3$) \\
+21 Nov & Two Faces of Heredity, Wright--Fisher (27) & NOT AS REGISTERED (threshold margins missed by $0.01$--$0.04$): Eigen flip ($L=32\to64$: master $0.318\to0$, genealogy $0.334\to0.771$); purifying selection compresses coalescent $11.6\times$, erasing low-$\mu$ genealogy ($0.95\to0.34$) while rescuing high-$\mu$ ($0.56\to0.996$) \\
+\bottomrule
+\end{longtable}}
+
+\begin{thebibliography}{9}\footnotesize
+\bibitem{fennfenn2026} Fenn, R.\ \& Fenn, A.\ \emph{The Addressability Limit: A Geometric Capacity Bound for Information-Generating Hierarchies}. Companion manuscript, Version~3 (2026).
+\bibitem{fennfenn2026iii} Fenn, R.\ \& Fenn, A.\ \emph{Speciation as Loss of Relational Capacity: One Axis at Three Scales}. Theory note (2026).
+\bibitem{kestenstigum1966} Kesten, H.\ \& Stigum, B.P.\ Additional limit theorems for indecomposable multidimensional Galton--Watson processes. \emph{Ann.\ Math.\ Statist.} \textbf{37}, 1463--1481 (1966).
+\bibitem{ekps2000} Evans, W., Kenyon, C., Peres, Y.\ \& Schulman, L.J.\ Broadcasting on trees and the Ising model. \emph{Ann.\ Appl.\ Probab.} \textbf{10}, 410--433 (2000).
+\bibitem{mosselperes2003} Mossel, E.\ \& Peres, Y.\ Information flow on trees. \emph{Ann.\ Appl.\ Probab.} \textbf{13}, 817--844 (2003).
+\bibitem{mossel2004} Mossel, E.\ Phase transitions in phylogeny. \emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{356}, 2379--2404 (2004).
+\bibitem{dmr2011} Daskalakis, C., Mossel, E.\ \& Roch, S.\ Evolutionary trees and the Ising model on the Bethe lattice: a proof of Steel's conjecture. \emph{Probab.\ Theory Related Fields} \textbf{149}, 149--189 (2011).
+\bibitem{rochsly2017} Roch, S.\ \& Sly, A.\ Phase transition in the sample complexity of likelihood-based phylogeny inference. \emph{Probab.\ Theory Related Fields} \textbf{169}, 3--62 (2017).
+\bibitem{mezardmontanari2006} M\'ezard, M.\ \& Montanari, A.\ Reconstruction on trees and spin glass transition. \emph{J.\ Stat.\ Phys.} \textbf{124}, 1317--1350 (2006).
+\bibitem{eigen1971} Eigen, M.\ Selforganization of matter and the evolution of biological macromolecules. \emph{Naturwissenschaften} \textbf{58}, 465--523 (1971).
+\bibitem{leuthausser1987} Leuth\"ausser, I.\ Statistical mechanics of Eigen's evolution model. \emph{J.\ Stat.\ Phys.} \textbf{48}, 343--360 (1987).
+\bibitem{goldman1998} Goldman, N.\ Phylogenetic information and experimental design in molecular systematics. \emph{Proc.\ R.\ Soc.\ B} \textbf{265}, 1779--1786 (1998).
+\bibitem{yang1998} Yang, Z.\ On the best evolutionary rate for phylogenetic analysis. \emph{Syst.\ Biol.} \textbf{47}, 125--133 (1998).
+\bibitem{townsend2007} Townsend, J.P.\ Profiling phylogenetic informativeness. \emph{Syst.\ Biol.} \textbf{56}, 222--231 (2007).
+\bibitem{wan2010} Wan, L., Reinert, G., Sun, F.\ \& Waterman, M.S.\ Alignment-free sequence comparison (II): theoretical power of comparison statistics. \emph{J.\ Comput.\ Biol.} \textbf{17}, 1467--1490 (2010).
+\bibitem{szathmary2000} Szathm\'ary, E.\ The evolution of replicators. \emph{Phil.\ Trans.\ R.\ Soc.\ B} \textbf{355}, 1669--1676 (2000).
+\bibitem{maynardsmithszathmary1995} Maynard Smith, J.\ \& Szathm\'ary, E.\ \emph{The Major Transitions in Evolution}. W.\ H.\ Freeman, Oxford (1995).
+\bibitem{fusi2005} Fusi, S., Drew, P.J.\ \& Abbott, L.F.\ Cascade models of synaptically stored memories. \emph{Neuron} \textbf{45}, 599--611 (2005).
+\bibitem{roxinfusi2013} Roxin, A.\ \& Fusi, S.\ Efficient partitioning of memory systems and its importance for memory consolidation. \emph{PLoS Comput.\ Biol.} \textbf{9}, e1003146 (2013).
+\bibitem{bennafusi2016} Benna, M.K.\ \& Fusi, S.\ Computational principles of synaptic memory consolidation. \emph{Nat.\ Neurosci.} \textbf{19}, 1697--1706 (2016).
+\bibitem{chow2021} Chow, K.-H.K.\ et al.\ Imaging cell lineage with a synthetic digital recording system. \emph{Science} \textbf{372}, eabb3099 (2021).
+\bibitem{kanehisa2000} Kanehisa, M.\ \& Goto, S.\ KEGG: Kyoto Encyclopedia of Genes and Genomes. \emph{Nucleic Acids Res.} \textbf{28}, 27--30 (2000).
+\bibitem{parks2022} Parks, D.H.\ et al.\ GTDB: a phylogenetically consistent, rank-normalized, genome-based taxonomy. \emph{Nucleic Acids Res.} \textbf{50}, D785--D794 (2022).
+\bibitem{tatusov2000} Tatusov, R.L.\ et al.\ The COG database. \emph{Nucleic Acids Res.} \textbf{28}, 33--36 (2000).
+\bibitem{diop2022} Diop, A.\ et al.\ Gene flow and introgression are pervasive forces shaping the evolution of bacterial species. \emph{Genome Biol.} \textbf{23}, 239 (2022).
+\bibitem{buneman1971} Buneman, P.\ The recovery of trees from measures of dissimilarity. In \emph{Mathematics in the Archaeological and Historical Sciences}, 387--395 (1971).
+\end{thebibliography}
+
+\end{document}
