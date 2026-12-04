@@ -131,7 +131,7 @@ Figure~\ref{fig:quadrant} sets the geometry of the entire paper on two independe
 \label{fig:quadrant}
 \end{figure}
 
-By Paper~I (Corollary~2.4), any process retaining exponentially accumulating lineages occupies exponential room. An earlier draft (v3.5) sought to \emph{measure} that exponential room directly in KEGG ortholog profiles across $1{,}935$ genomes \cite{kanehisa2000}, whose four-point defect ratio is $0.323$ against a dimension-matched Euclidean null. That draft named a single decisive kill line: run a certified growth-class gate (verified $13/13$ on synthetic exponential and polynomial hosts, Appendix~\ref{app:certs}) on the KEGG metric.
+By Paper~I (Corollary~2.7), any process retaining exponentially accumulating lineages occupies exponential room. An earlier draft (v3.5) sought to \emph{measure} that exponential room directly in KEGG ortholog profiles across $1{,}935$ genomes \cite{kanehisa2000}, whose four-point defect ratio is $0.323$ against a dimension-matched Euclidean null. That draft named a single decisive kill line: run a certified growth-class gate (verified $13/13$ on synthetic exponential and polynomial hosts, Appendix~\ref{app:certs}) on the KEGG metric.
 
 Under PREREG18, the kill line fired cleanly. From $25$ centres, $21$ read polynomial and only $1$ exponential (compared with $24$ polynomial on a matched Gaussian null; a random replicate read $18$ polynomial and $5$ exponential), with ball occupancy scaling as $r^2$ to $r^4$. The lesson matches Paper~I's bridge exactly: four-point defect tests tree-likeness, not growth class, and an $868$-coordinate pathway vector is a bounded reader's image of a genome (\S\ref{sec:comp_worth}), which can grow polynomially even when the underlying descent is exponential. We retire the claim that exponential room has been measured in functional space, and turn to the tape and the reader---where the measurements bind.
 
@@ -377,7 +377,7 @@ The growth-class gate classifies $13/13$ synthetic hosts without overlap (trees 
 
 \section{The pre-registered record (PREREG00--27)}\label{app:record}
 
-Every registration was written before its data were read; amendments are dated inside each file prior to scoring; verdicts are recorded verbatim alongside SHA-256 locks in \texttt{registrations/RECORD\_HASHES.tsv}.
+Every registration was written before its data were read; amendments are dated inside each file prior to scoring; verdicts are recorded verbatim alongside SHA-256 locks in \texttt{registrations/\allowbreak{}RECORD\_\allowbreak{}HASHES.tsv}.
 
 {\small
 \begin{longtable}{@{}>{\raggedright\arraybackslash}p{1.3cm}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{8.6cm}@{}}
@@ -393,7 +393,7 @@ Every registration was written before its data were read; amendments are dated i
 25--26 Sep & Atlas rounds 1--2 & D3 failed, D4 partial; clade subspaces sufficient, window rules failed, encoder reads composition \\
 26 Sep & Synthetic harness & H1, H2, H4--H6 passed; H3 failed absolute clause \\
 26 Sep & Recorder law (PREREG4) & R1, R2 failed; R3 (division recorded iff $\ge\ln2$ expected writes) passed \\
-28 Sep & Fusion; path entropy; tree-aware writer; packing law & refuted; refuted; supported; passed at $\varepsilon=1$ only \\
+28 Sep & Fusion; path entropy; tree-aware writer; packing law & refuted; beat marginal baseline; supported; passed at $\varepsilon=1$ only \\
 28 Sep & Confirmation suite (PREREG9) & Atlas bacteria confirmed; archaea failed; recorder readout failed out-of-sample \\
 28 Sep & CRISPR arrays as tapes (PREREG10) & not supported: erasure-limited \\
 30 Sep & Genus-rate rung (PREREG11--13) & not derived; partial in archaea; Atlas derivation closed \\

@@ -53,7 +53,7 @@ Read the indexes before anything else, and only what your task touches:
 4. `brf2026/BRF2026_spec_sheet.tex`: the authoritative prose contract for the nine bands and open items.
 5. `registrations/README.md` and `registrations/record_index.tsv`: the 31 verdict rows (`PREREG00–27`). Read verdicts verbatim.
 6. `lean-modules/INTEGRATION.md` and its addenda (`2026-10-14`, `2026-11-21`).
-7. Only then the papers (`paper1/paper1_vGh.tex`, `paper2/paper2_vG.tex`, `paper1/structured-addressability-note_vG.tex`), and only the sections your task touches.
+7. Only then the papers (`paper1/paper1_v3.tex`, `paper2/paper2_v3.tex`, `paper1/structured-addressability-note_vG.tex`, plus archival `vGh`/`vG`), and only the sections your task touches.
 
 Key repository facts (24 November 2026):
 - `lean-modules/ActiveGeometry/` holds **11 downstream Lean 4 modules (179 theorems/lemmas)** compiled against `sentry-bio/addressability-limit` (Lean `4.34.0-rc1`, pinned Mathlib `51c80a99cdb5`), zero `sorry`, standard axioms only.
@@ -71,9 +71,9 @@ Key repository facts (24 November 2026):
 | **Backbone** | Marker-protein tree in a hyperbolic chart | `Rigidity.quasiIsometric_of_net` (**Proved**); hyperbolic equality via Skenderi (**Stated**) | Chart runs (93% 2-D / 98% 8-D, **Measured, not registered**) | Bounded-valence genealogy the chart cannot hold; saturated chart non-tree-like |
 | **Witness** | Independent marker quartets | Four-point bridge (Buneman, **Stated**); `ClockUniversality.fourPoint_of_ultrametric` (**Proved**) | `PREREG19b` (**Registered**: 94–100% mixing blocked, 4–6% heterotachy) | Disagreement with backbone on taxonomy-concordant splits above stated error |
 | **Sextant** | Aligned markers; depth set by length $L$ and rate spectrum | `Window.window`, `readable_depth_le`, `readable_branch_lower`, `RateTail` (**Proved**) | `PREREG22, 23, 23b` (**Registered**) | Observed $t^*(L)$ outside $\pm 20\%$ of prediction at resolved $L \ge 128$; rate-weighted reader not beating shuffled control past $3a/8$ |
-| **Conformal gate** | Refusal past the measured horizon | `CoarseConverse`, `RateTail.corridor_empty_of_zero_capacity` (**Proved**); Paper II §8 (**Stated**) | `PREREG18` (**Registered**: KEGG certified polynomial) | Placement returned past the measured horizon with stated confidence |
+| **Conformal gate** | Refusal past the measured horizon | `CoarseConverse`, `RateTail.corridor_empty_of_zero_capacity` (**Proved**); Paper II v3 §7 (**Stated**) | `PREREG18` (**Registered**: KEGG certified polynomial) | Placement returned past the measured horizon with stated confidence |
 | **Novelty** | Out-of-catalogue identity distance | Kernel `Packing`, `Heredity.card_spectra_le` (**Proved**) | Base Map v1.0 novelty medians `0.62 → 2.55 → 4.51 → 4.98` (**Measured, not registered**) | Novelty distance failing to plateau at depth |
-| **Chimera** | Lateral record via block structure | `Heredity` (**Proved**); Paper II §3.4, §3.6 (**Stated**) | `PREREG19b` (**Registered**) | Chimeras detected by a floor alone at the discriminator's rate |
+| **Chimera** | Lateral record via block structure | `Heredity` (**Proved**); Paper II v3 §3.3, §3.4 (**Stated**) | `PREREG19b` (**Registered**) | Chimeras detected by a floor alone at the discriminator's rate |
 | **Audit** | Five efficiency factors ($\eta \le 1$) | `AuditFactors.Chain.efficiency_eq_product`, `factors_le_one` (**Proved**) | `PREREG20, 24` (pooled estimator retired), `PREREG25` (**Registered**) | Within-colony information audit factor $> 1$; closure locating no stage |
 
 The spine (the one inequality and the Addressability Corridor) is not a band: it has no falsifier of its own, only the hosts and readers to which it is applied.
@@ -118,7 +118,7 @@ The spine (the one inequality and the Addressability Corridor) is not a band: it
 | --- | --- |
 | D3 | The `bands` contract is split: `bands.yaml` here (public), `bands.lock.yaml` in the implementation. |
 | D4 | Vocabulary is owned here. The sextant is the aligned-marker distance band. |
-| D5 | Licences: MIT (`LICENSE`) for Lean code and scripts; CC BY 4.0 (`LICENSE-docs`) for papers, registrations, and documentation; CC BY-SA 4.0 for GTDB-derived trees, labels, or artefacts (mapped in `LICENSES.md`). |
+| D5 | Licences: MIT (`LICENSE`) for Lean code and scripts; CC BY 4.0 (`LICENSE-docs`) for papers, registrations, and documentation; CC BY-SA 4.0 (`LICENSE-sa`) for GTDB-derived trees, labels, or artefacts (mapped in `LICENSES.md`). |
 | D10 | First release tag is `v0.1.0-pre`, cut by a human after CI (`T1`, `T3`, `T4`, `T5`, `X1`) is green and licences are merged. No DOI until licences are merged and audited. |
 | D11 | Nothing is published, released, or deployed automatically without human sign-off. |
 | D12 | No submodules or copied trees between this repository and any implementation repository. |
@@ -132,6 +132,6 @@ python3 build/check_bands.py
 python3 build/check_record.py
 python3 build/check_lean_xref.py
 python3 lean-modules/verify_ci.py
-python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex brf2026/BRF2026_spec_sheet.tex
+python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/paper1_v3.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex paper2/paper2_v3.tex brf2026/BRF2026_spec_sheet.tex
 python3 calibration/run_calibration.py
 ```

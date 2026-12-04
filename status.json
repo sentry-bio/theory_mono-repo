@@ -4,7 +4,7 @@
   "theory_release_target": "v0.1.0-pre",
   "datum_edition_id": "brf2026_alpha",
   "basemap_recipe_fingerprint": "sha256:3b92fc2b9f721a26a41633728079694301deb726a0397bbc7fd0a1cfec0a17fa",
-  "bands_yaml_sha256": "942fdfb8a63c67c2781b969b4fc50072bfe9a8220e319a8669101b431c05441e",
+  "bands_yaml_sha256": "934e2f93ad245fe4d42a94c349cbd1f6ef85aa5aa8550bf8bef33966d1210009",
   "lockfile_reconciled": false,
   "bands": [
     {
@@ -98,7 +98,7 @@
       "claim_level": "licensed",
       "verdict_note": "PREREG22: LAW CONFIRMED IN SIMULATION (V1-V5 passed); PREREG23/23b: NOT SUPPORTED AS REGISTERED on real alignments (short-edge floor 0.19->0.09; finite-L prediction within 0.025 at L<=512)",
       "open_items": [
-        "O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II \u00a77.2)"
+        "O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II v3 \u00a77)"
       ]
     },
     {
@@ -117,7 +117,7 @@
       "claim_level": "licensed",
       "verdict_note": "PREREG18: S1 CERTIFIED POLYNOMIAL on v3.5's own sample; S2 indeterminate",
       "open_items": [
-        "Production conformal gate reader to be implemented and tested in conforming implementation"
+        "Blind GTDB r232 conformal coverage validation in conforming implementation"
       ]
     },
     {

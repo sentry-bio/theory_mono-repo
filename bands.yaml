@@ -40,11 +40,11 @@ bands:
     lean_declarations:
       - "ActiveGeometry.Packing.convergent_rate_addressability_limit"
       - "ActiveGeometry.Heredity.card_spectra_le"
-      - "ActiveGeometry.CoarseConverse.coarse_packing_converse"
-      - "ActiveGeometry.CoarseConverse.packingRate_scale_invariant"
+      - "ActiveGeometry.Constrained.coarse_packing_converse"
+      - "ActiveGeometry.Constrained.packingRate_scale_invariant"
     paper_sections:
-      - "Paper I §2, §3.4, §4"
-      - "Paper II §3.3, §5.2"
+      - "Paper I v3 §2, §3"
+      - "Paper II v3 §3.2, §5.1"
     measurement_evidence_kind: Registered
     registrations:
       - "registrations/PREREG17_composition_worth.md"
@@ -71,8 +71,8 @@ bands:
       - "ActiveGeometry.Window.identified_of_sites"
       - "ActiveGeometry.Window.identified_mono"
     paper_sections:
-      - "Paper I §4"
-      - "Paper II §3.1"
+      - "Paper I v3 §4"
+      - "Paper II v3 §3.1"
     measurement_evidence_kind: "Measured, not registered"
     registrations: []
     ledger_rows: []
@@ -96,7 +96,7 @@ bands:
     stated_citations:
       - "Hyperbolic equality C_rel(H^n_kappa) = c(n-1)sqrt(kappa) via Skenderi (2026, J. Topology, DOI 10.1112/topo.70087)"
     paper_sections:
-      - "Paper I §3.6, §3.7"
+      - "Paper I v3 §3, §5.2"
       - "Note §4, §5"
     measurement_evidence_kind: "Measured, not registered"
     registrations: []
@@ -117,12 +117,12 @@ bands:
     operating_band: "Right or wrong, region by region (113,747 quartets)"
     licensing_evidence_kind: Stated
     lean_declarations:
-      - "ActiveGeometry.ClockUniversality.fourPoint_of_ultrametric"
+      - "ActiveGeometry.Constrained.fourPoint_of_ultrametric"
     stated_citations:
       - "Buneman four-point condition <=> tree (Buneman 1971); block-structure permutation discriminator"
     paper_sections:
-      - "Paper I §3.5"
-      - "Paper II §1, §3.6"
+      - "Paper I v3 §3, §5.1"
+      - "Paper II v3 §1, §3.3"
     measurement_evidence_kind: Registered
     registrations:
       - "registrations/PREREG19_testB.md"
@@ -149,8 +149,8 @@ bands:
       - "ActiveGeometry.RateTail.unweighted_depth_bound"
       - "ActiveGeometry.RateTail.weighted_depth_bound"
     paper_sections:
-      - "Paper I §4"
-      - "Paper II §3.2, §5.3"
+      - "Paper I v3 §4"
+      - "Paper II v3 §5.2"
     measurement_evidence_kind: Registered
     registrations:
       - "registrations/PREREG22_two_reader_horizon.md"
@@ -163,7 +163,7 @@ bands:
     falsifier: "Observed t*(L) outside +-20% of the parameter-free prediction at any resolved L>=128; a rate-weighted reader that does not beat the shuffled control beyond depth 3a/8"
     falsifier_status: run
     open_items:
-      - "O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II §7.2)"
+      - "O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II v3 §7)"
 
   - id: gate
     name: "Conformal gate"
@@ -171,13 +171,13 @@ bands:
     operating_band: "Refuse beyond the horizon (growth-class gate certified 13/13 on synthetic hosts; KEGG certified polynomial)"
     licensing_evidence_kind: Proved
     lean_declarations:
-      - "ActiveGeometry.CoarseConverse.coarse_packing_converse"
+      - "ActiveGeometry.Constrained.coarse_packing_converse"
       - "ActiveGeometry.RateTail.corridor_nonempty_iff"
       - "ActiveGeometry.RateTail.corridor_empty_of_zero_capacity"
       - "ActiveGeometry.RateTail.phase_trichotomy"
     paper_sections:
-      - "Paper I §3.4"
-      - "Paper II §2, §8"
+      - "Paper I v3 §3, §4.1"
+      - "Paper II v3 §2, §7"
     measurement_evidence_kind: Registered
     registrations:
       - "registrations/PREREG18_gate.md"
@@ -188,7 +188,7 @@ bands:
     falsifier: "A gate that returns a placement past the measured horizon with stated confidence"
     falsifier_status: not_yet_run
     open_items:
-      - "Production conformal gate reader to be implemented and tested in conforming implementation"
+      - "Blind GTDB r232 conformal coverage validation in conforming implementation"
 
   - id: novelty
     name: "Novelty"
@@ -201,8 +201,8 @@ bands:
       - "ActiveGeometry.Packing.history_card_le_packingCount"
       - "ActiveGeometry.Heredity.card_spectra_le"
     paper_sections:
-      - "Paper I §2"
-      - "Paper II §3.3"
+      - "Paper I v3 §2.2"
+      - "Paper II v3 §3.2, §5.1"
     measurement_evidence_kind: "Measured, not registered"
     registrations: []
     ledger_rows: []
@@ -223,9 +223,9 @@ bands:
     lean_declarations:
       - "ActiveGeometry.Heredity.histories_le_composition_room"
     stated_citations:
-      - "Block-structure vs site-permutation null discriminator (Paper II §3.4, §3.6)"
+      - "Block-structure vs site-permutation null discriminator (Paper II v3 §3.3)"
     paper_sections:
-      - "Paper II §3.4, §3.6"
+      - "Paper II v3 §3.3, §3.4"
     measurement_evidence_kind: Registered
     registrations:
       - "registrations/RESULTS_PREREG19_and_19b.md"
@@ -243,13 +243,13 @@ bands:
     operating_band: "Where each instrument loses (eta = prod of 5 ratios <= 1; Atlas eta ~ 0.01, recorder eta ~ 1/5 in states / 0.10-0.16 within-colony MI)"
     licensing_evidence_kind: Proved
     lean_declarations:
-      - "ActiveGeometry.AuditFactors.Chain.efficiency_eq_product"
-      - "ActiveGeometry.AuditFactors.Chain.factors_le_one"
-      - "ActiveGeometry.AuditFactors.Chain.efficiency_le_one"
+      - "ActiveGeometry.Audit.Chain.efficiency_eq_product"
+      - "ActiveGeometry.Audit.Chain.factors_le_one"
+      - "ActiveGeometry.Audit.Chain.efficiency_le_one"
       - "ActiveGeometry.RateTail.realized_corridor_subset"
     paper_sections:
-      - "Paper I §5"
-      - "Paper II §4"
+      - "Paper I v3 §5.3"
+      - "Paper II v3 §4"
     measurement_evidence_kind: Registered
     registrations:
       - "registrations/PREREG20_closure.md"

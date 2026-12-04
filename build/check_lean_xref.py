@@ -75,7 +75,9 @@ def extract_lean_environment(lean_dir: pathlib.Path) -> dict:
     if elan_bin.exists():
         env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
 
-    imports = "\n".join(f"import {m}" for m in ALL_KERNEL_MODS + ALL_DOWNSTREAM_MODS)
+    standalone = (lean_dir / "lakefile.toml").exists()
+    downstream_mods = [m.split(".")[-1] for m in ALL_DOWNSTREAM_MODS] if standalone else ALL_DOWNSTREAM_MODS
+    imports = "\n".join(f"import {m}" for m in ALL_KERNEL_MODS + downstream_mods)
     lean_script = f"""{imports}
 import Lean
 

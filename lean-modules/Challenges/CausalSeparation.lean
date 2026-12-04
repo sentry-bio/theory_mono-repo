@@ -39,7 +39,7 @@
      *lower* coarse bound `D⁻¹ · d_S(u, v) − K ≤ d_M(addr u, addr v)` —
      the one inequality of the program — is imposed.
 -/
-import ActiveGeometry.CoarseConverse
+import CoarseConverse
 
 namespace Challenges.CausalSeparation
 

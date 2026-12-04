@@ -3,7 +3,7 @@
   "upload_type": "software",
   "version": "0.1.0-pre",
   "publication_date": "2026-11-24",
-  "description": "Canonical public record of the Addressability Programme: Paper I (The Addressability Limit), Paper II (Evolution as Active Geometry: Descent Under the Addressability Limit), The Structured Addressability Limit note, BRF2026 datum specification sheet (Draft 0.2), 11 downstream Lean 4 modules (178 theorems, zero sorry, standard axioms), 31 pre-registered verdict rows (PREREG00-27) with tamper-evident hashes, machine-readable bands.yaml contract, 5-minute toy-to-real calibration harness, and offline interactive field guide.",
+  "description": "Canonical public record of the Addressability Programme: Paper I (The Addressability Limit), Paper II (Evolution as Active Geometry: Descent Under the Addressability Limit), The Structured Addressability Limit note, BRF2026 datum specification sheet (Draft 0.2), 11 downstream Lean 4 modules (179 theorems, zero sorry, standard axioms), 31 pre-registered verdict rows (PREREG00-27) with tamper-evident hashes, machine-readable bands.yaml contract, 5-minute toy-to-real calibration harness, and offline interactive field guide.",
   "creators": [
     {
       "name": "Fenn, Rohit",

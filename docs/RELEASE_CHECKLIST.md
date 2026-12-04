@@ -1,6 +1,6 @@
 # Release Checklist — `theory_mono-repo` (`v0.1.0-pre`)
 
-**Decision D10:** Tag `v0.1.0-pre` is cut by a human only after all gates below pass. No Zenodo DOI is minted until the licence files (`LICENSE`, `LICENSE-docs`, `LICENSES.md`) are reviewed and merged and the independent audit is clean.
+**Decision D10:** Tag `v0.1.0-pre` is cut by a human only after all gates below pass. No Zenodo DOI is minted until the licence files (`LICENSE`, `LICENSE-docs`, `LICENSE-sa`, `LICENSES.md`) are reviewed and merged and the independent audit is clean.
 
 ---
 
@@ -16,14 +16,14 @@
 - [ ] **4. Papers ↔ Lean cross-reference audit (`T5`):**
   - `python3 build/check_lean_xref.py` exits `0` and `docs/LEAN_XREF.md` reports zero dangling `[Lean: …]` / `\cert{…}` tags.
 - [ ] **5. Manuscripts & PDF integrity:**
-  - `python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex brf2026/BRF2026_spec_sheet.tex` reports zero environment mismatches, missing refs, missing bibs, or brace imbalances.
-  - All compiled PDFs in `build/Gh/`, `build/Gf/`, and `brf2026/` match `build/Gf/GF_HASHES.txt`.
-  - Human end-to-end read of `paper1/paper1_vGh.tex` completed.
+  - `python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/paper1_v3.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex paper2/paper2_v3.tex brf2026/BRF2026_spec_sheet.tex` reports zero environment mismatches, missing refs, missing bibs, or brace imbalances.
+  - All compiled PDFs in `build/v3/`, `build/Gh/`, `build/Gf/`, and `brf2026/` match `build/v3/V3_HASHES.txt` and `build/Gf/GF_HASHES.txt`.
+  - Human end-to-end read of `paper1/paper1_v3.tex` and `paper1/paper1_vGh.tex` completed.
 - [ ] **6. Toy-to-real calibration & public-boundary hygiene:**
   - `python3 calibration/run_calibration.py` exits `0` (`4/4 PASS`).
   - Public-repo boundary scan confirms zero private server names, private paths, proprietary serving/billing details, secrets, or D13 third-party data files.
 - [ ] **7. Licences & citation sign-off (`T4` / D5):**
-  - Human review and merge of `LICENSE`, `LICENSE-docs`, `LICENSES.md`, `CITATION.cff`, and `.zenodo.json` (fill in ORCIDs if desired).
+  - Human review and merge of `LICENSE`, `LICENSE-docs`, `LICENSE-sa`, `LICENSES.md`, `CITATION.cff`, and `.zenodo.json` (fill in ORCIDs if desired).
 - [ ] **8. Frame fingerprint & edition pin:**
   - Confirm `bands.yaml` pins Base Map recipe `sha256:3b92fc2b9f721a26a41633728079694301deb726a0397bbc7fd0a1cfec0a17fa` and datum edition `brf2026_alpha`.
 - [ ] **9. Human tag & downstream lockfile handoff (`D10`):**
@@ -41,4 +41,4 @@
 3. **Local PREREG00–16 folder import (`D13`):**
    - `registrations/record_index.tsv` flags the 18 early rows (`PREREG00–16`) whose original experiment folders sit outside this repository; run `tools/import_prereg00-16.sh` locally (dry-run first) if importing those folders prior to `v0.1.0`.
 4. **Resolved — `[Lean: distinguishable_le_min]` corollary added (`docs/LEAN_XREF.md`):**
-   - `ActiveGeometry.Packing.distinguishable_le_min` (2-line corollary of `card_le_packingCount` and `Finset.card_image_le`) was added to `lean-modules/ActiveGeometry/CoarseConverse.lean`, compiled and axiom-checked on `{propext, Classical.choice, Quot.sound}` (`CoarseConverse_axioms.log`), bringing `build/check_lean_xref.py` to **18/18 manuscript tags resolved (0 dangling, exit 0)** without touching `paper1/paper1_vGh.tex`. Carry this corollary directly into `Packing.lean` during Task `T2`.
+   - `ActiveGeometry.Packing.distinguishable_le_min` (2-line corollary of `card_le_packingCount` and `Finset.card_image_le`) was added to `lean-modules/ActiveGeometry/CoarseConverse.lean`, compiled and axiom-checked on `{propext, Classical.choice, Quot.sound}` (`CoarseConverse_axioms.log`), bringing `build/check_lean_xref.py` to **41/41 manuscript tags resolved (0 dangling, exit 0)** across `paper1_vGh.tex` (18) and `paper1_v3.tex` (23). Carry this corollary directly into `Packing.lean` during Task `T2`.

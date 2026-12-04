@@ -60,7 +60,6 @@ def collect_local_lean_decls() -> set[str]:
         data = json.loads(DECL_INDEX.read_text(encoding="utf-8"))
         for full in data.get("declarations", {}):
             decls.add(full)
-            decls.add(full.split(".")[-1])
         return decls
     for p in sorted(LEAN_DIR.glob("*.lean")):
         if p.name.endswith("Ax.lean"):
@@ -154,9 +153,8 @@ def validate_and_build(lockfile_path: pathlib.Path | None = None) -> tuple[list[
             errors.append(f"Band '{bid}' invalid falsifier_status: {b.get('falsifier_status')!r}")
 
         for decl in b.get("lean_declarations", []):
-            short = decl.split(".")[-1]
-            if decl not in local_decls and short not in local_decls:
-                errors.append(f"Band '{bid}' Lean declaration not found: {decl}")
+            if decl not in local_decls:
+                errors.append(f"Band '{bid}' Lean declaration not found in compiled DECL_INDEX.json: {decl}")
 
         for reg_path in b.get("registrations", []):
             if not (ROOT / reg_path).exists():

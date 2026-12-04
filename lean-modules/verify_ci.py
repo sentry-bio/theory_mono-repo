@@ -132,12 +132,27 @@ def run_lake_checks(kernel_dir: pathlib.Path | None) -> list[str]:
         env["PATH"] = f"{elan_bin}:{env.get('PATH', '')}"
 
     work_dir = kernel_dir if kernel_dir is not None else LEAN_ROOT
-    targets = [f"ActiveGeometry.{m}" for m in EXPECTED_MODULES]
+    if kernel_dir is not None:
+        targets = [f"ActiveGeometry.{m}" for m in EXPECTED_MODULES]
+    else:
+        targets = list(EXPECTED_MODULES)
 
     print(f"Running lake build in {work_dir} for {len(targets)} modules...")
     proc = subprocess.run(["lake", "build", *targets], cwd=work_dir, env=env, capture_output=True, text=True)
     if proc.returncode != 0:
         errors.append(f"lake build failed (exit {proc.returncode}):\n{proc.stdout}\n{proc.stderr}")
+        return errors
+
+    if kernel_dir is None and (AX_DIR / "AxiomCheck.lean").exists():
+        p = subprocess.run(["lake", "env", "lean", str(AX_DIR / "AxiomCheck.lean")], cwd=work_dir, env=env, capture_output=True, text=True)
+        combined = p.stdout + "\n" + p.stderr
+        if p.returncode != 0 or "== AXIOM CHECK PASSED" not in combined:
+            errors.append(f"AxiomCheck.lean failed (exit {p.returncode}): {combined[:800]}")
+        for mod in EXPECTED_MODULES:
+            chal_file = CHAL_DIR / f"{mod}.lean"
+            pc = subprocess.run(["lake", "env", "lean", str(chal_file)], cwd=work_dir, env=env, capture_output=True, text=True)
+            if pc.returncode != 0:
+                errors.append(f"Challenges/{mod}.lean failed type-check (exit {pc.returncode}): {(pc.stdout + pc.stderr)[:600]}")
         return errors
 
     for mod in EXPECTED_MODULES:

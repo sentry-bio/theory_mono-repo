@@ -6,7 +6,7 @@
 - **Target theory release:** `v0.1.0-pre`
 - **Datum edition:** `brf2026_alpha`
 - **Base map recipe:** `sha256:3b92fc2b9f721a26a41633728079694301deb726a0397bbc7fd0a1cfec0a17fa`
-- **`bands.yaml` SHA-256:** `942fdfb8a63c67c2781b969b4fc50072bfe9a8220e319a8669101b431c05441e`
+- **`bands.yaml` SHA-256:** `934e2f93ad245fe4d42a94c349cbd1f6ef85aa5aa8550bf8bef33966d1210009`
 - **Implementation lockfile reconciled:** `no (theory-side rungs only; pass --lockfile bands.lock.yaml to complete implementation rungs)`
 
 A band's public claim level is the **lowest rung reached** across the five-rung ladder (`licensed` → `measured` → `read` → `conformant` → `tested_on_data`).
@@ -29,8 +29,8 @@ A band's public claim level is the **lowest rung reached** across the five-rung 
 - **Containment:** No ledger row yet; datum validation only (Measured, not registered). *Open items:* Register blind GTDB r232 replication to promote from Measured, not registered to Registered.
 - **Backbone:** No ledger row yet; chart runs only (Measured, not registered). *Open items:* O-M3: Formalize Skenderi hyperbolic equality in Lean 4; Register hyperbolic chart replication in the ledger.
 - **Witness:** PREREG19b: BLOCK DISCRIMINATOR WORKS (mixing 94-100% blocked, heterotachy 4-6%). *Open items:* None.
-- **Sextant:** PREREG22: LAW CONFIRMED IN SIMULATION (V1-V5 passed); PREREG23/23b: NOT SUPPORTED AS REGISTERED on real alignments (short-edge floor 0.19->0.09; finite-L prediction within 0.025 at L<=512). *Open items:* O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II §7.2).
-- **Conformal gate:** PREREG18: S1 CERTIFIED POLYNOMIAL on v3.5's own sample; S2 indeterminate. *Open items:* Production conformal gate reader to be implemented and tested in conforming implementation.
+- **Sextant:** PREREG22: LAW CONFIRMED IN SIMULATION (V1-V5 passed); PREREG23/23b: NOT SUPPORTED AS REGISTERED on real alignments (short-edge floor 0.19->0.09; finite-L prediction within 0.025 at L<=512). *Open items:* O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II v3 §7).
+- **Conformal gate:** PREREG18: S1 CERTIFIED POLYNOMIAL on v3.5's own sample; S2 indeterminate. *Open items:* Blind GTDB r232 conformal coverage validation in conforming implementation.
 - **Novelty:** No ledger row yet; base map novelty medians only (Measured, not registered). *Open items:* Register novelty distance saturation test on unseen GTDB r232 strata.
 - **Chimera:** PREREG19b: BLOCK DISCRIMINATOR WORKS (mixing 94-100% blocked, heterotachy 4-6%). *Open items:* None.
 - **Audit:** PREREG20: recorder CLOSURE LOCATED, Atlas reported (eta ~ 0.01); PREREG24 pooled MI estimator retired; PREREG25: NOT AS REGISTERED on full rule (W1, W2, W4_ns PASS both splits; null-subtracted MI closes g=1-4, isolating -0.09 g=1 residual). *Open items:* O-E2: Model first-division (g = 1) sister-clade editing kinetics behind the -0.09 LOO residual.
