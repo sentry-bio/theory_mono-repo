@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Addressability Limit — Interactive Field Guide</title>
+<style>
+  :root {
+    --paper: #faf7f0;
+    --card: #f1ece2;
+    --surface: #ffffff;
+    --ink: #1c2128;
+    --muted: #626b75;
+    --line: #d4cec2;
+    --teal: #0b6e68;
+    --teal-soft: #dff0ed;
+    --rust: #b5452a;
+    --rust-soft: #f7e3dd;
+    --amber: #c9931f;
+    --green: #2f7d4f;
+    --grey: #8d96a0;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  header {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 36px 24px 20px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 18px;
+  }
+  .kicker {
+    font-size: 11px;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(24px, 3.2vw, 36px);
+    line-height: 1.15;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .subtitle {
+    color: var(--muted);
+    margin: 0;
+    font-size: 15px;
+    max-width: 660px;
+  }
+  .eq-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 18px;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(28,33,40,0.04);
+  }
+  .eq-math {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 19px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .eq-cap {
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 4px;
+  }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px;
+    display: grid;
+    gap: 24px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid #e5dfd3;
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .panel-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .badge {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-size: 19px;
+    margin: 0;
+    font-weight: 700;
+  }
+  .panel-desc {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 16px;
+    max-width: 920px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+    gap: 18px;
+    align-items: stretch;
+  }
+  .subcard {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .subcard h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+    color: var(--ink);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    align-items: center;
+  }
+  .ctrl {
+    display: flex;
+    flex-direction: column;
+    min-width: 175px;
+    flex: 1;
+  }
+  .ctrl label {
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 4px;
+  }
+  .ctrl label strong { color: var(--ink); }
+  input[type=range] {
+    accent-color: var(--teal);
+    cursor: pointer;
+  }
+  canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 6px;
+    background: #fcfbf8;
+  }
+  .metrics-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .metric {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 9px 12px;
+  }
+  .metric .m-label { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .metric .m-val { font-size: 18px; font-weight: 700; margin-top: 2px; }
+  .ok { color: var(--teal); }
+  .warn { color: var(--rust); }
+  .ladder-btns {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .rung-btn {
+    border: 1.5px solid var(--line);
+    background: var(--surface);
+    border-radius: 9px;
+    padding: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .rung-btn:hover { border-color: var(--teal); }
+  .rung-btn.active {
+    border-color: var(--teal);
+    background: var(--teal-soft);
+  }
+  .rung-btn.active.taxed {
+    border-color: var(--rust);
+    background: var(--rust-soft);
+  }
+  .rung-title { font-weight: 700; font-size: 14px; color: var(--ink); }
+  .rung-cap { font-size: 12px; margin-top: 3px; font-weight: 600; }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 12px;
+  }
+  .chip {
+    border: none;
+    border-radius: 5px;
+    padding: 5px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    cursor: pointer;
+    opacity: 0.92;
+    transition: transform 0.1s ease, opacity 0.1s ease;
+  }
+  .chip:hover, .chip.selected { opacity: 1; transform: translateY(-2px); outline: 2px solid var(--ink); }
+  .c-HELD { background: var(--green); }
+  .c-PARTIAL { background: var(--amber); }
+  .c-NOT_AS_REGISTERED { background: var(--rust); }
+  .c-REPORTED { background: var(--grey); }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+  .detail-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    padding: 14px 16px;
+    font-size: 13.5px;
+  }
+  .pill {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    margin-right: 6px;
+  }
+  footer {
+    max-width: 1180px;
+    margin: 0 auto 40px;
+    padding: 0 24px;
+    color: var(--muted);
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  code {
+    background: #eae4d8;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="kicker">Interactive Field Guide (Artifact 9) &middot; Sentry Bio &middot; 21 November 2026</div>
+    <h1>Histories that are far apart must stay far apart in the record.</h1>
+    <p class="subtitle">
+      Remembering while creating has nowhere flat to go. Vary tree depth, host curvature, branching rate, and overwriting rate below to see the exact geometric room wall (Paper I) and kinetic timing window (Paper II) live.
+    </p>
+  </div>
+  <div class="eq-box">
+    <div class="eq-math">D<sup>&minus;1</sup> d<sub>S</sub>(u, v) &minus; K &nbsp;&le;&nbsp; d<sub>M</sub>(addr u, addr v)</div>
+    <div class="eq-cap">identity at the depth of sisters &middot; genealogy at the depth of deep cousins</div>
+  </div>
+</header>
+
+<main>
+  <!-- SANDBOX 1 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="badge">1</span>
+      <h2>Wall 1: Flat Space Collides, Curved Space Holds</h2>
+    </div>
+    <p class="panel-desc">
+      A branching lineage produces <strong>2<sup>D</sup></strong> leaves at depth <em>D</em>. Under a linear radial budget <em>r &le; cD</em>, Euclidean circumference grows only linearly (2&pi;<em>D</em>), forcing sisters to collide exponentially fast. A negatively curved hyperbolic space grows exponentially (2&pi; sinh(&radic;&kappa;&thinsp;<em>D</em>)/&radic;&kappa;), keeping both sisters (&ge; &varepsilon;) and deep cousins separated.
+    </p>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label><span>Tree depth <em>D</em> (2<sup>D</sup> leaves)</span><strong id="val-depth">6 (64 leaves)</strong></label>
+        <input id="sl-depth" type="range" min="2" max="8" step="1" value="6">
+      </div>
+      <div class="ctrl">
+        <label><span>Hyperbolic curvature &kappa;</span><strong id="val-kappa">1.00</strong></label>
+        <input id="sl-kappa" type="range" min="0.05" max="2.0" step="0.05" value="1.0">
+      </div>
+      <div class="ctrl">
+        <label><span>Radial rate <em>c</em></span><strong id="val-rate">1.00</strong></label>
+        <input id="sl-rate" type="range" min="0.5" max="1.8" step="0.1" value="1.0">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <h3><span>Flat space: Euclidean &Ropf;<sup>2</sup> (&kappa; = 0)</span><span id="tag-flat" class="warn">COLLIDING</span></h3>
+        <canvas id="cv-flat" width="460" height="320"></canvas>
+      </div>
+      <div class="subcard">
+        <h3><span>Curved space: Hyperbolic &Hopf;<sup>2</sup><sub>&kappa;</sub> (Poincar&eacute; disk)</span><span id="tag-hyp" class="ok">SEPARATED</span></h3>
+        <canvas id="cv-hyp" width="460" height="320"></canvas>
+      </div>
+    </div>
+
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="m-label">Flat sister dist d<sub>E</sub></div>
+        <div class="m-val warn" id="m-flat-sis">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Hyperbolic sister dist d<sub>H</sub></div>
+        <div class="m-val ok" id="m-hyp-sis">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Packing ceiling c&middot;h<sub>pack</sub>(&Hopf;<sup>2</sup><sub>&kappa;</sub>)</div>
+        <div class="m-val ok" id="m-ceil">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Source growth &beta; = ln 2</div>
+        <div class="m-val" id="m-beta">0.693</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANDBOX 2 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="badge">2</span>
+      <h2>The Four-Rung Admissibility Ladder &amp; The Balloon Separation</h2>
+    </div>
+    <p class="panel-desc">
+      Click each rung of Paper I's admissibility ladder. <code>CausalSeparation.lean</code> proves that on the Balloon host <em>B</em> (over bounded-valence <code>metric-ULF</code> sources), block codes, persistent codes (addresses never move), and causal codes (bounded parent&rarr;child step &le; 3) <strong>all achieve full capacity log 2</strong>. Only adding the <strong>lower relational inequality</strong> drops capacity to 0.
+    </p>
+    <div class="ladder-btns" id="ladder-btns">
+      <button class="rung-btn" data-rung="0">
+        <div class="rung-title">1. Block (identity only)</div>
+        <div class="rung-cap ok">C<sub>block</sub>(B) = log 2</div>
+      </button>
+      <button class="rung-btn" data-rung="1">
+        <div class="rung-title">2. Persistent (Stable 0)</div>
+        <div class="rung-cap ok">C<sub>pers</sub>(B) = log 2</div>
+      </button>
+      <button class="rung-btn" data-rung="2">
+        <div class="rung-title">3. Causal (bounded motion)</div>
+        <div class="rung-cap ok">C<sub>caus</sub>(B) = log 2</div>
+      </button>
+      <button class="rung-btn active taxed" data-rung="3">
+        <div class="rung-title">4. Relational (keeps metric)</div>
+        <div class="rung-cap warn">C<sub>rel</sub>(B) = 0 &nbsp;(sole tax!)</div>
+      </button>
+    </div>
+    <div class="detail-box" id="rung-detail"></div>
+  </section>
+
+  <!-- SANDBOX 3 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="badge">3</span>
+      <h2>The Active Geometry Phase Diagram &amp; Rate-Tail Horizon</h2>
+    </div>
+    <p class="panel-desc">
+      Both walls meet on one line — <strong>The Addressability Corridor</strong>: <strong>2&rho; &lt; &beta; &le; &eta;&thinsp;c&thinsp;h<sub>pack</sub>(M)</strong>. Below <em>2&rho;</em>, stochastic forgetting erases ancestry; above host capacity <em>C<sub>A</sub> = c&radic;&kappa;</em> (controlled by curvature &kappa; and rate <em>c</em> in Sandbox 1), geometric crowding collides deep cousins. Inside the teal corridor, <code>RateTail.lean</code> proves the strict exponent gap <strong>1 / (2(a + 1)) &lt; 1 / (a + 2)</strong>.
+    </p>
+
+    <div class="controls">
+      <div class="ctrl">
+        <label><span>Branching rate &beta;</span><strong id="val-beta">0.69</strong></label>
+        <input id="sl-beta" type="range" min="0.10" max="1.40" step="0.02" value="0.69">
+      </div>
+      <div class="ctrl">
+        <label><span>Overwriting rate &rho;</span><strong id="val-rho">0.22</strong></label>
+        <input id="sl-rho" type="range" min="0.04" max="0.80" step="0.02" value="0.22">
+      </div>
+      <div class="ctrl">
+        <label><span>Audit efficiency &eta;</span><strong id="val-eta">0.80</strong></label>
+        <input id="sl-eta" type="range" min="0.10" max="1.00" step="0.05" value="0.80">
+      </div>
+      <div class="ctrl">
+        <label><span>Rate-tail shape <em>a</em></span><strong id="val-a">0.75</strong></label>
+        <input id="sl-a" type="range" min="0.20" max="4.00" step="0.05" value="0.75">
+      </div>
+      <div class="ctrl">
+        <label><span>Tape length log<sub>2</sub>(L)</span><strong id="val-L">1024 sites</strong></label>
+        <input id="sl-L" type="range" min="6" max="14" step="1" value="10">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="subcard">
+        <h3><span>Active Geometry Phase Plane (2&rho; &lt; &beta; &le; C<sub>A</sub>)</span><span id="tag-ks" class="ok">IN CORRIDOR</span></h3>
+        <canvas id="cv-ks" width="460" height="270"></canvas>
+      </div>
+      <div class="subcard">
+        <h3><span>Readable Depth t*(L): Unweighted vs. Rate-Weighted</span><span id="tag-exp" class="ok">W &gt; U</span></h3>
+        <canvas id="cv-rt" width="460" height="270"></canvas>
+      </div>
+    </div>
+    <div class="metrics-row">
+      <div class="metric">
+        <div class="m-label">KS Margin &beta; / (2&rho;)</div>
+        <div class="m-val" id="m-ks-ratio">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Unweighted exp 1/(2(a+1))</div>
+        <div class="m-val warn" id="m-exp-u">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Rate-weighted exp 1/(a+2)</div>
+        <div class="m-val ok" id="m-exp-w">—</div>
+      </div>
+      <div class="metric">
+        <div class="m-label">Weighted / Unweighted gain at L</div>
+        <div class="m-val ok" id="m-gain">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SANDBOX 4 -->
+  <section class="panel">
+    <div class="panel-head">
+      <span class="badge">4</span>
+      <h2>The 31-Row Pre-Registered Record &amp; BRF2026 Ledger</h2>
+    </div>
+    <p class="panel-desc">
+      Every registration (<code>PREREG00–27</code>, 25 Sep – 21 Nov 2026) was dated before its data were read; verdicts are scored strictly by registered rules and readings are kept beside them, never in their place. Click any tile to inspect its registered verdict and reading.
+    </p>
+    <div class="legend">
+      <span><i class="dot c-HELD"></i> Held as registered</span>
+      <span><i class="dot c-PARTIAL"></i> Partly held / mixed clauses</span>
+      <span><i class="dot c-NOT_AS_REGISTERED"></i> Not as registered / refuted</span>
+      <span><i class="dot c-REPORTED"></i> Reported or inconclusive</span>
+    </div>
+    <div class="chips" id="prereg-chips"></div>
+    <div class="detail-box" id="prereg-detail"></div>
+  </section>
+</main>
+
+<footer>
+  <span>Rohit Fenn &amp; Amit Fenn (Sentry Bio) &middot; Self-contained offline Field Guide (zero external dependencies)</span>
+  <span>Canonical ledger: <code>LEDGER.md</code> &middot; Calibration CLI: <code>python3 calibration/run_calibration.py --plot</code></span>
+</footer>
+
+<script>
+// ------------------------------------------------------------------ SANDBOX 1: Geometry
+function drawWall1() {
+  const D = parseInt(document.getElementById('sl-depth').value, 10);
+  const kappa = parseFloat(document.getElementById('sl-kappa').value);
+  const c = parseFloat(document.getElementById('sl-rate').value);
+  const N = 1 << D;
+  const sqrtK = Math.sqrt(kappa);
+
+  document.getElementById('val-depth').textContent = `${D} (${N} leaves)`;
+  document.getElementById('val-kappa').textContent = kappa.toFixed(2);
+  document.getElementById('val-rate').textContent = c.toFixed(2);
+
+  const rE = c * D;
+  const flatSister = 2 * rE * Math.sin(Math.PI / N);
+
+  // Hyperbolic H^2_kappa distance between adjacent leaves on circle of hyperbolic radius rH = c*D
+  const rH = c * D;
+  const s = Math.sinh(sqrtK * rH);
+  const coshDist = 1 + 2 * s * s * Math.pow(Math.sin(Math.PI / N), 2);
+  const hypSister = Math.acosh(Math.max(1, coshDist)) / sqrtK;
+  const ceiling = c * sqrtK; // (n-1)*sqrt(kappa) for n=2
+
+  document.getElementById('m-flat-sis').textContent = flatSister.toFixed(3);
+  document.getElementById('m-hyp-sis').textContent = hypSister.toFixed(3);
+  document.getElementById('m-ceil').textContent = ceiling.toFixed(3);
+
+  const tagFlat = document.getElementById('tag-flat');
+  tagFlat.textContent = flatSister < 1.0 ? 'SISTERS COLLIDE (< ε)' : 'FITS (SHALLOW D)';
+  tagFlat.className = flatSister < 1.0 ? 'warn' : 'ok';
+
+  const tagHyp = document.getElementById('tag-hyp');
+  const holds = ceiling >= Math.LN2 && hypSister >= 0.8;
+  tagHyp.textContent = holds ? 'ANCESTRY PRESERVED' : 'INCREASE κ OR c';
+  tagHyp.className = holds ? 'ok' : 'warn';
+
+  // Draw Flat R^2
+  const cf = document.getElementById('cv-flat');
+  const ctxf = cf.getContext('2d');
+  ctxf.clearRect(0, 0, cf.width, cf.height);
+  const cx = cf.width / 2, cy = cf.height / 2, Rpx = 128;
+
+  // Grid
+  ctxf.strokeStyle = '#ebe6dc';
+  ctxf.lineWidth = 1;
+  for (let x = 20; x < cf.width; x += 26) { ctxf.beginPath(); ctxf.moveTo(x, 0); ctxf.lineTo(x, cf.height); ctxf.stroke(); }
+  for (let y = 20; y < cf.height; y += 26) { ctxf.beginPath(); ctxf.moveTo(0, y); ctxf.lineTo(cf.width, y); ctxf.stroke(); }
+
+  // Concentric depth rings + tree edges
+  for (let d = 1; d <= D; d++) {
+    ctxf.strokeStyle = '#dfd9cd';
+    ctxf.beginPath(); ctxf.arc(cx, cy, Rpx * (d / D), 0, Math.PI * 2); ctxf.stroke();
+  }
+  const drawTreeRadial = (ctx, isHyp) => {
+    const pos = (d, i) => {
+      if (d === 0) return [cx, cy];
+      const m = 1 << d;
+      const ang = (2 * Math.PI * (i + 0.5)) / m - Math.PI / 2;
+      const rad = isHyp ? Rpx * Math.tanh(0.45 * sqrtK * c * d) / Math.tanh(0.45 * sqrtK * c * D + 0.25) : Rpx * (d / D);
+      return [cx + rad * Math.cos(ang), cy + rad * Math.sin(ang)];
+    };
+    ctx.strokeStyle = isHyp ? 'rgba(11,110,104,0.34)' : 'rgba(28,33,40,0.22)';
+    ctx.lineWidth = 1.05;
+    for (let d = 0; d < D; d++) {
+      const m = 1 << d;
+      for (let i = 0; i < m; i++) {
+        const [x0, y0] = pos(d, i);
+        for (let b = 0; b < 2; b++) {
+          const [x1, y1] = pos(d + 1, 2 * i + b);
+          ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+        }
+      }
+    }
+    // Highlight sisters (0,1) in teal & deep cousins (0, N/2) in rust
+    const p0 = pos(D, 0), p1 = pos(D, 1), pC = pos(D, N >> 1);
+    // Deep cousin geodesic/chord
+    ctx.strokeStyle = '#b5452a';
+    ctx.lineWidth = 2.0;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(p0[0], p0[1]);
+    if (isHyp) ctx.quadraticCurveTo(cx, cy, pC[0], pC[1]);
+    else ctx.lineTo(pC[0], pC[1]);
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Leaves
+    for (let i = 0; i < N; i++) {
+      const [x, y] = pos(D, i);
+      ctx.beginPath();
+      const isSis = (i === 0 || i === 1);
+      const isCou = (i === (N >> 1));
+      ctx.fillStyle = isSis ? '#0b6e68' : isCou ? '#b5452a' : '#8d96a0';
+      ctx.arc(x, y, isSis || isCou ? 4.8 : (D >= 7 ? 2.2 : 3.0), 0, Math.PI * 2);
+      ctx.fill();
+    }
+    // Labels
+    ctx.font = 'bold 11px Helvetica, Arial, sans-serif';
+    ctx.fillStyle = '#0b6e68';
+    ctx.fillText('sisters', p0[0] + 8, p0[1] - 6);
+    ctx.fillStyle = '#b5452a';
+    ctx.fillText('deep cousin', pC[0] + 8, pC[1] + 12);
+  };
+  drawTreeRadial(ctxf, false);
+
+  // Draw Hyperbolic Poincare Disk
+  const ch = document.getElementById('cv-hyp');
+  const ctxh = ch.getContext('2d');
+  ctxh.clearRect(0, 0, ch.width, ch.height);
+  ctxh.fillStyle = '#f5faf9';
+  ctxh.beginPath(); ctxh.arc(cx, cy, Rpx + 10, 0, Math.PI * 2); ctxh.fill();
+  ctxh.strokeStyle = '#0b6e68';
+  ctxh.lineWidth = 1.6;
+  ctxh.beginPath(); ctxh.arc(cx, cy, Rpx + 10, 0, Math.PI * 2); ctxh.stroke();
+  drawTreeRadial(ctxh, true);
+}
+
+// ------------------------------------------------------------------ SANDBOX 2: 4-Rung Ladder
+const RUNGS = [
+  {
+    title: 'Rung 1 — Block (Identity Only)',
+    lean: 'Constrained.lean: capacity_block_eq_packing',
+    text: 'Only requires distinct histories at depth R to land at least ε apart inside the ball of radius cR. Addresses may be rewritten freely at every depth. Achieves the exact packing ceiling C_block = c · h_pack in every proper metric space (log 2 on the Balloon host).'
+  },
+  {
+    title: 'Rung 2 — Persistent (Stable 0, Nested Addresses)',
+    lean: 'Persistent.lean: achievable_stable_persistent, capacity_stable_eq_packing_of_boundedGeometry',
+    text: 'Requires retentive codes whose addresses never move once assigned (Stable 0). Always achieves at least c · h_pack(2ε), equals c · h_pack under bounded geometry, and still achieves full capacity log 2 on the Balloon host.'
+  },
+  {
+    title: 'Rung 3 — Causal (Bounded Parent → Child Motion)',
+    lean: 'CausalSeparation.lean: causal_upper_lipschitz, balloonCausalCode_causal',
+    text: 'Requires d_M(addr(parent w), addr(w)) ≤ m at every step. CausalSeparation.lean proves causality is exactly the UPPER Lipschitz half of bi-Lipschitz embedding (d_M(addr u, addr v) ≤ m · d_S(u, v)). Even combined with Stable 0, the Balloon host still achieves full capacity log 2!'
+  },
+  {
+    title: 'Rung 4 — Relational (The One Lower Inequality)',
+    lean: 'CausalSeparation.lean: balloon_four_rung_separation · CoarseConverse.lean · ClockUniversality.lean',
+    text: 'Adds the single LOWER coarse bound D⁻¹ d_S(u, v) − K ≤ d_M(addr u, addr v). On the Balloon over bounded-valence (metric-ULF) sources, capacity crashes from log 2 to 0. Dropping bounded valence (clock-ULF) restores full capacity via Metric Ramsey (ClockUniversality.lean) — isolating bounded valence + the lower relational bound as the exact phase boundary.'
+  }
+];
+function selectRung(idx) {
+  document.querySelectorAll('.rung-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.rung-btn[data-rung="${idx}"]`);
+  if (btn) btn.classList.add('active');
+  const r = RUNGS[idx];
+  document.getElementById('rung-detail').innerHTML =
+    `<strong>${r.title}</strong> &nbsp;<code>${r.lean}</code><p style="margin:6px 0 0;color:#454d55">${r.text}</p>`;
+}
+
+// ------------------------------------------------------------------ SANDBOX 3: Timing Window & Rate-Tail
+function drawWall2() {
+  const beta = parseFloat(document.getElementById('sl-beta').value);
+  const rho = parseFloat(document.getElementById('sl-rho').value);
+  const eta = parseFloat(document.getElementById('sl-eta').value);
+  const a = parseFloat(document.getElementById('sl-a').value);
+  const log2L = parseInt(document.getElementById('sl-L').value, 10);
+  const L = 1 << log2L;
+  const kappa = parseFloat(document.getElementById('sl-kappa').value);
+  const cRate = parseFloat(document.getElementById('sl-rate').value);
+  const capIdeal = cRate * Math.sqrt(kappa);
+  const capReal = eta * capIdeal;
+
+  document.getElementById('val-beta').textContent = beta.toFixed(2);
+  document.getElementById('val-rho').textContent = rho.toFixed(2);
+  document.getElementById('val-eta').textContent = eta.toFixed(2);
+  document.getElementById('val-a').textContent = a.toFixed(2);
+  document.getElementById('val-L').textContent = `${L.toLocaleString()} sites`;
+
+  const ksRatio = beta / (2 * rho);
+  const expU = 1 / (2 * (a + 1));
+  const expW = 1 / (a + 2);
+  const gain = Math.pow(L, expW - expU);
+
+  document.getElementById('m-ks-ratio').textContent = ksRatio.toFixed(2);
+  document.getElementById('m-ks-ratio').className = 'm-val ' + (ksRatio > 1 ? 'ok' : 'warn');
+  document.getElementById('m-exp-u').textContent = expU.toFixed(3);
+  document.getElementById('m-exp-w').textContent = expW.toFixed(3);
+  document.getElementById('m-gain').textContent = gain.toFixed(2) + '×';
+
+  const tagKS = document.getElementById('tag-ks');
+  if (beta <= 2 * rho) {
+    tagKS.textContent = 'PHASE I: STOCHASTIC AMNESIA (β ≤ 2ρ)';
+    tagKS.className = 'warn';
+  } else if (beta > capIdeal) {
+    tagKS.textContent = 'PHASE III: GEOMETRIC CROWDING (β > C_A)';
+    tagKS.className = 'warn';
+  } else if (beta > capReal) {
+    tagKS.textContent = 'ABOVE REALIZED η·C_A';
+    tagKS.className = 'warn';
+  } else {
+    tagKS.textContent = 'PHASE II: ACTIVE CORRIDOR';
+    tagKS.className = 'ok';
+  }
+
+  // Canvas 3A: Three-Phase Active Geometry Phase Plane
+  const cks = document.getElementById('cv-ks');
+  const ctx = cks.getContext('2d');
+  const W = cks.width, H = cks.height;
+  ctx.clearRect(0, 0, W, H);
+  const padL = 46, padB = 34, padT = 16, padR = 16;
+  const pw = W - padL - padR, ph = H - padT - padB;
+  const maxR = 0.85, maxB = 1.50;
+  const xOf = r => padL + Math.min(1, Math.max(0, r / maxR)) * pw;
+  const yOf = b => H - padB - Math.min(1, Math.max(0, b / maxB)) * ph;
+
+  // Phase III: Geometric Crowding (beta > capIdeal)
+  const capClamped = Math.min(capIdeal, maxB);
+  const realClamped = Math.min(capReal, maxB);
+  ctx.fillStyle = 'rgba(181,69,42,0.14)';
+  ctx.fillRect(padL, padT, pw, yOf(capClamped) - padT);
+
+  // Phase I: Stochastic Amnesia (beta <= 2*rho)
+  ctx.fillStyle = 'rgba(141,150,160,0.16)';
+  ctx.beginPath();
+  ctx.moveTo(xOf(0), yOf(0));
+  ctx.lineTo(xOf(maxR), yOf(0));
+  ctx.lineTo(xOf(maxR), yOf(Math.min(2 * maxR, maxB)));
+  ctx.lineTo(xOf(maxB / 2), yOf(maxB));
+  ctx.closePath();
+  ctx.fill();
+
+  // Phase II: Active Geometry Corridor (2*rho < beta <= capIdeal)
+  if (capClamped > 0) {
+    const rTop = Math.min(capClamped / 2, maxR);
+    ctx.fillStyle = 'rgba(11,110,104,0.14)';
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), yOf(0));
+    ctx.lineTo(xOf(rTop), yOf(2 * rTop));
+    ctx.lineTo(xOf(0), yOf(capClamped));
+    ctx.closePath();
+    ctx.fill();
+  }
+  // Realized corridor (2*rho < beta <= capReal)
+  if (realClamped > 0) {
+    const rReal = Math.min(realClamped / 2, maxR);
+    ctx.fillStyle = 'rgba(11,110,104,0.16)';
+    ctx.beginPath();
+    ctx.moveTo(xOf(0), yOf(0));
+    ctx.lineTo(xOf(rReal), yOf(2 * rReal));
+    ctx.lineTo(xOf(0), yOf(realClamped));
+    ctx.closePath();
+    ctx.fill();
+  }
+
+  // Axes
+  ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(padL, padT); ctx.lineTo(padL, H - padB); ctx.lineTo(W - padR, H - padB); ctx.stroke();
+
+  // Wall 1 ceiling: beta = C_A
+  if (capIdeal <= maxB) {
+    ctx.strokeStyle = '#b5452a'; ctx.lineWidth = 1.9;
+    ctx.beginPath(); ctx.moveTo(padL, yOf(capIdeal)); ctx.lineTo(W - padR, yOf(capIdeal)); ctx.stroke();
+  }
+  // Realized ceiling: beta = eta * C_A
+  if (capReal <= maxB) {
+    ctx.strokeStyle = '#0b6e68'; ctx.lineWidth = 1.3; ctx.setLineDash([4, 3]);
+    ctx.beginPath(); ctx.moveTo(padL, yOf(capReal)); ctx.lineTo(xOf(Math.min(capReal / 2, maxR)), yOf(capReal)); ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  // Wall 2 line: beta = 2*rho
+  ctx.strokeStyle = '#1c2128'; ctx.lineWidth = 1.8;
+  ctx.beginPath(); ctx.moveTo(xOf(0), yOf(0)); ctx.lineTo(xOf(maxB / 2), yOf(maxB)); ctx.stroke();
+
+  // Labels
+  ctx.font = '10.5px Helvetica, Arial, sans-serif';
+  if (capIdeal < maxB - 0.14) {
+    ctx.fillStyle = '#b5452a'; ctx.fillText(`Crowding (β > C_A = ${capIdeal.toFixed(2)})`, padL + 8, Math.max(padT + 12, yOf(capIdeal) - 6));
+  }
+  ctx.fillStyle = '#0b6e68'; ctx.fillText(`Active Corridor (η·C_A = ${capReal.toFixed(2)})`, padL + 8, Math.min(H - padB - 14, yOf(realClamped * 0.65)));
+  ctx.fillStyle = '#626b75'; ctx.fillText('Stochastic Amnesia (β ≤ 2ρ)', xOf(0.42), yOf(0.14));
+  ctx.fillText('Overwriting rate ρ →', W / 2 - 42, H - 8);
+  ctx.save(); ctx.translate(14, H / 2 + 30); ctx.rotate(-Math.PI / 2); ctx.fillText('Branching rate β →', 0, 0); ctx.restore();
+
+  // Current operating point
+  const px = xOf(rho), py = yOf(beta);
+  const inGood = (beta > 2 * rho && beta <= capReal);
+  ctx.beginPath();
+  ctx.fillStyle = inGood ? '#0b6e68' : '#b5452a';
+  ctx.arc(px, py, 7, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+
+  // Canvas 3B: Rate-tail depth scaling t*(L)
+  const crt = document.getElementById('cv-rt');
+  const ctx2 = crt.getContext('2d');
+  ctx2.clearRect(0, 0, W, H);
+  ctx2.strokeStyle = '#9aa3ad'; ctx2.lineWidth = 1;
+  ctx2.beginPath(); ctx2.moveTo(padL, padT); ctx2.lineTo(padL, H - padB); ctx2.lineTo(W - padR, H - padB); ctx2.stroke();
+
+  const ls = [];
+  for (let k = 6; k <= 14; k += 0.25) ls.push(Math.pow(2, k));
+  const yU = ls.map(x => Math.pow(x, expU));
+  const yW = ls.map(x => Math.pow(x, expW));
+  const yUnif = ls.map(x => (3 / 16) * Math.log(x) + 1.0);
+  const yMax = Math.max(...yW) * 1.12;
+
+  const lxOf = x => padL + ((Math.log2(x) - 6) / 8) * pw;
+  const lyOf = y => H - padB - (y / yMax) * ph;
+
+  const plotCurve = (arr, color, dash) => {
+    ctx2.strokeStyle = color; ctx2.lineWidth = 2.2; ctx2.setLineDash(dash || []);
+    ctx2.beginPath();
+    ls.forEach((x, i) => {
+      const X = lxOf(x), Y = lyOf(arr[i]);
+      if (i === 0) ctx2.moveTo(X, Y); else ctx2.lineTo(X, Y);
+    });
+    ctx2.stroke();
+    ctx2.setLineDash([]);
+  };
+  plotCurve(yUnif, '#8d96a0', [4, 3]);
+  plotCurve(yU, '#b5452a');
+  plotCurve(yW, '#0b6e68');
+
+  // Vertical line at current L
+  const curX = lxOf(L);
+  ctx2.strokeStyle = '#cfd5dc'; ctx2.lineWidth = 1.2;
+  ctx2.beginPath(); ctx2.moveTo(curX, padT); ctx2.lineTo(curX, H - padB); ctx2.stroke();
+  ctx2.fillStyle = '#0b6e68'; ctx2.beginPath(); ctx2.arc(curX, lyOf(Math.pow(L, expW)), 4.5, 0, Math.PI * 2); ctx2.fill();
+  ctx2.fillStyle = '#b5452a'; ctx2.beginPath(); ctx2.arc(curX, lyOf(Math.pow(L, expU)), 4.5, 0, Math.PI * 2); ctx2.fill();
+
+  ctx2.font = '11px Helvetica, Arial, sans-serif';
+  ctx2.fillStyle = '#0b6e68'; ctx2.fillText(`Rate-weighted: L^(${expW.toFixed(3)})`, padL + 10, padT + 15);
+  ctx2.fillStyle = '#b5452a'; ctx2.fillText(`Unweighted: L^(${expU.toFixed(3)})`, padL + 10, padT + 31);
+  ctx2.fillStyle = '#626b75'; ctx2.fillText('Uniform rate: (3/16) ln L', padL + 10, padT + 47);
+  ctx2.fillText('Tape length L (log scale: 64 → 16,384)', W / 2 - 90, H - 8);
+}
+
+// ------------------------------------------------------------------ SANDBOX 4: 31-Row Record
+const PREREGS = [
+  ['00','REPORTED','Hippocampal filling fraction','η ≈ 0.38 at Fisher-optimal 0.41; saturation rejected.','Near-optimal sparse coding regime.'],
+  ['01','PARTIAL','Atlas round 1','D3 failed; D4 partial; D5 not confirmed.','Initial curvature and window probes on Atlas.'],
+  ['02','PARTIAL','Atlas round 2','Clade subspaces sufficient; window rules failed; encoder reads composition.','Identified 4-mer base map as a composition reader.'],
+  ['03','PARTIAL','Synthetic harness','H1, H2, H4–H6 passed; H3 failed absolute clause.','Verified core synthetic rate-window machinery.'],
+  ['04','PARTIAL','Recorder law (intMEMOIR)','R1, R2 failed; R3 passed.','Engineered cellular recorder reaches ~1/5 of ceiling.'],
+  ['05','NOT_AS_REGISTERED','Fusion (recorders)','Refuted.','Fusion hypothesis cleanly rejected.'],
+  ['06','HELD','Path entropy (recorders)','Path entropy beat the marginal baseline.','Path structure carries lineage information.'],
+  ['07','HELD','Tree-aware writer','Supported.','Tree-aware writing approaches structured bound.'],
+  ['08','PARTIAL','Packing law (recorders)','Passed at ε = 1; failed at ε = 0, 2.','Scale-specific packing match at ε = 1.'],
+  ['09','PARTIAL','Confirmation suite','Atlas bacteria confirmed; archaea failed; recorder readout failed OOS.','Exposed Archaea discrepancy & readout gap.'],
+  ['10','NOT_AS_REGISTERED','CRISPR arrays as tapes','Not supported: arrays are erasure-limited.','Spacer deletion caps natural CRISPR tape depth.'],
+  ['11','PARTIAL','Genus rate heterogeneity','Not derived in bacteria; partial in archaea.','Rate heterogeneity alone does not derive the drop.'],
+  ['12','PARTIAL','Relaxed clock (12, 12a)','Partial; 12a training gate failed.','Clock relaxation insufficient on training gate.'],
+  ['13','NOT_AS_REGISTERED','Stationary heritable rate','Training gate failed; Atlas derivation closed.','Closed the Atlas composition derivation.'],
+  ['14','PARTIAL','Hippocampal bridge','Refuted on DANDI and hc-31; fine-resolution sign law held 18/19 tracks.','Global bridge failed; local sign law 18/19.'],
+  ['15','PARTIAL','Harness horizon','Sequence arm within 3%; composition arm failed as registered.','Sequence law exact within 3% in simulation.'],
+  ['15b','PARTIAL','Four-letter tightness','On the line for 4 letters; verdict not reached on q = 2 control.','4-letter alphabet hits theoretical line.'],
+  ['16','PARTIAL','The wedge','Identity–genealogy within 7%; composition rules failed on level.','Identity vs. genealogy separation within 7%.'],
+  ['17','NOT_AS_REGISTERED','Composition’s worth','NOT PREDICTED (length-ratio band); level 24/24 within 3 SE.','4-mer composition is worth 1–2 aligned sites.'],
+  ['18','REPORTED','Growth-class gate (KEGG)','S1 CERTIFIED POLYNOMIAL on v3.5 sample; S2 indeterminate.','Functional KEGG host is polynomial.'],
+  ['19','REPORTED','Test B misspecification','INCONCLUSIVE; window-vote passed letter, failed substance.','Motivated exact block-permutation discriminator.'],
+  ['19b','HELD','Block structure vs permutation null','BLOCK DISCRIMINATOR WORKS (mixing 94–100% blocked, heterotachy 4–6%).','Cleanly separates lateral mixing from misspecification.'],
+  ['20','REPORTED','Five-factor audit closure','Recorder CLOSURE LOCATED; Atlas η ≈ 0.01 (availability binds).','State-level audit closes on both systems.'],
+  ['21','PARTIAL','Ancestor-aware composition horizon','HORIZON READ in bacteria (H1, H2 pass); FAIL in archaea.','Centroid reader holds 0.90 at family depth (Bacteria).'],
+  ['22','HELD','Two-reader rate-tail law (synthetic)','LAW CONFIRMED IN SIMULATION (V1–V5 passed; within 2.5% U / 8.4% W).','Parameter-free rate-tail law exact in simulation.'],
+  ['23','NOT_AS_REGISTERED','Rate-class test (GTDB bac120)','NOT SUPPORTED AS REGISTERED: every cell UNRESOLVED (~25% floor).','Readability rises with L; exponents untested on bac120.'],
+  ['24','NOT_AS_REGISTERED','Audit in mutual information','MI1, MI2, MI4 pass; MI3 FAILS (−0.35 to −0.98 bits).','RETIRED: pooled-colony overfitting bug proved by PREREG25 synthetic control.'],
+  ['23b','NOT_AS_REGISTERED','Vertebrate mitogenomes (RefSeq 237)','NOT SUPPORTED AS REGISTERED (truth-set defect: 3 quartets; S1/S2 unresolved).','Zero-parameter prediction within 0.025 for L ≤ 512; W beats U (+0.08–0.125); floor 0.19→0.09 on short edges.'],
+  ['25','PARTIAL','Within-colony MI audit (intMEMOIR)','NOT AS REGISTERED on full rule (W1, W2, W4_ns PASS both splits; W3, W4_acc miss).','Null-subtracted MI closes g = 1–4 (+0.034 to −0.166); LOO closes g = 3–4, isolating −0.09 g = 1 residual.'],
+  ['26','PARTIAL','4-mer Atlas horizon & Archaea diagnostic','NOT AS REGISTERED (A1 PASSES all 4 clauses; A2/A3 fail; centroid_lw retired for leak).','Pairwise horizon t_0.75 = 0.105 (ρ = −0.929); raw LOO centroids 0.85–0.92 to t = 1.45; Archaea 2× anisotropic (eff. rank 33.2 vs 67.3).'],
+  ['27','PARTIAL','Two Faces of Heredity (Wright–Fisher)','NOT AS REGISTERED (each arm missed one threshold by 0.01–0.04).','Eigen flip flips both faces (master 0.318→0, genealogy 0.334→0.771); purifying selection compresses coalescent 11.6× (Q2 at low μ, rescue at high μ).']
+];
+
+function initPreregs() {
+  const wrap = document.getElementById('prereg-chips');
+  PREREGS.forEach((p, idx) => {
+    const btn = document.createElement('button');
+    btn.className = `chip c-${p[1]}`;
+    btn.textContent = p[0];
+    btn.onclick = () => selectPrereg(idx);
+    wrap.appendChild(btn);
+  });
+  selectPrereg(PREREGS.length - 1);
+}
+function selectPrereg(idx) {
+  document.querySelectorAll('.chip').forEach((c, i) => c.classList.toggle('selected', i === idx));
+  const [id, tile, title, verdict, reading] = PREREGS[idx];
+  document.getElementById('prereg-detail').innerHTML =
+    `<span class="pill c-${tile}">${tile.replaceAll('_',' ')}</span>` +
+    `<strong>PREREG${id} — ${title}</strong>` +
+    `<div style="margin-top:7px"><strong>Registered verdict:</strong> ${verdict}</div>` +
+    `<div style="margin-top:4px;color:#454d55"><strong>Separated reading:</strong> ${reading}</div>`;
+}
+
+['sl-depth','sl-kappa','sl-rate'].forEach(id => document.getElementById(id).addEventListener('input', () => { drawWall1(); drawWall2(); }));
+['sl-beta','sl-rho','sl-eta','sl-a','sl-L'].forEach(id => document.getElementById(id).addEventListener('input', drawWall2));
+document.querySelectorAll('.rung-btn').forEach(b => b.addEventListener('click', () => selectRung(parseInt(b.dataset.rung, 10))));
+
+drawWall1();
+selectRung(3);
+drawWall2();
+initPreregs();
+</script>
+</body>
+</html>

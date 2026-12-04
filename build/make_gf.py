@@ -20,7 +20,7 @@ def allowbreak(text):
 
 # ---- Paper I
 p1 = (ROOT / "paper1" / "paper1_vG.tex").read_text()
-p1 = apply(p1, "\\date{Version G, October 2026}", "\\date{Version Gf, 14 October 2026}", name="p1 version")
+p1 = apply(p1, "\\date{Version G2, November 2026}", "\\date{Version G2f, 21 November 2026}", name="p1 version")
 p1 = apply(p1, "\\documentclass[11pt,reqno]{amsart}", "\\documentclass[11pt,reqno]{amsart}\n\\raggedbottom", name="p1 raggedbottom")
 p1 = apply(p1,
     "\\[\n\\boxed{\\text{retained exponential novelty}\\ \\Longrightarrow\\ \\beta\\le c\\,\\hpack,\\qquad D_\\eps(R_\\tau)\\le\\min(|S_\\tau|,P(A_\\tau,\\eps))}\n\\]\n"
@@ -37,14 +37,14 @@ p1 = allowbreak(p1)
 
 # ---- Paper II
 p2 = (ROOT / "paper2" / "paper2_vG.tex").read_text()
-p2 = apply(p2, "Version G --- October 2026", "Version Gf --- 15 October 2026", name="p2 version")
+p2 = apply(p2, "Version G2 --- November 2026", "Version G2f --- 21 November 2026", name="p2 version")
 p2 = apply(p2, "\\newpage\\setcounter{page}{1}", "\\bigskip", name="p2 front matter break")
 p2 = allowbreak(p2)
 (OUT / "paper2_evolution_as_active_geometry_vGf.tex").write_text(p2)
 
 # ---- Note
 nt = (ROOT / "paper1" / "structured-addressability-note_vG.tex").read_text()
-nt = apply(nt, "\\date{}", "\\date{Version Gf, 14 October 2026}", name="note version")
+nt = apply(nt, "\\date{}", "\\date{Version G2f, 21 November 2026}", name="note version")
 nt = allowbreak(nt)
 (OUT / "structured-addressability-note_vGf.tex").write_text(nt)
 print("Gf sources written to", OUT)

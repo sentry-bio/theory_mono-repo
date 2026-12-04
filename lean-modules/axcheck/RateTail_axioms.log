@@ -1,0 +1,24 @@
+/Users/rohitfenn/theory_mono-repo/lean-modules/axcheck/RateTailAx.lean:49:38: warning: Variable name `hε` is not explicitly referenced.
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hε
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+'ActiveGeometry.RateTail.censusRatio_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.censusRatio_tendsto_atTop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.censusRatio_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.unweightedExp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.weightedExp_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.unweightedExp_lt_weightedExp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.unweightedExp_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.weightedExp_strictAnti' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.unweightedExp_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.weightedExp_tendsto_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.unweighted_depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.weighted_depth_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.corridor_nonempty_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.corridor_empty_of_zero_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.hyperbolic_curvature_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.hyperbolic_kappa_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.realized_corridor_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.RateTail.phase_trichotomy' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,269 @@
+{
+  "seed": 42,
+  "elapsed_sec": 3.83,
+  "wall1_geometry": {
+    "depths": [
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "flat_sister_dist": [
+      2.2961,
+      1.5607,
+      0.9802,
+      0.5888,
+      0.3436
+    ],
+    "hyp_sister_dist": [
+      4.1071,
+      4.7482,
+      5.3641,
+      5.976,
+      6.588
+    ],
+    "flat_cousin_dist": [
+      4.9264,
+      6.5054,
+      8.1122,
+      9.7288,
+      11.3485
+    ],
+    "hyp_cousin_dist": [
+      5.5323,
+      7.4862,
+      9.4721,
+      11.4679,
+      13.4667
+    ],
+    "flat_min_dM_over_dS": [
+      0.3827,
+      0.1951,
+      0.098,
+      0.0491,
+      0.0245
+    ],
+    "hyp_min_dM_over_dS": [
+      0.6845,
+      0.5935,
+      0.5364,
+      0.498,
+      0.4706
+    ],
+    "balloon_max_causal_step": 3,
+    "balloon_min_distinct_sep": 2,
+    "balloon_stable_drift": 0,
+    "balloon_cousin_collapse": [
+      {
+        "R": 1,
+        "d_S": 2,
+        "d_B": 2,
+        "ratio_dB_over_dS": 1.0
+      },
+      {
+        "R": 2,
+        "d_S": 4,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.5
+      },
+      {
+        "R": 3,
+        "d_S": 6,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.3333
+      },
+      {
+        "R": 4,
+        "d_S": 8,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.25
+      },
+      {
+        "R": 5,
+        "d_S": 10,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.2
+      },
+      {
+        "R": 6,
+        "d_S": 12,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.1667
+      },
+      {
+        "R": 7,
+        "d_S": 14,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.1429
+      },
+      {
+        "R": 8,
+        "d_S": 16,
+        "d_B": 2,
+        "ratio_dB_over_dS": 0.125
+      }
+    ],
+    "passed": true
+  },
+  "wall2_timing": {
+    "kesten_stigum": {
+      "beta_over_2rho": [
+        0.5,
+        0.75,
+        1.0,
+        1.35,
+        2.0,
+        3.0
+      ],
+      "root_reconstruction_acc": [
+        0.5071,
+        0.6214,
+        0.7043,
+        0.7986,
+        0.8857,
+        0.9357
+      ],
+      "subcritical_near_chance": true,
+      "supercritical_recovered": true
+    },
+    "rate_tail": {
+      "gamma_shape_a": 0.75,
+      "pendant_t": 1.6,
+      "internal_tau": 0.3,
+      "unweighted_exp": 0.2857,
+      "weighted_exp": 0.3636,
+      "exp_strict_ineq_holds": true,
+      "lengths": [
+        64,
+        256,
+        1024,
+        4096
+      ],
+      "unweighted_acc": [
+        0.48,
+        0.612,
+        0.802,
+        0.948
+      ],
+      "rate_weighted_acc": [
+        0.496,
+        0.648,
+        0.864,
+        0.996
+      ],
+      "shuffled_control_acc": [
+        0.432,
+        0.544,
+        0.704,
+        0.868
+      ],
+      "weighted_beats_unweighted_and_shuffled": true
+    },
+    "passed": true
+  },
+  "noncircular_curvature": {
+    "gromov_delta_rel": {
+      "binary_tree": 0.0,
+      "poincare_H2": 0.1155,
+      "euclidean_R2_null_mean": 0.3692,
+      "euclidean_R2_null_p05": 0.3184,
+      "euclidean_R8_null_mean": 0.3822
+    },
+    "fisher_rao_six_families": [
+      {
+        "family": "Gaussian",
+        "c_mu": 1.0,
+        "c_sigma": 2.0,
+        "K_numeric": -0.5,
+        "K_analytic": -0.5,
+        "abs_error": 0.0
+      },
+      {
+        "family": "Laplace",
+        "c_mu": 1.0,
+        "c_sigma": 1.0,
+        "K_numeric": -1.0,
+        "K_analytic": -1.0,
+        "abs_error": 2.22e-16
+      },
+      {
+        "family": "Logistic",
+        "c_mu": 0.333333,
+        "c_sigma": 1.429956,
+        "K_numeric": -0.699322,
+        "K_analytic": -0.699322,
+        "abs_error": 0.0
+      },
+      {
+        "family": "Student-t(8)",
+        "c_mu": 0.818182,
+        "c_sigma": 1.454545,
+        "K_numeric": -0.6875,
+        "K_analytic": -0.6875,
+        "abs_error": 2.22e-16
+      },
+      {
+        "family": "Student-t(3)",
+        "c_mu": 0.666667,
+        "c_sigma": 1.0,
+        "K_numeric": -1.0,
+        "K_analytic": -1.0,
+        "abs_error": 2.22e-16
+      },
+      {
+        "family": "Cauchy",
+        "c_mu": 0.5,
+        "c_sigma": 0.5,
+        "K_numeric": -2.0,
+        "K_analytic": -2.0,
+        "abs_error": 4.44e-16
+      }
+    ],
+    "max_fisher_rao_error": 4.44e-16,
+    "passed": true
+  },
+  "two_faces_demo": {
+    "eigen_sharp_peak": [
+      {
+        "L": 24,
+        "f_master": 0.4427,
+        "g_read": 0.3339,
+        "mean_coal": 22.1
+      },
+      {
+        "L": 48,
+        "f_master": 0.1315,
+        "g_read": 0.3414,
+        "mean_coal": 11.12
+      },
+      {
+        "L": 96,
+        "f_master": 0.0,
+        "g_read": 0.801,
+        "mean_coal": 63.88
+      },
+      {
+        "L": 192,
+        "f_master": 0.0,
+        "g_read": 0.8318,
+        "mean_coal": 55.59
+      }
+    ],
+    "purifying_low_mu": {
+      "neutral": {
+        "f_master": 0.0,
+        "g_read": 0.9132,
+        "mean_coal": 80.88
+      },
+      "purifying_s020": {
+        "f_master": 0.0156,
+        "g_read": 0.5953,
+        "mean_coal": 21.06
+      },
+      "coalescent_compression_ratio": 3.84
+    },
+    "passed": true
+  },
+  "all_passed": true
+}

@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "updated": "2026-11-24",
+  "theory_release_target": "v0.1.0-pre",
+  "datum_edition_id": "brf2026_alpha",
+  "basemap_recipe_fingerprint": "sha256:3b92fc2b9f721a26a41633728079694301deb726a0397bbc7fd0a1cfec0a17fa",
+  "bands_yaml_sha256": "934e2f93ad245fe4d42a94c349cbd1f6ef85aa5aa8550bf8bef33966d1210009",
+  "lockfile_reconciled": false,
+  "bands": [
+    {
+      "id": "base_map",
+      "name": "Base map",
+      "licensing_kind": "Proved",
+      "measurement_kind": "Registered",
+      "falsifier_status": "run",
+      "rungs": {
+        "licensed": "reached",
+        "measured": "partial",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "licensed",
+      "verdict_note": "PREREG26 A1 passed all 4 clauses (t_0.75 = 0.105, rho = -0.929, n = 1,846), raw LOO centroids 0.85-0.92 through t = 1.45 in both domains; PREREG21 HORIZON READ in bacteria / FAIL in archaea; PREREG17 NOT PREDICTED on length-ratio band",
+      "open_items": [
+        "O-E3: Calibrate anisotropic family kernel for Archaea (2x lower effective rank: 33.2 vs 67.3) with nested validation"
+      ]
+    },
+    {
+      "id": "containment",
+      "name": "Containment",
+      "licensing_kind": "Proved",
+      "measurement_kind": "Measured, not registered",
+      "falsifier_status": "not_yet_run",
+      "rungs": {
+        "licensed": "reached",
+        "measured": "unregistered",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "licensed",
+      "verdict_note": "No ledger row yet; datum validation only (Measured, not registered)",
+      "open_items": [
+        "Register blind GTDB r232 replication to promote from Measured, not registered to Registered"
+      ]
+    },
+    {
+      "id": "backbone",
+      "name": "Backbone",
+      "licensing_kind": "Stated",
+      "measurement_kind": "Measured, not registered",
+      "falsifier_status": "not_yet_run",
+      "rungs": {
+        "licensed": "stated_only",
+        "measured": "unregistered",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "unlicensed",
+      "verdict_note": "No ledger row yet; chart runs only (Measured, not registered)",
+      "open_items": [
+        "O-M3: Formalize Skenderi hyperbolic equality in Lean 4",
+        "Register hyperbolic chart replication in the ledger"
+      ]
+    },
+    {
+      "id": "witness",
+      "name": "Witness",
+      "licensing_kind": "Stated",
+      "measurement_kind": "Registered",
+      "falsifier_status": "registered",
+      "rungs": {
+        "licensed": "stated_only",
+        "measured": "reached",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "unlicensed",
+      "verdict_note": "PREREG19b: BLOCK DISCRIMINATOR WORKS (mixing 94-100% blocked, heterotachy 4-6%)",
+      "open_items": []
+    },
+    {
+      "id": "sextant",
+      "name": "Sextant",
+      "licensing_kind": "Proved",
+      "measurement_kind": "Registered",
+      "falsifier_status": "run",
+      "rungs": {
+        "licensed": "reached",
+        "measured": "partial",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "licensed",
+      "verdict_note": "PREREG22: LAW CONFIRMED IN SIMULATION (V1-V5 passed); PREREG23/23b: NOT SUPPORTED AS REGISTERED on real alignments (short-edge floor 0.19->0.09; finite-L prediction within 0.025 at L<=512)",
+      "open_items": [
+        "O-E1: Third rate-class test on real alignments free of short-internal-edge floor (Paper II v3 \u00a77)"
+      ]
+    },
+    {
+      "id": "gate",
+      "name": "Conformal gate",
+      "licensing_kind": "Proved",
+      "measurement_kind": "Registered",
+      "falsifier_status": "not_yet_run",
+      "rungs": {
+        "licensed": "reached",
+        "measured": "partial",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "licensed",
+      "verdict_note": "PREREG18: S1 CERTIFIED POLYNOMIAL on v3.5's own sample; S2 indeterminate",
+      "open_items": [
+        "Blind GTDB r232 conformal coverage validation in conforming implementation"
+      ]
+    },
+    {
+      "id": "novelty",
+      "name": "Novelty",
+      "licensing_kind": "Proved",
+      "measurement_kind": "Measured, not registered",
+      "falsifier_status": "not_yet_run",
+      "rungs": {
+        "licensed": "reached",
+        "measured": "unregistered",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "licensed",
+      "verdict_note": "No ledger row yet; base map novelty medians only (Measured, not registered)",
+      "open_items": [
+        "Register novelty distance saturation test on unseen GTDB r232 strata"
+      ]
+    },
+    {
+      "id": "chimera",
+      "name": "Chimera",
+      "licensing_kind": "Stated",
+      "measurement_kind": "Registered",
+      "falsifier_status": "registered",
+      "rungs": {
+        "licensed": "stated_only",
+        "measured": "reached",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "unlicensed",
+      "verdict_note": "PREREG19b: BLOCK DISCRIMINATOR WORKS (mixing 94-100% blocked, heterotachy 4-6%)",
+      "open_items": []
+    },
+    {
+      "id": "audit",
+      "name": "Audit",
+      "licensing_kind": "Proved",
+      "measurement_kind": "Registered",
+      "falsifier_status": "run",
+      "rungs": {
+        "licensed": "reached",
+        "measured": "partial",
+        "read": "awaiting_lockfile",
+        "conformant": "awaiting_lockfile",
+        "tested_on_data": "awaiting_lockfile"
+      },
+      "claim_level": "licensed",
+      "verdict_note": "PREREG20: recorder CLOSURE LOCATED, Atlas reported (eta ~ 0.01); PREREG24 pooled MI estimator retired; PREREG25: NOT AS REGISTERED on full rule (W1, W2, W4_ns PASS both splits; null-subtracted MI closes g=1-4, isolating -0.09 g=1 residual)",
+      "open_items": [
+        "O-E2: Model first-division (g = 1) sister-clade editing kinetics behind the -0.09 LOO residual"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+'ActiveGeometry.Constrained.binaryParent_eq_some_iff' depends on axioms: [propext]
+'ActiveGeometry.Constrained.length_dropLast_of_ne_nil' depends on axioms: [propext, Quot.sound]
+'ActiveGeometry.Constrained.dropLast_eq_take' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.causal_dist_take_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.causal_upper_lipschitz' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.causal_radial_of_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.mem_wordsOfLengthLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.wordsOfLengthLe_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.card_wordsOfLengthLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.binaryTreeRetentiveSource_retentive' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ActiveGeometry.Constrained.binaryTreeRetentiveSource_parentClosed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ActiveGeometry.Constrained.binaryTreeRetentiveSource_ulf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.card_ball_le_wordsOfLengthLe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.binaryTreeRetentiveSource_metricULF' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ActiveGeometry.Constrained.binaryTreeRetentiveSource_hasGrowth' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ActiveGeometry.Constrained.wordToLeaf_eq_cast' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloonCausalCode_injective' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloonNDist_causal_ne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloonCausalCode_base' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloonCausalCode_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloonCausalCode_causal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloonCausalCode_represents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloon_capacity_stable_causal_eq' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ActiveGeometry.Constrained.balloon_capacity_causal_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloon_capacity_persistent_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.balloon_four_rung_separation' depends on axioms: [propext, Classical.choice, Quot.sound]

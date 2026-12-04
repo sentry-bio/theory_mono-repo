@@ -1,0 +1,44 @@
+{
+  "challenge_module": "Challenges.CausalSeparation",
+  "solution_module": "ActiveGeometry.CausalSeparation",
+  "theorem_names": [
+    "ActiveGeometry.Constrained.binaryParent_eq_some_iff",
+    "ActiveGeometry.Constrained.length_dropLast_of_ne_nil",
+    "ActiveGeometry.Constrained.dropLast_eq_take",
+    "ActiveGeometry.Constrained.causal_dist_take_le",
+    "ActiveGeometry.Constrained.causal_upper_lipschitz",
+    "ActiveGeometry.Constrained.causal_radial_of_root",
+    "ActiveGeometry.Constrained.mem_wordsOfLengthLe",
+    "ActiveGeometry.Constrained.wordsOfLengthLe_mono",
+    "ActiveGeometry.Constrained.card_wordsOfLengthLe",
+    "ActiveGeometry.Constrained.binaryTreeRetentiveSource_retentive",
+    "ActiveGeometry.Constrained.binaryTreeRetentiveSource_parentClosed",
+    "ActiveGeometry.Constrained.binaryTreeRetentiveSource_ulf",
+    "ActiveGeometry.Constrained.card_ball_le_wordsOfLengthLe",
+    "ActiveGeometry.Constrained.binaryTreeRetentiveSource_metricULF",
+    "ActiveGeometry.Constrained.binaryTreeRetentiveSource_hasGrowth",
+    "ActiveGeometry.Constrained.wordToLeaf_eq_cast",
+    "ActiveGeometry.Constrained.balloonCausalCode_injective",
+    "ActiveGeometry.Constrained.balloonNDist_causal_ne",
+    "ActiveGeometry.Constrained.balloonCausalCode_base",
+    "ActiveGeometry.Constrained.balloonCausalCode_stable",
+    "ActiveGeometry.Constrained.balloonCausalCode_causal",
+    "ActiveGeometry.Constrained.balloonCausalCode_represents",
+    "ActiveGeometry.Constrained.balloon_capacity_stable_causal_eq",
+    "ActiveGeometry.Constrained.balloon_capacity_causal_eq",
+    "ActiveGeometry.Constrained.balloon_capacity_persistent_eq",
+    "ActiveGeometry.Constrained.balloon_four_rung_separation"
+  ],
+  "definition_names": [
+    "ActiveGeometry.Constrained.binaryParent",
+    "ActiveGeometry.Constrained.wordsOfLengthLe",
+    "ActiveGeometry.Constrained.binaryTreeRetentiveSource",
+    "ActiveGeometry.Constrained.balloonCausalCode"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}

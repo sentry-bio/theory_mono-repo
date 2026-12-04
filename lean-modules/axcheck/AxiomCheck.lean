@@ -21,9 +21,12 @@
 import AuditFactors
 import BalloonCapacity
 import BalloonPacking
+import CausalSeparation
+import ClockUniversality
 import CoarseConverse
 import Heredity
 import Persistent
+import RateTail
 import Rigidity
 import Window
 import Lean
@@ -37,9 +40,12 @@ def checkedModules : List Name := [
   `AuditFactors,
   `BalloonCapacity,
   `BalloonPacking,
+  `CausalSeparation,
+  `ClockUniversality,
   `CoarseConverse,
   `Heredity,
   `Persistent,
+  `RateTail,
   `Rigidity,
   `Window
 ]

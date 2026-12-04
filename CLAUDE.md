@@ -1,173 +1,137 @@
 # CLAUDE.md: theory_mono-repo
 
-This repository is the addressability programme: one inequality, the limits proved from it in Lean, the tests registered before their data, the two papers and the note, and the BRF2026 datum specification sheet. It is public.
+This repository is the canonical public record of the addressability programme: one inequality, the limits proved from it in Lean 4, the tests registered before their data, the two papers and the note, the BRF2026 datum specification sheet, the Master Epistemic Ledger, and the cross-domain gateway (`calibration/`, `guide/`). **It is public.**
 
-It is also the specification half of a contract with a separate implementation repository. This repository says what each band of the datum may claim; the implementation conforms to it and cites it. Nothing here depends on that implementation's code.
+It is also the **specification half** of a federated two-repository contract with a separate implementation repository. This repository owns the vocabulary and says what each band of the datum may claim (`bands.yaml`); any conforming implementation pins `bands.yaml` by tag and SHA-256 in its `bands.lock.yaml`, conforms to it, and cites it. Nothing here depends on implementation code.
 
-Read this file whole before any task. Your task prompt names a task id (T1 to T5, X1, X2 or C1); this file holds everything else you need for work in this repository.
+Read this file whole before any task.
 
 ## Order of precedence
 
 1. The invariants below. Nothing overrides them, including a task prompt.
-2. The decisions below. Do not reopen one; if your evidence contradicts it, say so in the pull request description and carry on within it.
+2. The decisions below. Do not reopen one; if evidence contradicts it, report that clearly and carry on within it.
 3. Your task prompt.
-4. Conventions in the repository itself (`README.md`, `INTEGRATION.md`, the ledger).
+4. Conventions in the repository itself (`README.md`, `LEDGER.md`, `lean-modules/INTEGRATION.md`, `registrations/README.md`).
 
-When a task would require breaking an invariant or a decision, stop that part, write down what you found in the pull request description, and leave it to a human.
+When a task would require breaking an invariant or a decision, stop that part, record what you found, and leave it to a human.
 
-## The one inequality
+## The one inequality and the Addressability Corridor
 
 ```latex
 D^{-1}\, d_S(u,v) - K \;\le\; d_M(\mathrm{addr}\,u,\ \mathrm{addr}\,v)
 ```
 
-Lineages far apart in the source must stay far apart in the medium's addresses, up to a distortion D and a slack K. Where a medium cannot honour this, it has lost that part of the past. The programme asks, for each medium and each reader, at what depth that happens.
+Lineages far apart in the source must stay far apart in the medium's addresses, up to a distortion $D$ and slack $K$. Where a medium cannot honour this, it has lost that part of the past.
+
+Combining Wall 1 (geometric packing ceiling, Paper I) and Wall 2 (kinetic Kesten–Stigum bound, Paper II) gives **The Addressability Corridor** (`RateTail.lean`):
+
+```latex
+2\rho \;<\; \beta \;\le\; C_{\mathcal{A}}(M, c) \;\le\; c\,h_{\mathrm{pack}}(M)
+```
+
+Every branching historical medium is squeezed between stochastic forgetting ($2\rho$) and geometric crowding ($C_{\mathcal{A}}$). Flat Euclidean hosts collapse the corridor to empty ($C_{\mathrm{rel}} = 0$ over bounded-valence sources); constant-curvature hyperbolic hosts $\mathbb{H}^n_\kappa$ open it only when $\sqrt{\kappa} > 2\rho / (c(n-1))$.
 
 ## Five kinds of evidence, never mixed
 
 | Kind | Where it lives | What makes it so |
 | --- | --- | --- |
-| Proved | `lean-modules/`, the kernel repository | Machine-checked; axioms limited to propext, Classical.choice, Quot.sound |
-| Registered | `registrations/`, `experiments/` | Written before the data; verdict by the registered rule |
-| Measured, not registered | Datum validation runs | Reproducible from a script and hashed data, but no prior registration |
-| Stated | Papers, the note, schematic figures | Argued or cited, not checked here |
-| Engineered | The implementation repository | Code that runs; its claims are its tests |
+| **Proved** | `lean-modules/`, the kernel repository (`sentry-bio/addressability-limit`) | Machine-checked in Lean 4; zero `sorry`; axioms limited to `propext`, `Classical.choice`, `Quot.sound` |
+| **Registered** | `registrations/`, `experiments/` | Written, dated, and hashed before the data; verdict scored strictly by the registered rule; readings kept separate |
+| **Measured, not registered** | Datum validation runs (e.g., Base Map v1.0 report) | Reproducible from a script and hashed data, but with no prior registration |
+| **Stated** | Papers, the note, schematic figures, named hypotheses | Argued or cited from the classical literature, not machine-checked here |
+| **Engineered** | Separate implementation repository | Running code; its claims are its tests and conformance checks |
 
 Every claim you write states its kind. Never promote a claim to a higher row by wording alone.
 
 ## Reading order
 
-Read the indexes before anything else, and only what your task touches.
+Read the indexes before anything else, and only what your task touches:
 
-1. `README.md`: the inequality, the four documents, the reading order, the build notes.
-2. `brf2026/BRF2026_spec_sheet.tex`: the nine bands, each with its theorem, registration and falsifier, plus four open items.
-3. `registrations/README.md`: the ledger, 28 verdict rows. Read the verdicts as worded.
-4. `lean-modules/INTEGRATION.md` and its 14 October addendum.
-5. Only then the papers (`paper1/paper1_vGh.tex`, `paper2/paper2_vG.tex`), and only the sections your task names.
+1. `README.md`: the inequality, the Addressability Corridor, the four documents, reading order, and build commands.
+2. `LEDGER.md`: the Master Epistemic Ledger uniting formal claims (`F01`–`F15`), all 31 empirical rows (`PREREG00–27`), retired estimators, BRF2026 bands, and the 7 open items.
+3. `bands.yaml` and `STATUS.md`: the machine-readable nine-band contract and computed five-rung status ladder.
+4. `brf2026/BRF2026_spec_sheet.tex`: the authoritative prose contract for the nine bands and open items.
+5. `registrations/README.md` and `registrations/record_index.tsv`: the 31 verdict rows (`PREREG00–27`). Read verdicts verbatim.
+6. `lean-modules/INTEGRATION.md` and its addenda (`2026-10-14`, `2026-11-21`).
+7. Only then the papers (`paper1/paper1_v3.tex`, `paper2/paper2_v3.tex`, `paper1/structured-addressability-note_vG.tex`, plus archival `vGh`/`vG`), and only the sections your task touches.
 
-Things to know:
+Key repository facts (24 November 2026):
+- `lean-modules/ActiveGeometry/` holds **11 downstream Lean 4 modules (179 theorems/lemmas)** compiled against `sentry-bio/addressability-limit` (Lean `4.34.0-rc1`, pinned Mathlib `51c80a99cdb5`), zero `sorry`, standard axioms only.
+- `lean-modules/Challenges/` holds the exact twin statements with proofs replaced by `sorry` for independent verifiers. Those `sorry`s are deliberate; zero `sorry`s are allowed outside `Challenges/`.
+- `registrations/` holds `PREREG00–27` (31 verdict rows) plus tamper-evident `RECORD_HASHES.tsv` and `record_index.tsv`. `experiments/` holds runs from `PREREG17` onward (plus `horizon-A`); `PREREG00–16` experiment folders are imported locally by a human via `tools/import_prereg00-16.sh` (Decision D13).
+- `build/` holds derivation scripts (`make_gf.py`, `make_gh.py`, `note_inventory.py`), automated auditors (`check_ledger.py`, `check_bands.py`, `check_record.py`, `check_lean_xref.py`), and compiled PDFs with `GF_HASHES.txt`.
+- `calibration/` (`run_calibration.py`) and `guide/` (`index.html`) are the zero-download cross-domain gateway.
 
-- `lean-modules/Challenges/` holds the same statements as `ActiveGeometry/` with every proof replaced by `sorry` (125 in all). Those `sorry` are deliberate.
-- `experiments/` covers PREREG17 onward. PREREG00 to 16 ran elsewhere; their folders are being imported separately (decision D13).
-- `build/` holds derivation scripts and compiled releases with hashes; `GF_HASHES.txt` is a record, not a cache.
-- Today the only Lean build is a legacy remote script (`compile_remote.sh`). Task T1 replaces it with a build from this repository alone.
+## The nine bands (authoritative prose in `brf2026/BRF2026_spec_sheet.tex`; machine contract in `bands.yaml`)
 
-## The nine bands
-
-| Band | What it reads | Licensed by | Measured by | Falsifier, in short |
+| Band | What it reads | Licensed by | Measured by | Falsifier (short) |
 | --- | --- | --- | --- | --- |
-| Base map | Whitened 4-mers, 136 coordinates; genus and family neighbourhoods | `Heredity.card_spectra_le`, `CoarseConverse`, kernel `Packing` | PREREG17, 20, 21; base map v1.0 validation (measured, not registered) | Deep-quartet recovery rising with genome length; the 0.2 substitutions-per-site horizon missed (open item 1, never run) |
-| Containment | k-mer sets; species and below | `Window.identity_sites`, `identified_mono` | No ledger row; datum validation only | Identity failing at a faster clock |
-| Backbone | Marker-protein tree in a hyperbolic chart | `Rigidity.quasiIsometric_of_net`; hyperbolic equality cited, not formalised | No ledger row; chart runs | A bounded-valence genealogy the chart cannot hold |
-| Witness | Independent marker quartets | Four-point bridge (Buneman), stated | PREREG19b | Disagreement with the backbone on taxonomy-concordant splits above stated error |
-| Sextant | Aligned markers; depth set by marker length and rate spectrum | `Window.window`, `readable_depth_le`, `readable_branch_lower` | PREREG22, 23, 23b | Observed t\*(L) outside ±20% of prediction at L ≥ 128 |
-| Gate | Conformal refusal past the horizon | Paper II §8 | PREREG18 | A placement past the horizon returned with stated confidence |
-| Novelty | A new address: identity outside the census | Kernel `Packing`; Paper I, min form | No ledger row; base map novelty medians | Novelty distance that does not plateau at depth |
-| Chimera | The lateral record | Paper II §3.4, §3.6 | PREREG19b | Chimeras detected by a floor alone |
-| Audit | Five factors; where each instrument loses | `AuditFactors.Chain.efficiency_eq_product`, `factors_le_one` | PREREG20, 24 | An audit factor above one in information |
+| **Base map** | Whitened 4-mers, 136 coordinates; genus & family neighbourhoods | `Heredity.card_spectra_le`, `CoarseConverse`, kernel `Packing` (**Proved**) | `PREREG17, 20, 21, 26` (**Registered**); Base Map v1.0 validation (**Measured, not registered**) | Deep-quartet recovery rising with genome length; pairwise reader resolving splits past $t_{0.75}=0.105$ at $\tau\in[0.05,0.20]$ |
+| **Containment** | $k$-mer sets; species and below | `Window.identity_sites`, `identified_mono` (**Proved**) | Datum validation only (98.9% disjoint halves, **Measured, not registered**) | Identity failing at a faster clock (indicates reader defect) |
+| **Backbone** | Marker-protein tree in a hyperbolic chart | `Rigidity.quasiIsometric_of_net` (**Proved**); hyperbolic equality via Skenderi (**Stated**) | Chart runs (93% 2-D / 98% 8-D, **Measured, not registered**) | Bounded-valence genealogy the chart cannot hold; saturated chart non-tree-like |
+| **Witness** | Independent marker quartets | Four-point bridge (Buneman, **Stated**); `ClockUniversality.fourPoint_of_ultrametric` (**Proved**) | `PREREG19b` (**Registered**: 94–100% mixing blocked, 4–6% heterotachy) | Disagreement with backbone on taxonomy-concordant splits above stated error |
+| **Sextant** | Aligned markers; depth set by length $L$ and rate spectrum | `Window.window`, `readable_depth_le`, `readable_branch_lower`, `RateTail` (**Proved**) | `PREREG22, 23, 23b` (**Registered**) | Observed $t^*(L)$ outside $\pm 20\%$ of prediction at resolved $L \ge 128$; rate-weighted reader not beating shuffled control past $3a/8$ |
+| **Conformal gate** | Refusal past the measured horizon | `CoarseConverse`, `RateTail.corridor_empty_of_zero_capacity` (**Proved**); Paper II v3 §7 (**Stated**) | `PREREG18` (**Registered**: KEGG certified polynomial) | Placement returned past the measured horizon with stated confidence |
+| **Novelty** | Out-of-catalogue identity distance | Kernel `Packing`, `Heredity.card_spectra_le` (**Proved**) | Base Map v1.0 novelty medians `0.62 → 2.55 → 4.51 → 4.98` (**Measured, not registered**) | Novelty distance failing to plateau at depth |
+| **Chimera** | Lateral record via block structure | `Heredity` (**Proved**); Paper II v3 §3.3, §3.4 (**Stated**) | `PREREG19b` (**Registered**) | Chimeras detected by a floor alone at the discriminator's rate |
+| **Audit** | Five efficiency factors ($\eta \le 1$) | `AuditFactors.Chain.efficiency_eq_product`, `factors_le_one` (**Proved**) | `PREREG20, 24` (pooled estimator retired), `PREREG25` (**Registered**) | Within-colony information audit factor $> 1$; closure locating no stage |
 
-The spine is not a band: the inequality has no falsifier, only the hosts and readers it is applied to. The spec sheet's wording is authoritative; this table is a summary.
+The spine (the one inequality and the Addressability Corridor) is not a band: it has no falsifier of its own, only the hosts and readers to which it is applied.
 
-## The contract with the implementation
+## The contract with any conforming implementation
 
-- `bands.yaml` lives here (task X1 creates it). One entry per band: what it reads, its Lean declarations, paper sections, registrations and ledger rows, and its falsifier quoted from the spec sheet, with a status.
-- The implementation keeps `bands.lock.yaml`, which pins this repository by tag and the sha256 of `bands.yaml`. Each repository's CI checks its own half.
-- Changes to `bands.yaml` go through review here. The implementation may never change the specification to pass its own tests.
-- A status ladder per band is generated from both files, never written by hand: licensed, measured, read, conformant, tested on data. A band's claim level is the lowest rung it has reached.
-- No submodules and no copied trees between the repositories, in either direction.
+- `bands.yaml` lives here (public specification half). Its SHA-256 fingerprint is printed by `python3 build/check_bands.py`.
+- Any conforming implementation keeps `bands.lock.yaml`, pinning this repository by tag (e.g. `v0.1.0-pre` once cut, or commit) and the SHA-256 of `bands.yaml`.
+- Changes to `bands.yaml` go through review here. An implementation may never alter the specification to pass its own tests.
+- The five-rung status ladder (`licensed`, `measured`, `read`, `conformant`, `tested_on_data`) is generated deterministically (`STATUS.md`, `status.json`), never hand-written. A band's public claim level is the lowest rung it has reached.
+- No git submodules and no copied trees between this repository and any implementation repository (Decision D12).
 
 ## Invariants
 
 **The registered record**
-
-- Never edit a registration text, a results file, a frozen script inside an experiment folder, a `run.log`, or a verdict row in `registrations/README.md`. They are copied unchanged on purpose.
-- You may index them, hash them, link to them and build checks against them.
-- Never reword a verdict. "NOT PREDICTED", "INCONCLUSIVE" and "partly held" stay exactly as written, wherever they are quoted.
-- A new registration is written by a human, dated, and committed before its data is touched. You may draft one only when asked, labelled as a draft.
+- Never edit a historical registration text, a results file, a frozen script inside an experiment folder, a `run.log`, or an existing verdict row in `registrations/README.md`.
+- You may index them, hash them (`registrations/RECORD_HASHES.tsv`), link to them, and run integrity checks (`build/check_record.py`).
+- Never reword a registered verdict. Phrases such as `NOT PREDICTED`, `INCONCLUSIVE`, and `NOT AS REGISTERED` stay verbatim wherever quoted.
+- A new registration is written, dated, and hashed before its data are read.
 
 **The theorems**
-
-- Never change a theorem statement in `lean-modules/ActiveGeometry/` or the kernel. You may change proofs, imports and build files, only if the statement and its axiom footprint are unchanged.
-- The permitted axioms are propext, Classical.choice and Quot.sound. A change that adds an axiom, or a `sorry` outside `Challenges/`, fails.
-- Keep each statement in `Challenges/` identical to its twin in `ActiveGeometry/`.
+- Never weaken or silently change a verified theorem statement in `lean-modules/ActiveGeometry/` or the kernel.
+- Permitted axioms are strictly `propext`, `Classical.choice`, and `Quot.sound`. Any extra axiom or any `sorry` outside `Challenges/` fails CI.
+- Keep every theorem statement in `Challenges/` identical to its twin in `ActiveGeometry/`.
 
 **The papers**
-
-- Never edit a paper, the note or the spec sheet without an explicit task to do so. Paper I's Gh text is awaiting one end-to-end human read; leave it alone.
-- Report problems you find in them (a dangling `[Lean: …]` tag, a stale citation) in a separate file or the pull request description.
+- Never edit `paper1/paper1_vGh.tex` (awaiting end-to-end human release read) or any manuscript without explicit instruction.
+- Report paper–Lean mismatches or stale citations in `docs/LEAN_XREF.md` or `docs/RELEASE_CHECKLIST.md`.
 
 **This repository is public**
-
-- Nothing about the implementation's private code, products, customers, infrastructure, servers or data locations goes into this repository, its issues or its pull requests.
-- No secret, key or token goes into git. If you find one, stop, do not copy it, and report only its path.
-- Never rewrite history: no force-push, no rebase of shared branches.
+- Nothing about any private implementation repository, proprietary models, customers, billing, internal servers, private hostnames, or private filesystem paths goes into this repository, its issues, or its pull requests.
+- No secret, key, or token goes into git.
+- Never rewrite shared git history (`push --force`, rebasing shared branches).
 
 **Claims and vocabulary**
-
-- Every claim states its kind of evidence. Never describe a reader as working beyond the depth its band licenses.
-- This repository owns the vocabulary. Use its terms in its sense; where other code uses another name, write the mapping, never a new synonym.
+- Every claim states its kind of evidence (`Proved`, `Registered`, `Measured, not registered`, `Stated`, `Engineered`).
+- This repository owns the vocabulary (`sextant` = aligned-marker distance band; `datum` = immutable frame editions; `reader` = placement instrument). External code that uses a legacy directory name maps it in `bands.lock.yaml`, never by introducing synonyms here.
 
 ## Decisions that apply here
 
 | ID | Decision |
 | --- | --- |
-| D3 | The `bands` contract is split: `bands.yaml` here, `bands.lock.yaml` in the implementation. |
-| D4 | Vocabulary is owned here. The sextant is the aligned-marker distance band. Implementation paths that use the word differently are mapped in `bands.lock.yaml`, not renamed. |
-| D5 | Licences: MIT for the Lean code and scripts, matching the kernel; CC BY 4.0 for papers, registrations and documentation; CC BY-SA 4.0 for anything that contains GTDB-derived trees or labels, as GTDB's licence requires. Task T4 adds the files; merging that pull request is the human sign-off. |
-| D10 | The first tag is `v0.1.0-pre`, cut by a human after T1 and T3 merge. No DOI until the licence files are merged and the completion audit is clean. Until the tag exists, pin to a commit and say so. |
-| D11 | Nothing is published, released or deployed from a cloud session. |
-| D12 | No submodules or copied trees between this repository and the implementation. |
-| D13 | Third-party data analysed in place is never redistributed. The raw intMEMOIR archive, KEGG profiles and reference manifests never enter this repository, even when a task seems to need them. PREREG00 to 16 are imported only with `tools/import_prereg00-16.sh`, run locally by a human. |
+| D3 | The `bands` contract is split: `bands.yaml` here (public), `bands.lock.yaml` in the implementation. |
+| D4 | Vocabulary is owned here. The sextant is the aligned-marker distance band. |
+| D5 | Licences: MIT (`LICENSE`) for Lean code and scripts; CC BY 4.0 (`LICENSE-docs`) for papers, registrations, and documentation; CC BY-SA 4.0 (`LICENSE-sa`) for GTDB-derived trees, labels, or artefacts (mapped in `LICENSES.md`). |
+| D10 | First release tag is `v0.1.0-pre`, cut by a human after CI (`T1`, `T3`, `T4`, `T5`, `X1`) is green and licences are merged. No DOI until licences are merged and audited. |
+| D11 | Nothing is published, released, or deployed automatically without human sign-off. |
+| D12 | No submodules or copied trees between this repository and any implementation repository. |
+| D13 | Third-party data analysed in place (`intMEMOIR`, raw GTDB files, KEGG profiles, `catalogue_coordinates.npz`) are never redistributed here. `PREREG00–16` folders are imported locally by a human using `tools/import_prereg00-16.sh`. |
 
-Still with a human: merging any pull request; cutting tags and minting DOIs; Paper I Gh as the release text; the spec sheet's placeholders (realisation name, partner institutions, archaeal band label); new registrations and their thresholds.
+## Automated verification commands
 
-## Conventions
-
-One session, one branch, one pull request, one purpose; a reviewer should be able to judge it in five minutes.
-
-- **Branches:** `cloud/<task id>-<short-slug>`, from the default branch. Never push to the default branch.
-- **Commits:** small and in reviewable order (checker first, generated output second, documentation last). The body names the task id.
-- **Pull request description,** in this order: task id and one sentence; what a reviewer should check; findings with file paths; what you were unsure about and how you decided; what you did not do and why, including anything that needs a local run.
-- **Writing:** plain, specific, short. Quote verdicts and falsifiers exactly. No adjectives where a number or a path will do.
-- **GitHub:** use the built-in GitHub tools or `gh api` with REST paths; `gh pr` and `gh issue` use GraphQL, which the session proxy refuses.
-
-## What a cloud session cannot do
-
-A cloud session sees the repositories attached to it and the public internet through an allowlist. It cannot reach the team's servers or data, and it has about 4 vCPUs, 16 GB of memory and 30 GB of disk. If a fetch is refused, report the host; do not route around it.
-
-When part of a task needs a local run, put this in the pull request description and stop that part:
-
-```markdown
-### Needs a local run
-- Where: <machine>
-- Data: <what, by hash or path>
-- Command: <exact command>
-- Expected output: <what success looks like>
+```bash
+python3 build/check_ledger.py
+python3 build/check_bands.py
+python3 build/check_record.py
+python3 build/check_lean_xref.py
+python3 lean-modules/verify_ci.py
+python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/paper1_v3.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex paper2/paper2_v3.tex brf2026/BRF2026_spec_sheet.tex
+python3 calibration/run_calibration.py
 ```
-
-## Glossary
-
-| Term | Meaning |
-| --- | --- |
-| Addressability | Whether a medium can give the items of a source addresses that keep their distances, in the sense of the inequality |
-| Source, host, medium | The source is what is recorded (a genealogy); the host or medium is the space the addresses live in |
-| D, K | The multiplicative distortion and additive slack the inequality allows |
-| Relational and block capacity | How many relations, versus how many distinct states, a host can hold; a Euclidean host has zero relational capacity at every scale (`CoarseConverse`) |
-| h_pack | Packing entropy of a host, the quantity the bound is stated against |
-| Balloon | The model host used to separate block from relational capacity |
-| Reader | An instrument that places an item against the datum |
-| Horizon, t\* | The depth past which a reader can no longer resolve branching; for aligned markers it follows the rate-tail law |
-| Band | One instrument's view of the datum, with its own horizon; nine in BRF2026 |
-| Datum, frame edition | The frozen, versioned reference frame, and a released immutable version of it identified by a fingerprint |
-| BRF2026 | The current datum tree, built by rule from GTDB r226's published trees |
-| Base map | The frozen 136-coordinate whitened 4-mer recipe |
-| Witness | Independent marker quartets that certify or refuse a placement, region by region |
-| Tree address | The address of record: a node of a datum edition |
-| Registration, PREREG | A test written and dated before its data, with the rule that will score it |
-| Verdict as registered | The ledger's wording of the outcome under that rule, quoted exactly |
-| Falsifier | The observation that would retire a band's claim |
-| Ledger | `registrations/README.md`, 28 verdict rows |
-| Challenges | Lean files with the same statements and every proof replaced by `sorry`, for outside provers |
-| axcheck | The axiom-footprint checks for every theorem |
-| Kernel | `sentry-bio/addressability-limit`, the MIT Lean library the modules build on |
-| Audit factors, η | The five factors whose product is a medium's efficiency |

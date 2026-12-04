@@ -33,8 +33,8 @@ scope = "leanprover-community"
 git = "https://github.com/leanprover-community/mathlib4.git"
 rev = "51c80a99cdb5e352e0871dae67039335d16e49c6"
 
-# The proved modules. `sorry`-free; every theorem on propext, Classical.choice, Quot.sound
-# (checked by axcheck/AxiomCheck.lean).
+# The proved modules (11 modules, 179 theorems). `sorry`-free; every theorem on
+# propext, Classical.choice, Quot.sound (checked by axcheck/AxiomCheck.lean).
 [[lean_lib]]
 name = "ActiveGeometryModules"
 srcDir = "ActiveGeometry"
@@ -42,9 +42,12 @@ roots = [
   "AuditFactors",
   "BalloonCapacity",
   "BalloonPacking",
+  "CausalSeparation",
+  "ClockUniversality",
   "CoarseConverse",
   "Heredity",
   "Persistent",
+  "RateTail",
   "Rigidity",
   "Window",
 ]
@@ -57,9 +60,12 @@ roots = [
   "Challenges.AuditFactors",
   "Challenges.BalloonCapacity",
   "Challenges.BalloonPacking",
+  "Challenges.CausalSeparation",
+  "Challenges.ClockUniversality",
   "Challenges.CoarseConverse",
   "Challenges.Heredity",
   "Challenges.Persistent",
+  "Challenges.RateTail",
   "Challenges.Rigidity",
   "Challenges.Window",
 ]

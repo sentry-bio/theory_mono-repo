@@ -11,12 +11,12 @@
 #                            use `sorry` (Lean's own warning) equals the number of theorems in the twin
 #                            under ActiveGeometry/, and equals the number of `sorry` tokens in its code
 #
-# Any failure exits non-zero. The GitHub workflow .github/workflows/lean.yml runs exactly this script.
+# Any failure exits non-zero. The GitHub workflow .github/workflows/ci.yml runs this script.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 PERMITTED="propext, Classical.choice, Quot.sound"
-MODULES=(AuditFactors BalloonCapacity BalloonPacking CoarseConverse Heredity Persistent Rigidity Window)
+MODULES=(AuditFactors BalloonCapacity BalloonPacking CausalSeparation ClockUniversality CoarseConverse Heredity Persistent RateTail Rigidity Window)
 fail() { echo "FAIL: $*" >&2; exit 1; }
 step() { echo; echo "######## $*"; }
 

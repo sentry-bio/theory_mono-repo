@@ -1,0 +1,13 @@
+'ActiveGeometry.Constrained.targetCard_le_block' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.one_le_targetCard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.thinnedCensus_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.thinnedCensus_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.targetCard_eventually_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.thinnedBlockSource_ulf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.thinnedBlockSource_hasGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.recodingCode_represents_thinned_isometry' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'ActiveGeometry.Constrained.clock_ulf_isometry_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.fourPoint_of_ultrametric' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ActiveGeometry.Constrained.clock_ulf_tree_universality' depends on axioms: [propext, Classical.choice, Quot.sound]
