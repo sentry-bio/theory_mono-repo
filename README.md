@@ -56,7 +56,7 @@ build/            make_gf.py, make_gh.py, note_inventory.py, check_{ledger,bands
 brf2026/          The datum specification sheet (Draft 0.2)
 lean-modules/     Standalone Lean 4 package (lean-toolchain, lakefile.toml, lake-manifest.json, ci.sh, verify_ci.py,
                   11 modules / 179 theorems), Challenges/ twins, axcheck/ logs, DECL_INDEX.json, and INTEGRATION.md addenda
-registrations/    The ledger: PREREG00–27 (31 rows), RECORD_HASHES.tsv (221 hashed files), record_index.tsv
+registrations/    The ledger: PREREG00–27 (31 rows), RECORD_HASHES.tsv (208 hashed files), record_index.tsv
 experiments/      One folder per experiment: registration, frozen scripts, run.log with clock times and hashes, results
 calibration/      5-minute Toy-to-Real Calibration Harness: zero-download Python verification suite
 guide/            Self-contained Interactive Field Guide: offline HTML/JS sandbox (`guide/index.html`)

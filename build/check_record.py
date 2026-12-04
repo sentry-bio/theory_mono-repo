@@ -21,6 +21,7 @@ import csv
 import hashlib
 import pathlib
 import re
+import subprocess
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -44,18 +45,34 @@ def sha256_file(path: pathlib.Path) -> tuple[str, int]:
     return h.hexdigest(), len(data)
 
 
+def _git_tracked_set() -> set[str] | None:
+    """Return POSIX relative paths tracked by git under registrations/ and experiments/, or None."""
+    try:
+        out = subprocess.check_output(
+            ["git", "-C", str(ROOT), "ls-files", "registrations", "experiments"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        )
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    return {line.strip() for line in out.splitlines() if line.strip()}
+
+
 def collect_record_files() -> list[pathlib.Path]:
+    tracked = _git_tracked_set()
     files: list[pathlib.Path] = []
     for p in sorted(REG_DIR.iterdir()):
         if p.is_file() and p.name not in SELF_MANIFESTS and not p.name.startswith("."):
-            files.append(p)
+            if tracked is None or p.relative_to(ROOT).as_posix() in tracked:
+                files.append(p)
     for p in sorted(EXP_DIR.rglob("*")):
         if not p.is_file():
             continue
         if "__pycache__" in p.parts or any(part.startswith(".") for part in p.parts):
             continue
         if p.suffix in EXP_SUFFIXES or p.name == "run.log":
-            files.append(p)
+            if tracked is None or p.relative_to(ROOT).as_posix() in tracked:
+                files.append(p)
     return files
 
 
