@@ -1,11 +1,26 @@
-# theory_mono-repo
+# The Addressability Programme (`theory_mono-repo`)
+
+[![CI](https://github.com/sentry-bio/theory_mono-repo/actions/workflows/ci.yml/badge.svg)](https://github.com/sentry-bio/theory_mono-repo/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/badge/release-v0.1.0--pre-2563eb.svg)](https://github.com/sentry-bio/theory_mono-repo/releases/tag/v0.1.0-pre)
+[![Lean 4](https://img.shields.io/badge/Lean%204-11%20modules%20%C2%B7%20179%20theorems%20%C2%B7%200%20sorry-047857.svg)](lean-modules/)
+[![Licences](https://img.shields.io/badge/licences-MIT%20%2F%20CC--BY--4.0%20%2F%20CC--BY--SA--4.0-59636e.svg)](LICENSES.md)
 
 The canonical record of one theory, written as four documents that share a single inequality, and of the
 reference frame it licenses. Everything here is either a theorem (machine-checked in Lean 4 where the kernel
 reaches, cited where it does not), a registered measurement (registration dated before its data, verdict scored
 by the registered rule, readings kept separate), or a named open question. Nothing else ships.
 
-**Authors.** Rohit Fenn and Amit Fenn (Sentry Bio). Release candidate `v0.1.0-pre` (24 November 2026).
+**Authors.** Rohit Fenn and Amit Fenn (Sentry Bio). Release candidate [`v0.1.0-pre`](https://github.com/sentry-bio/theory_mono-repo/releases/tag/v0.1.0-pre) (24 November 2026).
+
+![The Addressability Programme — Graphical Abstract](figures/graphical_abstract.png)
+
+## Start here by role
+
+| Who you are | First 5 minutes | Next step |
+|---|---|---|
+| **Mathematician / Lean 4 auditor** | Read [the mathematical brief (`structured-addressability-note_vGf.pdf`)](build/Gf/structured-addressability-note_vGf.pdf) and [`LEDGER.md`](LEDGER.md) Part I | Run `./lean-modules/ci.sh` and `python3 lean-modules/verify_ci.py --run-lake` (`11` modules, `179` theorems, `0` `sorry`, standard axioms only) |
+| **Biologist / Empirical reviewer** | Open [`guide/index.html`](guide/index.html) and read [`LEDGER.md`](LEDGER.md) Part II (`31` pre-registered rows, `PREREG00–27`) | Run `python3 calibration/run_calibration.py --plot` (5-minute toy-to-real verification, zero downloads), then read [Paper II v3](build/v3/paper2_evolution_as_active_geometry_v3.pdf) |
+| **Implementer / Open metrology engineer** | Read [`brf2026/BRF2026_spec_sheet.pdf`](brf2026/BRF2026_spec_sheet.pdf), [`bands.yaml`](bands.yaml), and [`GOVERNANCE.md`](GOVERNANCE.md) | Pin `bands.yaml` by release tag + SHA-256 (`python3 build/check_bands.py --check-only`) and verify all 9 conformance bands |
 
 ## The one inequality and the Addressability Corridor
 
@@ -26,14 +41,47 @@ at exponential census rate; Paper II asks how long a random writer honours it on
 answer under pre-registration; the note states exactly what is proved; and the BRF2026 datum specification sheet
 (and machine-readable `bands.yaml`) is where the three meet an artefact.
 
+## From theory to conforming sovereign-offline instrument
+
+```mermaid
+flowchart LR
+  subgraph Proof["1. Formal & Empirical Proof Layer (Public)"]
+    K["Lean 4 Kernel<br/>addressability-limit"] --> LM["11 Lean 4 Modules<br/>179 theorems · 0 sorry"]
+    PR["Pre-Registered Record<br/>PREREG00-27 · 31 rows<br/>208 hashed files"]
+    LM --> LED["LEDGER.md &<br/>4 Manuscripts"]
+    PR --> LED
+  end
+
+  subgraph Contract["2. Machine-Readable Contract"]
+    B["bands.yaml<br/>9 BRF2026 bands<br/>pinned by tag + SHA-256"]
+    ST["STATUS.md / status.json<br/>5-rung ladder"]
+    LED --> B --> ST
+  end
+
+  subgraph Reader["3. Sovereign-Offline Open Reader Pattern"]
+    G["Genome FASTA"] --> BM["Base Map<br/>4-mer ZCA + PREREG26 horizon"]
+    G --> MK["Marker Blade<br/>conserved proteins"]
+    BM --> PL["Backbone Placement<br/>certified BRF26 prefix"]
+    MK --> PL
+    PL --> WT["Triggered Quartet Witness<br/>rooted protein-ML"]
+    BM --> GT["Refusal Gate<br/>Corridor + Horizon + Witness"]
+    WT --> GT
+    GT --> REC["Content-Addressed Record<br/>recomputable offline"]
+  end
+
+  B -. "pins thresholds,<br/>bands & falsifiers" .-> Reader
+```
+
 ## The four documents
 
-| Document | What it is | Evidentiary standard | Source | Compiled |
+| Document | What it is | Evidentiary standard | Canonical PDF | Source |
 |---|---|---|---|---|
-| **Paper I**, *The Addressability Limit* | What a medium can hold: the packing converse, the block identity, the four-rung admissibility ladder (block, persistent, causal, relational) with sharp balloon separation isolating the lower relational bound, clock-ULF universality via Metric Ramsey, the coarse packing converse, bounded geometry and scale invariance, the hyperbolic equality, rigidity of exact saturation, the distance reader's window, rate-tail exponent hierarchy, and Addressability Corridor | Unconditional theorems; Lean certificate per theorem | `paper1/paper1_v3.tex` (v3 release candidate, 3 figures), `paper1/paper1_vGh.tex` (vGh2), `paper1/paper1_vG.tex` (master vG) | `build/v3/paper1_addressability_limit_v3.pdf`, `build/Gh/paper1_addressability_limit_vGh.pdf`, `build/Gf/paper1_addressability_limit_vGf.pdf` |
-| **Paper II**, *Evolution as Active Geometry: Descent Under the Addressability Limit* | What a lineage keeps: the window, the audit in five factors (in states and within-colony mutual information), the 4-mer Atlas horizon and Archaea anisotropy diagnosis, the rate-tail law, the genealogy horizon, the two faces of heredity, the registered record | Registered measurements, PREREG00–27 (31 verdict rows); imports five objects from Paper I and re-derives none | `paper2/paper2_v3.tex` (v3 release candidate, 5 figures), `paper2/paper2_vG.tex` (vG2), `paper2/RATE_TAIL_DERIVATION.md` | `build/v3/paper2_evolution_as_active_geometry_v3.pdf`, `build/Gf/paper2_evolution_as_active_geometry_vGf.pdf` |
-| **The note**, *The Structured Addressability Limit* | The mathematical brief: definitions, the three stacked facts, the persistent and causal rungs, the separations and clock-ULF universality, a status table of what is and is not established, the Lean inventory by module | Theorems with Lean status per row | `paper1/structured-addressability-note_vG.tex` | `build/Gf/structured-addressability-note_vGf.pdf` |
-| **BRF2026 datum specification sheet**, draft 0.2 | One row per component of the reference frame (base map, containment, backbone, witness, sextant, gate, novelty, chimera, audit): band claimed, licensing theorem or Lean declaration, registration and number, falsifier; the open items; the realisation rule | Inherits the standards above; re-issued with every realisation | `brf2026/BRF2026_spec_sheet.tex` | `brf2026/BRF2026_spec_sheet.pdf` |
+| **Paper I**, *The Addressability Limit* | What a medium can hold: packing converse, block identity, four-rung admissibility ladder (block, persistent, causal, relational) with sharp balloon separation, clock-ULF universality via Metric Ramsey, coarse packing converse, bounded geometry, hyperbolic equality, rigidity, distance-reader window, rate-tail hierarchy, and Addressability Corridor | Unconditional theorems; Lean certificate per theorem | [`paper1_addressability_limit_v3.pdf`](build/v3/paper1_addressability_limit_v3.pdf) | [`paper1/paper1_v3.tex`](paper1/paper1_v3.tex) |
+| **Paper II**, *Evolution as Active Geometry: Descent Under the Addressability Limit* | What a lineage keeps: the window, the five-factor audit (states and within-colony MI), the 4-mer Atlas horizon and Archaea anisotropy diagnosis, the rate-tail law, the genealogy horizon, the two faces of heredity, and the complete registered record | Registered measurements, `PREREG00–27` (`31` verdict rows); imports five objects from Paper I and re-derives none | [`paper2_evolution_as_active_geometry_v3.pdf`](build/v3/paper2_evolution_as_active_geometry_v3.pdf) | [`paper2/paper2_v3.tex`](paper2/paper2_v3.tex) |
+| **The note**, *The Structured Addressability Limit* | The mathematical brief: definitions, three stacked facts, persistent and causal rungs, separations and clock-ULF universality, status table of what is and is not established, Lean inventory by module | Theorems with Lean status per row | [`structured-addressability-note_vGf.pdf`](build/Gf/structured-addressability-note_vGf.pdf) | [`paper1/structured-addressability-note_vG.tex`](paper1/structured-addressability-note_vG.tex) |
+| **BRF2026 datum specification sheet**, draft 0.2 | One row per component of the reference frame (`base_map`, `containment`, `backbone`, `witness`, `sextant`, `gate`, `novelty`, `chimera`, `audit`): band claimed, licensing theorem or Lean declaration, registration and number, falsifier, open items, and realisation rule | Inherits the standards above; re-issued with every realisation | [`BRF2026_spec_sheet.pdf`](brf2026/BRF2026_spec_sheet.pdf) | [`brf2026/BRF2026_spec_sheet.tex`](brf2026/BRF2026_spec_sheet.tex) |
+
+*Archival builds:* Prior typography/structural checkpoints (`vGh` and `vGf` for Paper I, `vGf` for Paper II) and SHA-256 manifests (`V3_HASHES.txt`, `GF_HASHES.txt`) remain preserved under [`build/Gh/`](build/Gh/), [`build/Gf/`](build/Gf/), and [`build/v3/`](build/v3/).
 
 How they cohere: Paper I takes the supremum over codes, Paper II studies the code nature runs, the note states the
 mathematics without the biology, and the spec sheet says which theorem and which registration stand behind each
@@ -70,7 +118,7 @@ docs/             Closure plan, package notes, RELEASE_CHECKLIST.md, LEAN_XREF.m
 2. `LEDGER.md` (`python3 build/check_ledger.py`) — one auditable table linking every theorem, registration, and falsifier.
 3. `calibration/run_calibration.py --plot` — 5-minute toy-to-real verification on your own laptop (zero downloads).
 4. `brf2026/BRF2026_spec_sheet.pdf` — three pages: what the datum is and what stands behind each band.
-5. Paper I (`build/v3/paper1_addressability_limit_v3.pdf`), the note (`build/Gf/structured-addressability-note_vGf.pdf`), and Paper II (`build/v3/paper2_evolution_as_active_geometry_v3.pdf`) — archival vGh/vGf builds remain in `build/Gh/` and `build/Gf/`.
+5. Paper I (`build/v3/paper1_addressability_limit_v3.pdf`), the note (`build/Gf/structured-addressability-note_vGf.pdf`), and Paper II (`build/v3/paper2_evolution_as_active_geometry_v3.pdf`).
 
 ## Lean
 
