@@ -43,34 +43,7 @@ answer under pre-registration; the note states exactly what is proved; and the B
 
 ## From theory to conforming sovereign-offline instrument
 
-```mermaid
-flowchart LR
-  subgraph Proof["1. Formal & Empirical Proof Layer (Public)"]
-    K["Lean 4 Kernel<br/>addressability-limit"] --> LM["11 Lean 4 Modules<br/>179 theorems · 0 sorry"]
-    PR["Pre-Registered Record<br/>PREREG00-27 · 31 rows<br/>208 hashed files"]
-    LM --> LED["LEDGER.md &<br/>4 Manuscripts"]
-    PR --> LED
-  end
-
-  subgraph Contract["2. Machine-Readable Contract"]
-    B["bands.yaml<br/>9 BRF2026 bands<br/>pinned by tag + SHA-256"]
-    ST["STATUS.md / status.json<br/>5-rung ladder"]
-    LED --> B --> ST
-  end
-
-  subgraph Reader["3. Sovereign-Offline Open Reader Pattern"]
-    G["Genome FASTA"] --> BM["Base Map<br/>4-mer ZCA + PREREG26 horizon"]
-    G --> MK["Marker Blade<br/>conserved proteins"]
-    BM --> PL["Backbone Placement<br/>certified BRF26 prefix"]
-    MK --> PL
-    PL --> WT["Triggered Quartet Witness<br/>rooted protein-ML"]
-    BM --> GT["Refusal Gate<br/>Corridor + Horizon + Witness"]
-    WT --> GT
-    GT --> REC["Content-Addressed Record<br/>recomputable offline"]
-  end
-
-  B -. "pins thresholds,<br/>bands & falsifiers" .-> Reader
-```
+![From Theory to Conforming Sovereign-Offline Instrument](figures/theory_to_instrument.svg)
 
 ## The four documents
 

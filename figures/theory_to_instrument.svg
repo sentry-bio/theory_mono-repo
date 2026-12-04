@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 540" width="1200" height="540" role="img" aria-label="From Formal Theory to Conforming Sovereign-Offline Instrument">
+  <defs>
+    <style>
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+      .kicker { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+      .ztitle { font-size: 13px; font-weight: 700; }
+      .ntitle { font-size: 12.2px; font-weight: 700; fill: #111111; }
+      .nbody { font-size: 10.8px; fill: #24292f; }
+      .nmuted { font-size: 10px; fill: #59636e; }
+    </style>
+    <marker id="arr-cobalt" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arr-emerald" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#047857"/>
+    </marker>
+    <marker id="arr-ink" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#111111"/>
+    </marker>
+  </defs>
+
+  <!-- Crisp Editorial White Plate (renders cleanly in GitHub Light & Dark modes) -->
+  <rect x="0.5" y="0.5" width="1199" height="539" rx="14" fill="#ffffff" stroke="#d8dee4" stroke-width="1"/>
+
+  <!-- Header -->
+  <rect x="18" y="16" width="1164" height="56" rx="8" fill="#fafafa" stroke="#d8dee4" stroke-width="1"/>
+  <line x1="18" y1="16" x2="1182" y2="16" stroke="#111111" stroke-width="3"/>
+  <text x="34" y="37" class="sans kicker" fill="#59636e">THE ADDRESSABILITY PROGRAMME · OPEN METROLOGY ARCHITECTURE</text>
+  <text x="34" y="59" class="sans" font-size="16.5" font-weight="700" fill="#111111">From Machine-Checked Proof &amp; Pre-Registered Record to Any Conforming Offline Instrument</text>
+  <text x="1166" y="40" text-anchor="end" class="mono" font-size="10.8" font-weight="600" fill="#2563eb">v0.1.0-pre · 179 Lean 4 thms · 0 sorry</text>
+  <text x="1166" y="58" text-anchor="end" class="mono" font-size="10.2" fill="#047857">bands.yaml sha256:934e2f93… · 31 PREREG rows</text>
+
+  <!-- ==================== COLUMN 1: PROOF & EMPIRICAL LAYER ==================== -->
+  <rect x="18" y="86" width="352" height="436" rx="11" fill="#f5f8ff" stroke="#93b4f5" stroke-width="1.5"/>
+  <text x="34" y="110" class="sans ztitle" fill="#2563eb">1. Formal &amp; Empirical Proof Layer</text>
+  <text x="34" y="126" class="sans nmuted">Everything proved in Lean 4 or scored under pre-registration</text>
+
+  <rect x="34" y="140" width="320" height="84" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="46" y="161" class="sans ntitle">Lean 4 Kernel &amp; 11 Modules</text>
+  <text x="46" y="179" class="mono" font-size="10.2" font-weight="600" fill="#047857">179 theorems · 0 sorry · standard axioms only</text>
+  <text x="46" y="196" class="sans nbody">Corridor 2ρ &lt; β ≤ C · Curvature floor · Audit</text>
+  <text x="46" y="213" class="mono nmuted">41/41 paper tags → 518 compiled decls</text>
+
+  <rect x="34" y="242" width="320" height="86" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="46" y="263" class="sans ntitle">Pre-Registered Record (PREREG00–27)</text>
+  <text x="46" y="281" class="sans nbody"><tspan font-weight="700" fill="#047857">31 rows:</tspan> 4 HELD · 16 PARTIAL · 7 MISSED</text>
+  <text x="46" y="298" class="sans nbody">PREREG26: 4-mer horizon t₀.₇₅ = 0.105 (ρ=−0.93)</text>
+  <text x="46" y="315" class="mono nmuted">PREREG19b: witness · 208 SHA-256 hashed files</text>
+
+  <rect x="34" y="346" width="320" height="80" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="46" y="367" class="sans ntitle">LEDGER.md &amp; 4 Canonical PDFs</text>
+  <text x="46" y="385" class="sans nbody">Paper I v3 · Paper II v3 · Note vGf · BRF2026</text>
+  <text x="46" y="402" class="sans nbody">5 strict evidentiary kinds · 5-min laptop check</text>
+  <text x="46" y="418" class="mono nmuted">calibration/run_calibration.py (zero downloads)</text>
+
+  <rect x="34" y="442" width="320" height="64" rx="8" fill="#ffffff" stroke="#be123c" stroke-width="1.3"/>
+  <text x="46" y="463" class="sans ntitle" fill="#be123c">Public Boundary Hygiene</text>
+  <text x="46" y="481" class="mono" font-size="10.2" font-weight="600" fill="#047857">check_public_boundary.py → 0 leaks (29 files)</text>
+  <text x="46" y="497" class="sans nmuted">MIT (code) · CC BY 4.0 (docs) · CC BY-SA 4.0 (GTDB)</text>
+
+  <!-- Internal Col 1 Arrows -->
+  <line x1="194" y1="224" x2="194" y2="242" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-cobalt)"/>
+  <line x1="194" y1="328" x2="194" y2="346" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-cobalt)"/>
+
+  <!-- ==================== COLUMN 2: MACHINE-READABLE CONTRACT ==================== -->
+  <rect x="394" y="86" width="246" height="436" rx="11" fill="#eaf1ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="410" y="110" class="sans ztitle" fill="#2563eb">2. Machine Contract</text>
+  <text x="410" y="126" class="sans nmuted">One-way SHA-256 pin by release tag</text>
+
+  <rect x="410" y="140" width="214" height="156" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="422" y="162" class="sans ntitle" fill="#2563eb">bands.yaml (9 Bands)</text>
+  <text x="422" y="181" class="sans nbody">• base_map &amp; novelty</text>
+  <text x="422" y="197" class="sans nbody">• containment &amp; backbone</text>
+  <text x="422" y="213" class="sans nbody">• sextant &amp; witness</text>
+  <text x="422" y="229" class="sans nbody">• gate, chimera &amp; audit</text>
+  <text x="422" y="252" class="mono" font-size="10.2" font-weight="700" fill="#2563eb">tag: v0.1.0-pre</text>
+  <text x="422" y="268" class="mono" font-size="10" fill="#111111">sha256:934e2f93…</text>
+  <text x="422" y="285" class="sans nmuted">Explicit falsifier per band</text>
+
+  <rect x="410" y="316" width="214" height="84" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.4"/>
+  <text x="422" y="337" class="sans ntitle">STATUS.md Ladder</text>
+  <text x="422" y="355" class="sans nbody">Computed 5-rung status</text>
+  <text x="422" y="371" class="sans nbody">table + JSON twin</text>
+  <text x="422" y="388" class="mono nmuted">build/check_bands.py</text>
+
+  <rect x="410" y="418" width="214" height="88" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+  <text x="422" y="439" class="sans ntitle" fill="#047857">GOVERNANCE.md</text>
+  <text x="422" y="457" class="sans nbody">Open metrology charter</text>
+  <text x="422" y="473" class="sans nbody">Sovereign-offline rule</text>
+  <text x="422" y="490" class="sans nbody">CARE &amp; Nagoya DSI</text>
+
+  <!-- Col 2 internal arrow -->
+  <line x1="517" y1="296" x2="517" y2="316" stroke="#2563eb" stroke-width="1.7" marker-end="url(#arr-cobalt)"/>
+
+  <!-- Arrow Col 1 -> Col 2 -->
+  <path d="M 354 386 L 380 386 L 380 218 L 410 218" fill="none" stroke="#2563eb" stroke-width="2.2" marker-end="url(#arr-cobalt)"/>
+
+  <!-- ==================== COLUMN 3: CONFORMING SOVEREIGN-OFFLINE READER ==================== -->
+  <rect x="664" y="86" width="518" height="436" rx="11" fill="#f3fbf7" stroke="#6ec5a4" stroke-width="1.6"/>
+  <text x="680" y="110" class="sans ztitle" fill="#047857">3. Conforming Sovereign-Offline Reader Pattern</text>
+  <text x="680" y="126" class="sans nmuted">Any third party can build a conforming reader against bands.yaml — zero cloud required</text>
+
+  <!-- Input bar -->
+  <rect x="680" y="140" width="486" height="32" rx="6" fill="#ffffff" stroke="#047857" stroke-width="1.3"/>
+  <text x="923" y="160" text-anchor="middle" class="sans" font-size="11.5" font-weight="700" fill="#111111">Input: Assembled Genome FASTA (.fa / .fna[.gz])</text>
+
+  <!-- Step A & Step B side by side -->
+  <rect x="680" y="190" width="234" height="78" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+  <text x="692" y="211" class="sans ntitle">A. Composition Base Map</text>
+  <text x="692" y="229" class="sans nbody">136 4-mers → ZCA → distance d₀</text>
+  <text x="692" y="245" class="sans nbody">Domain route + Eukaryote chart</text>
+  <text x="692" y="261" class="mono" font-size="9.8" fill="#b45309">Refuses family past PREREG26 wall</text>
+
+  <rect x="932" y="190" width="234" height="78" rx="8" fill="#ffffff" stroke="#047857" stroke-width="1.4"/>
+  <text x="944" y="211" class="sans ntitle">B. Conserved Marker Blade</text>
+  <text x="944" y="229" class="sans nbody">Single-copy TIGRFAM proteins</text>
+  <text x="944" y="245" class="sans nbody">Slow clock inside Corridor</text>
+  <text x="944" y="261" class="mono" font-size="9.8" fill="#047857">Resolves deep prokaryotic ancestry</text>
+
+  <!-- Step C: Backbone Placement -->
+  <rect x="680" y="288" width="234" height="72" rx="8" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="692" y="309" class="sans ntitle" fill="#2563eb">C. Backbone Placement</text>
+  <text x="692" y="327" class="sans nbody">ML insertion on frozen BRF tree</text>
+  <text x="692" y="343" class="mono" font-size="10" fill="#111111">Certified prefix: BRF26:…</text>
+
+  <!-- Step D: Triggered Quartet Witness -->
+  <rect x="932" y="288" width="234" height="72" rx="8" fill="#ffffff" stroke="#6d28d9" stroke-width="1.5"/>
+  <text x="944" y="309" class="sans ntitle" fill="#6d28d9">D. Triggered Quartet Witness</text>
+  <text x="944" y="327" class="sans nbody">6 rooted protein-ML quartets</text>
+  <text x="944" y="343" class="mono" font-size="10" fill="#6d28d9">PREREG19b: ≥4/6 &amp; ΔlnL ≥ 5</text>
+
+  <!-- Step E: Corridor Refusal Gate -->
+  <rect x="680" y="378" width="486" height="54" rx="8" fill="#ffffff" stroke="#111111" stroke-width="1.7"/>
+  <text x="694" y="399" class="sans ntitle">E. Conformal &amp; Theoretical Refusal Gate</text>
+  <text x="694" y="418" class="sans" font-size="10.3" fill="#24292f">Enforces 2ρ &lt; β ≤ η·C, PREREG26 horizon &amp; split-vote blocks — refuses rather than guessing</text>
+
+  <!-- Step F: Content-Addressed Record -->
+  <rect x="680" y="448" width="486" height="58" rx="8" fill="#eaf7f1" stroke="#047857" stroke-width="1.8"/>
+  <text x="694" y="470" class="sans ntitle" fill="#047857">Output: Content-Addressed Recomputable Record</text>
+  <text x="694" y="489" class="sans" font-size="10.4" fill="#24292f">Permanent BRF26 prefix · evidence hashes · refusal flag · optional CARE/Nagoya</text>
+
+  <!-- Col 3 Internal Arrows -->
+  <line x1="797" y1="172" x2="797" y2="190" stroke="#047857" stroke-width="1.6" marker-end="url(#arr-emerald)"/>
+  <line x1="1049" y1="172" x2="1049" y2="190" stroke="#047857" stroke-width="1.6" marker-end="url(#arr-emerald)"/>
+  <line x1="914" y1="229" x2="932" y2="229" stroke="#047857" stroke-width="1.5" marker-end="url(#arr-emerald)"/>
+  <line x1="797" y1="268" x2="797" y2="288" stroke="#047857" stroke-width="1.6" marker-end="url(#arr-emerald)"/>
+  <line x1="1049" y1="268" x2="1049" y2="288" stroke="#047857" stroke-width="1.6" marker-end="url(#arr-emerald)"/>
+  <line x1="914" y1="324" x2="932" y2="324" stroke="#111111" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+  <line x1="797" y1="360" x2="797" y2="378" stroke="#111111" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+  <line x1="1049" y1="360" x2="1049" y2="378" stroke="#111111" stroke-width="1.6" marker-end="url(#arr-ink)"/>
+  <line x1="923" y1="432" x2="923" y2="448" stroke="#047857" stroke-width="1.9" marker-end="url(#arr-emerald)"/>
+
+  <!-- Contract Pin Arrow Col 2 -> Col 3 (drawn on top) -->
+  <line x1="624" y1="218" x2="664" y2="218" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="6 4" marker-end="url(#arr-cobalt)"/>
+</svg>
