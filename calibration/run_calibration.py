@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Toy-to-Real Calibration Harness (Artifact 10) for the Addressability Programme.
 
-Reproduces five foundational pillars of Paper I, Paper II, and Paper III on synthetic
+Reproduces five foundational pillars of Paper I and Paper II on synthetic
 and analytical models in < 10 seconds with zero external data downloads:
   1. Wall 1 Geometry: Flat (R^2) vs. Hyperbolic (H^2) binary-tree packing + exact
      Balloon 4-rung separation (CausalSeparation.lean).

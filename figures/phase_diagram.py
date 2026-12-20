@@ -4,7 +4,7 @@
 Generates a publication-grade two-panel phase diagram:
   Panel A: The (rho, beta) phase plane partitioning all historical media into three exact regimes
            (Stochastic Amnesia, Active Geometry Corridor, Geometric Crowding) with realized
-           efficiency band eta*C_A and canonical operating points from Paper II / BRF2026 / Paper III.
+           efficiency band eta*C_A and canonical operating points from Paper I / Paper II / BRF2026.
   Panel B: The Curvature–Forgetting Phase Boundary sqrt(kappa) > 2*rho / (c * (n - 1)), showing
            the minimum hyperbolic curvature needed to outrun overwriting at n = 2, 4, 8 and why
            flat space (kappa = 0) lies permanently inside the unaddressable region.
@@ -143,7 +143,7 @@ axA.text(0.388, 0.675, r"Wall 2: Kesten–Stigum $\beta = 2\rho$", fontsize=7.5,
 pts = [
     (0.085, 0.24, TEAL, "Natural genomes / mitogenomes\n" + r"($\eta\approx 0.01$; timing binds, PREREG20/23b)", (0.145, 0.155), "left"),
     (0.115, 0.42, AMBER, "Engineered recorders\n" + r"(intMEMOIR $\eta\approx 1/5$, PREREG25)", (0.025, 0.465), "left"),
-    (0.295, 0.79, RUST, "Compact neural manifolds\n(Paper III: both walls press)", (0.025, 0.725), "left"),
+    (0.295, 0.79, RUST, "Compact low-capacity manifolds\n(both walls press)", (0.025, 0.725), "left"),
 ]
 for px, py, col, lab, (tx, ty), ha in pts:
     axA.plot(px, py, "o", ms=6.2, mfc=col, mec=WHITE, mew=1.1, zorder=6)

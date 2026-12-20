@@ -16,7 +16,7 @@ authors:
     given-names: "Amit"
     affiliation: "Sentry Bio, Inc., USA"
     email: "research@sentry.bio"
-    # orcid: "TODO: add ORCID before v0.1.0 release"
+    orcid: "https://orcid.org/0000-0003-2203-3922"
 keywords:
   - "addressability limit"
   - "metric geometry"
