@@ -12,7 +12,8 @@
     },
     {
       "name": "Fenn, Amit",
-      "affiliation": "Sentry Bio, Inc., USA"
+      "affiliation": "Sentry Bio, Inc., USA",
+      "orcid": "0000-0003-2203-3922"
     }
   ],
   "keywords": [
@@ -30,6 +31,16 @@
   "license": "MIT",
   "notes": "Multi-licensed per LICENSES.md (Decision D5): MIT for Lean 4 modules and scripts, CC BY 4.0 for papers, registrations and documentation, CC BY-SA 4.0 for GTDB-derived artefacts. ORCID fields and DOI await human review prior to cutting tag v0.1.0-pre (Decision D10).",
   "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25439832",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.64898/2026.03.09.710612",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    },
     {
       "identifier": "https://github.com/sentry-bio/addressability-limit",
       "relation": "requires",
