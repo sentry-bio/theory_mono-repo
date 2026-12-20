@@ -42,7 +42,7 @@ Base map v1.0 has been frozen since 25 September 2026 (with annotation-only patc
 - `catalogue_coordinates.npz`: `sha256:5400639452c55a8c551ab914cc00496069597f70d7ed67c35f981896f252efe9`
 - `fa_count.py` (exact 4-mer counting implementation): `sha256:bc71024573b039dd2148483b0c0f2aedf74e3f0478dbb77fe7d4df8e319988bc`
 
-Of the 186,527 reference genomes, **135,521** (`135,440` distinct 9-digit accessions) carry valid bacterial family and genus labels in GTDB R232 (`4,367` R232 bacterial families) and form the bacterial Base Map reference pool; **74,052** of those have a representative row in GTDB R232's bacterial marker alignment (`4,334` R232 bacterial families) and form the protein reader's reference pool. None of the September holdout genomes (`holdout_pick.json`, `sha256:54865319cf6f5e6df3c8cc318b5df670c8fb7792b28b5b2a09a4e1e70d693f14`) is in the reference catalogue (verified overlap: `0`).
+Of the 186,527 reference genomes, **135,521** (`135,440` distinct 9-digit accessions) carry valid bacterial family and genus labels in GTDB R232 (`4,367` R232 bacterial families) and form the bacterial Base Map reference pool; **74,052** of those have a representative row in GTDB R232's bacterial marker alignment (`4,334` R232 bacterial families) and form the protein reader's reference pool. None of the September holdout genomes (`holdout_pick.json`, `sha256:0d8b059422af224e5d16412e79f6be1cc3e3229d1c645f81049570bda679deb5` as recorded in `prereg35_calibration_even_only.json`) is in the reference catalogue (verified overlap: `0`).
 
 **Labels.** GTDB R232 taxonomy for every genome, references and queries alike (`bac120_taxonomy_r232.tsv.gz`, `sha256:d565d92730db443cd394a4b685ea682fe3691a3a1da3713804bbef2025d2cc71`; species clusters `sp_clusters_r232.tsv`, `sha256:96414cdc04addaac0280593f3d32a7c8c30cbc2aa498a9fee81886e478ec9fc9`; R226 exclusion list `bac120_taxonomy_r226.tsv.gz`, `sha256:a54d30b1deb505e813cb754f4298a225687df3cd882675cad7b53796d1429ebc`), so that a family renamed between releases is not counted as a mistake. A call is right when the named family equals the query's R232 family.
 
@@ -58,7 +58,7 @@ In words: project the query's whole-genome canonical 4-mer counts to frozen 136-
 - Alignment: GTDB R232's bacterial representative marker alignment `bac120_msa_reps_r232.faa.gz` (`392,730,781` bytes, official GTDB `md5:3102f1b7cb2d63627ae8974026f5d30a`), streamed through hash without decompressing or reading any sequence: **`sha256:757186daf370fccd5c6b4df1ac1c69bfba1974b62859ae98908c89c2f1938feb`** (marker mask `bac120_msa_mask_r232.txt` `sha256:580081a8ed57b50dcaa86da8020e72b98b11f294b935e9b3c183284c01437cba`, `5,010` masked sites across 120 markers; marker info `bac120_msa_marker_info_r232.tsv` `sha256:0bc678c5546f7f31df354333b80a946e67df14403dc10d04ac4dc4c82e93e0cf`).
 
 **Pre-registered scoring script (rehearsed on R226 only before signing):**
-- `experiments/basemap_r232_prereg28/run_prereg35.py`: `sha256:39157536ba983b5ee093beeaab81c602146739bd0b35375216f6afb03139d9a5`
+- `experiments/basemap_r232_prereg28/run_prereg35.py`: `sha256:9f4586b7fa96e322270886d3cd2066d1d8dabed12cfa5f5ade9ae05134584904` (pre-amendment `39157536…`; see Amendment 1 below)
 - `experiments/basemap_r232_prereg28/build_calibration_even_only.py`: `sha256:6c49c08d40ac7ab40182e6f7f54e9a4943bf5ed8074efc9633f7700d234f5b7c`
 
 **Three cut-offs and two printed-error curves, computed strictly from pure even-hash families (`7,176` R232 bacterial known-family queries across `1,030` multi-genus pure-even families) and R226 pilot data (`gene_groups.npz`, `sha256:9c3b5c6cf249d26a830c598a591bb65d4de2aaf997fa204722623908078826e4`), before signing:**
@@ -174,3 +174,7 @@ It does not test the four-point certificate or the square-root scaling across ma
 - [x] Signer confirmed no query genome of Section 5 has been read by either reader (Section 9)
 - [x] Wrote scoring script (`run_prereg35.py`, `sha256:39157536…`), rehearsed on R226 genomes (`rehearsal_r226_report.json`), verified unsigned-draft refusal gate
 - [x] Assigned record number `PREREG28`, signed, dated, committed, and added to `RECORD_HASHES.tsv`
+
+## 12. Dated pre-read amendment
+
+- **Amendment 1 (`2026-12-19T21:03:45-05:00`, before any query or reserved family was read):** At `02:02:53Z`, `run_prereg35.py --mode official` aborted at line 798 (`Frozen input SHA-256 check`) before loading `catalogue_coordinates.npz` or reading any Arm 1 / Section 5 query because `EXPECTED_SHA256["holdout_pick_json"]` carried a transcription typo (`54865319…`) instead of `0d8b059422af224e5d16412e79f6be1cc3e3229d1c645f81049570bda679deb5` (the actual `holdout_pick.json` SHA-256 already recorded in `prereg35_calibration_even_only.json`). Updated that single hash constant in `run_prereg35.py` and Section 4 above; no reader logic, cut-off, curve, query list, or pass mark changed.

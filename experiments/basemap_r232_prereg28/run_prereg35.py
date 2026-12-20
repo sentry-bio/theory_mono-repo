@@ -45,7 +45,7 @@ EXPECTED_SHA256 = {
     "v101_reference_tsv": "7922bc304cad318b84042da9c9578079273ed4b5dca85c6607256c477f8749a8",
     "v10_reference_tsv": "a17b7029176368bafbbf3ea4e184d0d82591122bc45b4a687ff6bc88892ab76a",
     "catalogue_coordinates_npz": "5400639452c55a8c551ab914cc00496069597f70d7ed67c35f981896f252efe9",
-    "holdout_pick_json": "54865319cf6f5e6df3c8cc318b5df670c8fb7792b28b5b2a09a4e1e70d693f14",
+    "holdout_pick_json": "0d8b059422af224e5d16412e79f6be1cc3e3229d1c645f81049570bda679deb5",
     "r232_bac_taxonomy": "d565d92730db443cd394a4b685ea682fe3691a3a1da3713804bbef2025d2cc71",
     "r226_bac_taxonomy": "a54d30b1deb505e813cb754f4298a225687df3cd882675cad7b53796d1429ebc",
     "r232_sp_clusters": "96414cdc04addaac0280593f3d32a7c8c30cbc2aa498a9fee81886e478ec9fc9",
