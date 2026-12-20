@@ -1,0 +1,339 @@
+{
+  "schema": "RESULTS_PREREG35_v1",
+  "signed_prereg_file": "/work/prereg28/PREREG28_frozen_basemap_and_two_layer_reading.md",
+  "signed_prereg_sha256": "377c3595bc9636723e94a7c2e1bd94f2290f52133bf2259c69055924e1d36d55",
+  "overall_verdict": "NOT AS REGISTERED",
+  "arm1": {
+    "verdict": "HELD",
+    "failed_clauses": [],
+    "n_known_queries": 8238,
+    "n_missing_queries": 2115,
+    "1a_lead_auc": {
+      "value": 0.868906,
+      "pass_mark": 0.8,
+      "passed": true
+    },
+    "1b_working_point_c90": {
+      "c90": 1.106425,
+      "answered": 0.522821,
+      "answered_ci95": [
+        0.484723,
+        0.567521
+      ],
+      "right": 0.906199,
+      "right_ci95": [
+        0.883504,
+        0.9248
+      ],
+      "passed": true
+    },
+    "1c_printed_error_10bin": {
+      "mean_gap": 0.011435,
+      "max_bin_gap": 0.03659,
+      "passed": true,
+      "bins": [
+        {
+          "bin": 0,
+          "n": 824,
+          "score_min": 1.000011,
+          "score_max": 1.011861,
+          "printed_error": 0.794124,
+          "observed_error": 0.804612,
+          "abs_gap": 0.010488
+        },
+        {
+          "bin": 1,
+          "n": 824,
+          "score_min": 1.01188,
+          "score_max": 1.027366,
+          "printed_error": 0.745455,
+          "observed_error": 0.759709,
+          "abs_gap": 0.014254
+        },
+        {
+          "bin": 2,
+          "n": 824,
+          "score_min": 1.027369,
+          "score_max": 1.046252,
+          "printed_error": 0.660012,
+          "observed_error": 0.696602,
+          "abs_gap": 0.03659
+        },
+        {
+          "bin": 3,
+          "n": 823,
+          "score_min": 1.046271,
+          "score_max": 1.074802,
+          "printed_error": 0.54743,
+          "observed_error": 0.538275,
+          "abs_gap": 0.009155
+        },
+        {
+          "bin": 4,
+          "n": 824,
+          "score_min": 1.07484,
+          "score_max": 1.115664,
+          "printed_error": 0.382923,
+          "observed_error": 0.378641,
+          "abs_gap": 0.004282
+        },
+        {
+          "bin": 5,
+          "n": 824,
+          "score_min": 1.1157,
+          "score_max": 1.174663,
+          "printed_error": 0.23655,
+          "observed_error": 0.224515,
+          "abs_gap": 0.012036
+        },
+        {
+          "bin": 6,
+          "n": 823,
+          "score_min": 1.174756,
+          "score_max": 1.254834,
+          "printed_error": 0.107608,
+          "observed_error": 0.094775,
+          "abs_gap": 0.012833
+        },
+        {
+          "bin": 7,
+          "n": 824,
+          "score_min": 1.254978,
+          "score_max": 1.372232,
+          "printed_error": 0.040431,
+          "observed_error": 0.037621,
+          "abs_gap": 0.00281
+        },
+        {
+          "bin": 8,
+          "n": 824,
+          "score_min": 1.372378,
+          "score_max": 1.551829,
+          "printed_error": 0.02439,
+          "observed_error": 0.032767,
+          "abs_gap": 0.008377
+        },
+        {
+          "bin": 9,
+          "n": 824,
+          "score_min": 1.552131,
+          "score_max": 5849.081055,
+          "printed_error": 0.02439,
+          "observed_error": 0.027913,
+          "abs_gap": 0.003523
+        }
+      ]
+    },
+    "1d_missing_family_at_c90": {
+      "named": 0.161229,
+      "named_ci95": [
+        0.146572,
+        0.176832
+      ],
+      "passed": true
+    }
+  },
+  "arm2": {
+    "verdict": "HELD",
+    "failed_clauses": [],
+    "drops": {
+      "tier1": {
+        "planned": 1000,
+        "kept": 986,
+        "dropped": 14,
+        "reasons": {
+          "missing_fasta": 14
+        }
+      },
+      "tier2": {
+        "planned": 1500,
+        "kept": 1469,
+        "dropped": 31,
+        "reasons": {
+          "missing_fasta": 31
+        }
+      },
+      "tier3": {
+        "planned": 1171,
+        "kept": 1097,
+        "dropped": 74,
+        "reasons": {
+          "missing_fasta": 74
+        }
+      }
+    },
+    "tier1_reported_only": {
+      "n": 986,
+      "top1_family_right": 0.916836,
+      "at_c90_answered": 0.834686,
+      "at_c90_right": 0.990279
+    },
+    "2a_lead_auc_tier2": {
+      "value": 0.848983,
+      "pass_mark": 0.75,
+      "passed": true
+    },
+    "2b_working_point_c90_tier2": {
+      "c90": 1.106425,
+      "answered_reported": 0.464261,
+      "right": 0.900293,
+      "right_ci95": [
+        0.872371,
+        0.924891
+      ],
+      "passed": true
+    },
+    "2c_missing_families_c90_tier3": {
+      "named": 0.152233,
+      "named_ci95": [
+        0.132179,
+        0.174111
+      ],
+      "passed": true
+    }
+  },
+  "arm3": {
+    "verdict": "NOT HELD",
+    "failed_clauses": [
+      "3a",
+      "3c"
+    ],
+    "n_tier2": 1469,
+    "n_tier3": 1097,
+    "c_strict_used": null,
+    "3a_named_answers_tier2": {
+      "n_named": 1025,
+      "n_wrong": 0,
+      "answered": 0.697754,
+      "answered_ci95": [
+        0.666661,
+        0.727274
+      ],
+      "right": 1.0,
+      "error_rate": 0.0,
+      "error_ci95_family_bootstrap": [
+        0.0,
+        0.0
+      ],
+      "error_hi95_clopper_pearson_aux": 0.002918,
+      "passed": false
+    },
+    "3b_missing_families_tier3": {
+      "n_named": 49,
+      "named": 0.044667,
+      "named_ci95": [
+        0.032817,
+        0.057429
+      ],
+      "passed": true
+    },
+    "3c_protein_printed_error": {
+      "readers_800_1300_10bin_mean_gap": 0.030173,
+      "readers_800_1300_10bin_max_gap": 0.126757,
+      "full_alignment_observed_error": 0.025187,
+      "predicted_band_3800_to_1600_sites": [
+        0.02689,
+        0.043708
+      ],
+      "passed": false,
+      "bins_800_1300": [
+        {
+          "bin": 0,
+          "n": 24092,
+          "score_min": 0.0,
+          "score_max": 0.369061,
+          "printed_error": 0.561977,
+          "observed_error": 0.499502,
+          "abs_gap": 0.062475
+        },
+        {
+          "bin": 1,
+          "n": 24091,
+          "score_min": 0.369106,
+          "score_max": 0.787637,
+          "printed_error": 0.26324,
+          "observed_error": 0.136483,
+          "abs_gap": 0.126757
+        },
+        {
+          "bin": 2,
+          "n": 24092,
+          "score_min": 0.787652,
+          "score_max": 1.152911,
+          "printed_error": 0.094954,
+          "observed_error": 0.028682,
+          "abs_gap": 0.066272
+        },
+        {
+          "bin": 3,
+          "n": 24091,
+          "score_min": 1.152957,
+          "score_max": 1.498437,
+          "printed_error": 0.036092,
+          "observed_error": 0.010294,
+          "abs_gap": 0.025798
+        },
+        {
+          "bin": 4,
+          "n": 24092,
+          "score_min": 1.498437,
+          "score_max": 1.853888,
+          "printed_error": 0.016584,
+          "observed_error": 0.003445,
+          "abs_gap": 0.013138
+        },
+        {
+          "bin": 5,
+          "n": 24091,
+          "score_min": 1.853934,
+          "score_max": 2.246154,
+          "printed_error": 0.005673,
+          "observed_error": 0.001121,
+          "abs_gap": 0.004552
+        },
+        {
+          "bin": 6,
+          "n": 24092,
+          "score_min": 2.246174,
+          "score_max": 2.695715,
+          "printed_error": 0.002215,
+          "observed_error": 0.000332,
+          "abs_gap": 0.001883
+        },
+        {
+          "bin": 7,
+          "n": 24091,
+          "score_min": 2.69574,
+          "score_max": 3.26053,
+          "printed_error": 0.000743,
+          "observed_error": 0.000125,
+          "abs_gap": 0.000619
+        },
+        {
+          "bin": 8,
+          "n": 24092,
+          "score_min": 3.260551,
+          "score_max": 4.060444,
+          "printed_error": 0.000279,
+          "observed_error": 4.2e-05,
+          "abs_gap": 0.000237
+        },
+        {
+          "bin": 9,
+          "n": 24092,
+          "score_min": 4.060656,
+          "score_max": 10.04744,
+          "printed_error": 0.0,
+          "observed_error": 0.0,
+          "abs_gap": 0.0
+        }
+      ]
+    },
+    "3d_basemap_savings_reported": {
+      "share_of_tier2_named_from_basemap": 0.0,
+      "basemap_sec_per_genome": 0.246407,
+      "protein_sec_per_genome": 2.657746,
+      "estimated_protein_sec_saved_per_genome": 0.0
+    }
+  }
+}

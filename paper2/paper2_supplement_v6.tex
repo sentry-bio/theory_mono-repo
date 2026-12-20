@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,colorlinks=false,pdfborder={0 0 0}]{hyperref}
+\usepackage{caption}
+\usepackage{placeins}
+\renewcommand{\thetable}{S\arabic{table}}
+
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.4ex plus 0.6ex minus .2ex}{0.6ex}
+\setlength{\parindent}{1.35em}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Fenn \& Fenn}
+\fancyhead[R]{\small\scshape Supplement S1: Pre-Registered Record \& Formal Manifest}
+\fancyfoot[C]{\small S\thepage}
+\captionsetup{font=footnotesize,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=4pt}
+
+\newcommand{\hpack}{h_{\mathrm{pack}}}
+\newcommand{\heff}{h_{\mathrm{eff}}}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+{\Large\bfseries Supplement S1: Complete Pre-Registered Empirical Record, Retired Estimators, and Lean~4 Package Manifest}\\[6pt]
+{\normalsize Companion to \emph{What Keeps the Tree of Life Readable: Evolution as Active Recording Geometry}}\\[4pt]
+{\small Rohit Fenn\textsuperscript{1}\ \ and\ \ Amit Fenn\textsuperscript{1} \quad $\cdot$ \quad \textsuperscript{1}Sentry Bio, Inc., USA \quad $\cdot$ \quad \texttt{research@sentry.bio}}\\[2pt]
+{\footnotesize\itshape December 2026 \quad (Revision v3 of bioRxiv 10.64898/2026.03.09.710612; public archive: \url{https://github.com/sentry-bio/theory_mono-repo})}
+\end{center}
+
+\vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\vspace{6pt}
+
+\section{Complete Pre-Registered Record (\texttt{PREREG00--27})}
+
+Every registration below was written, dated, and SHA-256 hashed before its data were read; amendments are dated inside each file prior to scoring, and every verdict was scored strictly by the registered rule. All $31$ rows are quoted verbatim from \texttt{registrations/\allowbreak{}record\_\allowbreak{}index.\allowbreak{}tsv}, locked by SHA-256 hashes across $208$ files in \texttt{registrations/\allowbreak{}RECORD\_\allowbreak{}HASHES.\allowbreak{}tsv} (tag \texttt{v0.1.0-pre}). Inside frozen verdict row \texttt{26}, $\rho=-0.929$ denotes Spearman's rank correlation (written $r_s$ in the main text).
+
+{\footnotesize
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{0.85cm}>{\raggedright\arraybackslash}p{1.25cm}>{\raggedright\arraybackslash}p{12.6cm}@{}}
+\caption{All $31$ pre-registered empirical and simulation verdicts (\texttt{PREREG00--27}), quoted verbatim from \texttt{registrations/record\_index.tsv}.}\\
+\toprule
+\textbf{ID} & \textbf{Date (2026)} & \textbf{Verdict as registered} (verbatim from \texttt{record\_index.tsv}) \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Date (2026)} & \textbf{Verdict as registered} (verbatim from \texttt{record\_index.tsv}) \\
+\midrule
+\endhead
+00 & 25 Sep & $\eta \approx 0.38$ at the Fisher-optimal $0.41$; saturation rejected \\
+01 & 25 Sep & D3 failed; D4 partial; D5 not confirmed \\
+02 & 26 Sep & clade subspaces sufficient; window rules failed; the encoder reads composition \\
+03 & 26 Sep & H1, H2, H4--H6 passed; H3 failed its absolute clause \\
+04 & 26 Sep & R1, R2 failed; R3 passed (RESULTS\_PREREG04) \\
+05 & 28 Sep & refuted \\
+06 & 28 Sep & path entropy beat the marginal baseline \\
+07 & 28 Sep & supported \\
+08 & 28 Sep & passed at $\varepsilon = 1$; failed at $\varepsilon = 0, 2$ \\
+09 & 28 Sep & Atlas bacteria confirmed; archaea failed; recorder readout model failed out of sample (results inside the file) \\
+10 & 28 Sep & not supported: arrays are erasure-limited \\
+11 & 30 Sep & not derived in bacteria; partial in archaea \\
+12 & 30 Sep & partial; 12a's training gate failed \\
+13 & 30 Sep & training gate failed; the Atlas derivation closed \\
+14 & 4 Oct & refuted on DANDI and hc-31; the fine-resolution sign law held in 18 of 19 tracks \\
+15 & 8 Oct & sequence arm: every prediction within 3\%; composition arm failed as registered \\
+15b & 8 Oct & on the line for four letters (substantive); registered verdict not reached on a $q = 2$ control cell \\
+16 & 8 Oct & identity--genealogy rules within 7\%; composition-level rules failed on level, explained exactly post hoc \\
+17 & 9 Oct & NOT PREDICTED (length-ratio band); level 24/24 within 3 SE, decay and letter-count value held \\
+18 & 9 Oct & S1 CERTIFIED POLYNOMIAL on v3.5's own sample; S2 indeterminate \\
+19 & 9 Oct & INCONCLUSIVE; the window-vote discriminator passed by its letter and failed in substance \\
+19b & 9 Oct & BLOCK DISCRIMINATOR WORKS (mixing 94--100\% blocked, heterotachy 4--6\%) \\
+20 & 9 Oct & recorder arm CLOSURE LOCATED on both splits; Atlas arm reported ($\eta \approx 0.01$; availability binds; retention one at genus depth; residual = compaction beyond the image) \\
+21 & 9 Oct & HORIZON READ in bacteria (H1, H2 pass; line rule without contrast); FAIL in archaea \\
+22 & 14 Oct & LAW CONFIRMED IN SIMULATION: V1--V5 passed (exact curves within 2.5\% unweighted / 8.4\% weighted; slopes within 0.017 of the exact curve; $a = \infty$ slope 0.190 vs 3/16) \\
+23 & 14 Oct & NOT SUPPORTED AS REGISTERED: every cell UNRESOLVED (the 0.90 success level lies below the shallowest quartets; a depth-independent failure floor of $\sim$25\%); readings: readability rises with $L$ at every depth; the rate-weighted reader equals the shuffled control at $\alpha = 1.74$; exponents untested on real data \\
+24 & 14 Oct & NOT AS REGISTERED: MI1 (chain ordered), MI2 (the count-based reading anomaly was the measure: reading\_MI 0.80--0.87) and MI4 pass; MI3 closure FAILS on both splits --- the observed model-critic information is negative ($-0.35$ to $-0.98$ bits): the audit closes in states and fails in information \\
+23b & 14 Oct & NOT SUPPORTED AS REGISTERED: the registered draw kept 3 quartets (tree--taxonomy conflicts), no cell resolved; secondary analyses S1/S2 (43/256 quartets) unresolved in every cell; readings: parameter-free prediction within 0.025 of observed recovery at every $L \le 512$ for every reader; rate-weighted reader above unweighted by the predicted, growing margin ($+0.08$ to $+0.125$), shuffled control not; a full-length shortfall of $0.19 \to 0.14 \to 0.12 \to 0.09$ across the four readers (U, W, U\_RY, W\_RY), concentrated on short internal edges (post-hoc reading of 15 Oct, \texttt{floor23b.py}, readings 6--7 of the results file) \\
+25 & 21 Nov & NOT AS REGISTERED on both splits (W1 DPI ordered, W2 readout hurts LOO, and W4\_ns within-colony MI closure all PASS on both splits; W3 and W4\_acc miss): within-colony null-subtracted MI closes across $g = 1$--$4$ ($+0.034$ to $-0.166$ log-error), raw empirical MI closes to 0.7--3\%, LOO accuracy closes at $g = 3$--$4$ (within 0.032/0.015 main, 0.032/0.002 swap) and isolates a localized $g = 1$ sister-clade editing residual ($-0.09$) \\
+26 & 21 Nov & NOT AS REGISTERED (A1 PASSES all 4 clauses; A2/A3 fail as registered; \texttt{centroid\_lw} retired for in-sample covariance leak): pairwise 4-mer quartet horizon measured at $t_{0.75} = 0.105$ subst/site ($\rho = -0.929$, $n = 1{,}846$); leak-free LOO Euclidean centroid beats pairwise in 10/10 bins and holds 0.85--0.92 through $t = 1.45$; Archaea diagnosed as $2\times$ more anisotropic (eff\_rank 33.2 vs 67.3, top-10 variance 44.5\% vs 25.4\%) with intact raw centroid separability (0.86--0.92) \\
+27 & 21 Nov & NOT AS REGISTERED (each arm missed one threshold margin by 0.01--0.04; readings establish mechanism): sharp-peak Eigen transition flips both faces simultaneously ($L = 32 \to 64$: master $0.318 \to 0.000$, genealogy $0.334 \to 0.771$); purifying selection compresses coalescent depth $11.6\times$ (125 $\to$ 10.8 gens), erasing genealogy at low $\mu$ ($0.95 \to 0.34$, Q2 realized) while pulling shallow branches back inside the window at high $\mu$ ($0.56 \to 0.996$) \\
+\bottomrule
+\end{longtable}}
+
+\clearpage
+\section{Retired Claims and Estimators (bioRxiv v2 through Revision v3)}
+
+\begin{table}[h!]
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.8cm}>{\raggedright\arraybackslash}p{5.9cm}@{}}
+\toprule
+\textbf{Earlier Claim / Estimator} & \textbf{Kill Line / Audit Outcome} & \textbf{Current Replacement (Revision v3)} \\
+\midrule
+v2 fitted curvature $\bar\kappa=(\heff\ln2/(n-1))^2$ & Estimator non-independent ($p=0.29$) and scale-blind (log--log slope $-0.11$ vs.\ $-1$; $35$--$109\%$ error on ground truth); retired by name (viral $r=0.996$, $n=2.00\pm0.05$, protein curvature $3.80\pm0.60$). & Paper~I proves $\beta\le c\,\hpack$ and corridor floor $\sqrt\kappa>2\rho/(c(n-1))$; equality kept as ideal boundary only. No raw-genome hyperbolic curvature claim is made. \\
+v3.5 KEGG ``exponential room measured'' & \texttt{PREREG18} growth-class gate certified KEGG polynomial ($21/25$ centers, $r^2$--$r^4$). & KEGG reported plainly as a tree-like ($0.323$), polynomial functional summary of genomes (\S2.3). \\
+v3.5 $1.76$--$2.17$ bits vs.\ 2-bit ceiling & Units mismatch (per-subst-per-site vs.\ per-site); withdrawn. & Explicit per-medium capacity ratios reported with explicit numerators and denominators (\S2.3, \texttt{LEDGER.md}). \\
+\texttt{PREREG24} pooled recorder MI ($-0.98$ bits) & Synthetic control proved $-0.95$-bit finite-support pooling overfitting artifact. & Replaced by strictly within-colony MI in \texttt{PREREG25} (closes within $0.7$--$3.0\%$ at $g=1$--$4$; $-0.09$ $g=1$ LOO residual). \\
+\texttt{PREREG26} \texttt{centroid\_lw} Mahalanobis arm & Pooled precision matrix prior to leave-one-out split leaked labels ($0.999$--$1.000$). & Retired; leak-free LOO Euclidean centroids hold $0.85$--$0.92$ through phylum depth ($t=1.45$--$1.55$, \S2.4). \\
+Earlier drafts: $d_0=3$--$5\%$, onset $94.6$--$96.9\%$ ANI, \emph{mutS} above $18.75\%$ & Not supported by the published log-linear slopes; withdrawn. & Fraser et al.\ slopes give $d_0=1.7$--$2.4\%$ (onset $97.5$--$98.3\%$ by construction); \emph{mutS} gives $\sim6\%$ (\S2.2). \\
+\texttt{PREREG19} window-vote HGT statistic & Confounded with quartet margin ($0.57$ heterotachy vs.\ $0.61$ mixing); withdrawn. & \texttt{PREREG19b} exact hypergeometric block-variance ratio $\phi$: $94.2$--$100\%$ mixing vs.\ $4.5$--$6.4\%$ heterotachy (\S2.5). \\
+\bottomrule
+\end{tabular}
+\caption{Complete log of retired claims and estimators across bioRxiv v2, August v3.5, and pre-registered audits.}
+\end{table}
+
+\FloatBarrier
+\section{Lean~4 Formalization Package Manifest}
+
+All mathematical proofs cited across Paper~I and Paper~II are compiled in Lean~4 (\texttt{v4.34.0-rc1}, pinned Mathlib \texttt{51c80a99cdb5}) with zero \texttt{sorry} outside statement-only \texttt{Challenges/} mirrors and verified strictly on standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\} in \url{https://github.com/sentry-bio/theory_mono-repo}.
+
+\begin{table}[h!]
+\centering\footnotesize\renewcommand{\arraystretch}{1.08}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.55cm}>{\raggedright\arraybackslash}p{5.30cm}>{\raggedright\arraybackslash}p{1.45cm}>{\raggedright\arraybackslash}p{5.00cm}@{}}
+\toprule
+\textbf{Package} & \textbf{Compiled Lean~4 Modules} & \textbf{Theorems} & \textbf{Scope} \\
+\midrule
+\texttt{lean-modules/} & 11 modules (\texttt{CoarseConverse}, \texttt{BalloonCapacity}, \texttt{Persistent}, \texttt{CausalSeparation}, \texttt{ClockUniversality}, \texttt{Rigidity}, \texttt{AuditFactors}, \texttt{Window}, \texttt{RateTail}, \texttt{Heredity}, \texttt{BalloonPacking}) & $179$ & Open-loop packing bounds, four-rung admissibility ladder, Kesten--Stigum corridor, rate-tail hierarchy, compositional room collapse, five-factor audit chain (Paper~I) \\
+\addlinespace[2pt]
+\texttt{lean-closed-\allowbreak{}loop/} & 5 modules (\texttt{ConservationLaw} [52], \texttt{MultiRateRecorder} [19], \texttt{SelectionRateTail} [60], \texttt{RelationalFreeze} [60], \texttt{ClosedLoop} [5]) & $196$ & Contrast--retention curve $\Psi(F)$, multi-rate relay, Kimura slow-rate tail $\alpha_{\mathrm{eff}}=1/(2N_e\bar s)$, mismatch-repair cusp ($d_0<\gamma_q/4$), potential $U(d)$, Maxwell coexistence, modular linkage rescue, trait crowding \\
+\addlinespace[2pt]
+\texttt{lean-reading-\allowbreak{}ceiling/} & 9 modules (\texttt{EqualInput} [47], \texttt{Memory} [33], \texttt{MemoryDepth} [11], \texttt{CladeWeld} [5], \texttt{Certificate} [17], \texttt{ReadingCeiling} [36], \texttt{RoomReading\allowbreak{}Branching} [41], \texttt{NoisyReader} [10], \texttt{QLetter} [38]) & $238$ & Universal equal-input harmonic-mean ceiling, fixed-preference $e^{-2mt}$ forgetting \& $O(\ln L)$ depth cap, coupled binary pair clock \& reversion $<1/2$, clade-averaging root floor, distribution-free four-point certificate \\
+\midrule
+\textbf{Total} & \textbf{25 compiled Lean~4 modules} & \textbf{613} & \textbf{Zero \texttt{sorry}; standard axioms only} \\
+\bottomrule
+\end{tabular}
+\caption{Complete Lean~4 verification manifest across the repository (cross-referenced automatically in \texttt{docs/LEAN\_XREF.md}).}
+\end{table}
+
+\end{document}

@@ -1,13 +1,14 @@
 {
-  "title": "The Addressability Programme (theory_mono-repo): The Addressability Limit, Evolution as Active Geometry, and the BRF2026 Datum Specification",
+  "title": "The Addressability Programme (theory_mono-repo): The Addressability Limit, What Keeps the Tree of Life Readable, and the BRF2026 Datum Specification",
   "upload_type": "software",
   "version": "0.1.0-pre",
   "publication_date": "2026-11-24",
-  "description": "Canonical public record of the Addressability Programme: Paper I (The Addressability Limit), Paper II (Evolution as Active Geometry: Descent Under the Addressability Limit), The Structured Addressability Limit note, BRF2026 datum specification sheet (Draft 0.2), 11 downstream Lean 4 modules (179 theorems, zero sorry, standard axioms), 31 pre-registered verdict rows (PREREG00-27) with tamper-evident hashes, machine-readable bands.yaml contract, 5-minute toy-to-real calibration harness, and offline interactive field guide.",
+  "description": "Canonical public record of the Addressability Programme: Paper I Version 3 (The Addressability Limit: Capacity Bounds for Recording Branching Histories in Metric Spaces), Paper II Version 6 / bioRxiv v3 (What Keeps the Tree of Life Readable: Evolution as Active Recording Geometry) with Supplement S1, The Structured Addressability Limit note, BRF2026 datum specification sheet (Draft 0.2), 25 Lean 4 modules (613 theorems and lemmas across lean-modules/, lean-closed-loop/, and lean-reading-ceiling/, zero sorry, standard axioms), 31 indexed pre-registered verdict rows (PREREG00-27) plus PREREG28 with tamper-evident hashes (217 hashed files), machine-readable bands.yaml contract, 5-minute toy-to-real calibration harness, and offline interactive field guide.",
   "creators": [
     {
       "name": "Fenn, Rohit",
-      "affiliation": "Sentry Bio, Inc., USA"
+      "affiliation": "Sentry Bio, Inc., USA",
+      "orcid": "0009-0001-9221-7199"
     },
     {
       "name": "Fenn, Amit",
@@ -19,6 +20,7 @@
     "metric geometry",
     "packing entropy",
     "Lean 4",
+    "active recording geometry",
     "active geometry",
     "phylogenomics",
     "BRF2026",

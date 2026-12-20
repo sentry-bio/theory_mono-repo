@@ -33,8 +33,11 @@ jobs:
       - name: Verify tamper-evident registered record hashes (Task T3)
         run: python3 build/check_record.py
 
-      - name: Verify Lean static invariants and Challenges parity (Task T1 static)
-        run: python3 lean-modules/verify_ci.py
+      - name: Verify Lean static invariants and Challenges parity (foundations, closed-loop & reading-ceiling)
+        run: |
+          python3 lean-modules/verify_ci.py
+          python3 lean-closed-loop/check_sorry.py
+          python3 lean-reading-ceiling/check_sorry.py
 
       - name: Verify Papers <-> Lean cross-references (Task T5)
         run: python3 build/check_lean_xref.py --check-only
@@ -48,9 +51,12 @@ jobs:
           paper1/paper1_vG.tex
           paper1/paper1_vGh.tex
           paper1/paper1_v3.tex
+          paper1/addressability_limit_v3.tex
           paper1/structured-addressability-note_vG.tex
           paper2/paper2_vG.tex
           paper2/paper2_v3.tex
+          paper2/paper2_v6.tex
+          paper2/paper2_supplement_v6.tex
           brf2026/BRF2026_spec_sheet.tex
 
       - name: Run 5-minute Toy-to-Real Calibration Harness (Artifact 10)
@@ -80,3 +86,31 @@ jobs:
 
       - name: Run verify_ci.py static + axiom-log gate
         run: python3 lean-modules/verify_ci.py
+
+  lean-closed-loop-build:
+    name: Lean 4 Closed-Loop Dynamics Build & Axiom Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    if: github.event_name == 'push' || github.event_name == 'pull_request'
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Lean 4 toolchain and Mathlib olean cache (lean-closed-loop)
+        uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean-closed-loop
+          auto-config: false
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: false
+          test: false
+          lint: false
+
+      - name: Build 5 closed-loop modules, audit axioms, and verify Challenges parity
+        run: ./lean-closed-loop/ci.sh
+
+      - name: Build 9 reading-ceiling, memory & certificate modules (reusing Mathlib cache), audit axioms, and verify Challenges parity
+        run: |
+          mkdir -p lean-reading-ceiling/.lake
+          ln -sfn ../../lean-closed-loop/.lake/packages lean-reading-ceiling/.lake/packages
+          ./lean-reading-ceiling/ci.sh
