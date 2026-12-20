@@ -16,6 +16,10 @@ __pycache__/
 build/Gf/*.log
 build/Gh/*.log
 build/v3/*.log
+build/v6/*.log
+
+# local scratch / unreviewed draft folders
+Claude outputs/
 
 # Lean build products (modules are compiled in the kernel repository)
 .lake/

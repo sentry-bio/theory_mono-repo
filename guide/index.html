@@ -397,7 +397,7 @@
       <h2>The Active Geometry Phase Diagram &amp; Rate-Tail Horizon</h2>
     </div>
     <p class="panel-desc">
-      Both walls meet on one line — <strong>The Addressability Corridor</strong>: <strong>2&rho; &lt; &beta; &le; &eta;&thinsp;c&thinsp;h<sub>pack</sub>(M)</strong>. Below <em>2&rho;</em>, stochastic forgetting erases ancestry; above host capacity <em>C<sub>A</sub> = c&radic;&kappa;</em> (controlled by curvature &kappa; and rate <em>c</em> in Sandbox 1), geometric crowding collides deep cousins. Inside the teal corridor, <code>RateTail.lean</code> proves the strict exponent gap <strong>1 / (2(a + 1)) &lt; 1 / (a + 2)</strong>.
+      Both walls meet on one line — <strong>The Addressability Corridor</strong>: <strong>2&rho; &lt; &beta; &le; C<sub>A</sub>(M, c) &le; c&thinsp;h<sub>pack</sub>(M)</strong> (with realized sub-corridor &le; &omega;&thinsp;C<sub>A</sub>). Below <em>2&rho;</em>, stochastic forgetting erases ancestry; above host capacity <em>C<sub>A</sub> = c&radic;&kappa;</em> (controlled by curvature &kappa; and rate <em>c</em> in Sandbox 1), geometric crowding collides deep cousins. Inside the teal corridor, <code>RateTail.lean</code> proves the strict exponent gap <strong>1 / (2(a + 1)) &lt; 1 / (a + 2)</strong>.
     </p>
 
     <div class="controls">
@@ -410,7 +410,7 @@
         <input id="sl-rho" type="range" min="0.04" max="0.80" step="0.02" value="0.22">
       </div>
       <div class="ctrl">
-        <label><span>Audit efficiency &eta;</span><strong id="val-eta">0.80</strong></label>
+        <label><span>Sub-corridor fraction &omega;</span><strong id="val-eta">0.80</strong></label>
         <input id="sl-eta" type="range" min="0.10" max="1.00" step="0.05" value="0.80">
       </div>
       <div class="ctrl">
@@ -665,7 +665,7 @@ function drawWall2() {
     tagKS.textContent = 'PHASE III: GEOMETRIC CROWDING (β > C_A)';
     tagKS.className = 'warn';
   } else if (beta > capReal) {
-    tagKS.textContent = 'ABOVE REALIZED η·C_A';
+    tagKS.textContent = 'ABOVE SUB-CORRIDOR ω·C_A';
     tagKS.className = 'warn';
   } else {
     tagKS.textContent = 'PHASE II: ACTIVE CORRIDOR';
@@ -746,7 +746,7 @@ function drawWall2() {
   if (capIdeal < maxB - 0.14) {
     ctx.fillStyle = '#b5452a'; ctx.fillText(`Crowding (β > C_A = ${capIdeal.toFixed(2)})`, padL + 8, Math.max(padT + 12, yOf(capIdeal) - 6));
   }
-  ctx.fillStyle = '#0b6e68'; ctx.fillText(`Active Corridor (η·C_A = ${capReal.toFixed(2)})`, padL + 8, Math.min(H - padB - 14, yOf(realClamped * 0.65)));
+  ctx.fillStyle = '#0b6e68'; ctx.fillText(`Active Corridor (ω·C_A = ${capReal.toFixed(2)})`, padL + 8, Math.min(H - padB - 14, yOf(realClamped * 0.65)));
   ctx.fillStyle = '#626b75'; ctx.fillText('Stochastic Amnesia (β ≤ 2ρ)', xOf(0.42), yOf(0.14));
   ctx.fillText('Overwriting rate ρ →', W / 2 - 42, H - 8);
   ctx.save(); ctx.translate(14, H / 2 + 30); ctx.rotate(-Math.PI / 2); ctx.fillText('Branching rate β →', 0, 0); ctx.restore();
@@ -836,7 +836,7 @@ const PREREGS = [
   ['24','NOT_AS_REGISTERED','Audit in mutual information','MI1, MI2, MI4 pass; MI3 FAILS (−0.35 to −0.98 bits).','RETIRED: pooled-colony overfitting bug proved by PREREG25 synthetic control.'],
   ['23b','NOT_AS_REGISTERED','Vertebrate mitogenomes (RefSeq 237)','NOT SUPPORTED AS REGISTERED (truth-set defect: 3 quartets; S1/S2 unresolved).','Zero-parameter prediction within 0.025 for L ≤ 512; W beats U (+0.08–0.125); floor 0.19→0.09 on short edges.'],
   ['25','PARTIAL','Within-colony MI audit (intMEMOIR)','NOT AS REGISTERED on full rule (W1, W2, W4_ns PASS both splits; W3, W4_acc miss).','Null-subtracted MI closes g = 1–4 (+0.034 to −0.166); LOO closes g = 3–4, isolating −0.09 g = 1 residual.'],
-  ['26','PARTIAL','4-mer Atlas horizon & Archaea diagnostic','NOT AS REGISTERED (A1 PASSES all 4 clauses; A2/A3 fail; centroid_lw retired for leak).','Pairwise horizon t_0.75 = 0.105 (ρ = −0.929); raw LOO centroids 0.85–0.92 to t = 1.45; Archaea 2× anisotropic (eff. rank 33.2 vs 67.3).'],
+  ['26','PARTIAL','4-mer Atlas horizon & Archaea diagnostic','NOT AS REGISTERED (A1 PASSES all 4 clauses; A2/A3 fail; centroid_lw retired for leak).','Pairwise horizon t_0.75 = 0.105 (r_s = −0.929); raw LOO centroids 0.85–0.92 to t = 1.45; Archaea 2× anisotropic (eff. rank 33.2 vs 67.3).'],
   ['27','PARTIAL','Two Faces of Heredity (Wright–Fisher)','NOT AS REGISTERED (each arm missed one threshold by 0.01–0.04).','Eigen flip flips both faces (master 0.318→0, genealogy 0.334→0.771); purifying selection compresses coalescent 11.6× (Q2 at low μ, rescue at high μ).']
 ];
 

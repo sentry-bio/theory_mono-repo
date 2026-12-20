@@ -1,6 +1,6 @@
 {
   "seed": 42,
-  "elapsed_sec": 3.83,
+  "elapsed_sec": 2.94,
   "wall1_geometry": {
     "depths": [
       3,
@@ -263,6 +263,26 @@
       },
       "coalescent_compression_ratio": 3.84
     },
+    "passed": true
+  },
+  "conservation_architecture": {
+    "gradient_flow_max_err": 1.1e-12,
+    "dna_d0": 0.04,
+    "maxwell_ratio_r_over_rcrit": 3.6268,
+    "maxwell_well_residual": 2.31e-16,
+    "dU_fwd_1p5_to_10x": [
+      4.634e-05,
+      0.001628
+    ],
+    "dU_rev_1p5_to_10x": [
+      0.0004753,
+      0.0003214
+    ],
+    "modular_rescue_gamma_wt_at_L1e9": 0.4909,
+    "single_block_gamma_wt_at_L1e5": 2.77e-85,
+    "state_eq_max_err": 1.36e-19,
+    "psi_opt": 0.033834,
+    "pareto_strictly_decreasing": true,
     "passed": true
   },
   "all_passed": true

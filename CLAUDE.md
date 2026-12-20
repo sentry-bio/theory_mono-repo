@@ -35,7 +35,7 @@ Every branching historical medium is squeezed between stochastic forgetting ($2\
 
 | Kind | Where it lives | What makes it so |
 | --- | --- | --- |
-| **Proved** | `lean-modules/`, the kernel repository (`sentry-bio/addressability-limit`) | Machine-checked in Lean 4; zero `sorry`; axioms limited to `propext`, `Classical.choice`, `Quot.sound` |
+| **Proved** | `lean-modules/`, `lean-closed-loop/`, `lean-reading-ceiling/`, the kernel repository (`sentry-bio/addressability-limit`) | Machine-checked in Lean 4; zero `sorry`; axioms limited to `propext`, `Classical.choice`, `Quot.sound` |
 | **Registered** | `registrations/`, `experiments/` | Written, dated, and hashed before the data; verdict scored strictly by the registered rule; readings kept separate |
 | **Measured, not registered** | Datum validation runs (e.g., Base Map v1.0 report) | Reproducible from a script and hashed data, but with no prior registration |
 | **Stated** | Papers, the note, schematic figures, named hypotheses | Argued or cited from the classical literature, not machine-checked here |
@@ -47,19 +47,20 @@ Every claim you write states its kind. Never promote a claim to a higher row by 
 
 Read the indexes before anything else, and only what your task touches:
 
-1. `README.md`: the inequality, the Addressability Corridor, the four documents, reading order, and build commands.
-2. `LEDGER.md`: the Master Epistemic Ledger uniting formal claims (`F01`–`F15`), all 31 empirical rows (`PREREG00–27`), retired estimators, BRF2026 bands, and the 7 open items.
-3. `bands.yaml` and `STATUS.md`: the machine-readable nine-band contract and computed five-rung status ladder.
-4. `brf2026/BRF2026_spec_sheet.tex`: the authoritative prose contract for the nine bands and open items.
-5. `registrations/README.md` and `registrations/record_index.tsv`: the 31 verdict rows (`PREREG00–27`). Read verdicts verbatim.
-6. `lean-modules/INTEGRATION.md` and its addenda (`2026-10-14`, `2026-11-21`).
-7. Only then the papers (`paper1/paper1_v3.tex`, `paper2/paper2_v3.tex`, `paper1/structured-addressability-note_vG.tex`, plus archival `vGh`/`vG`), and only the sections your task touches.
+1. `README.md`: the inequality, the Addressability Corridor, the four-layer architecture, canonical documents, and build commands.
+2. `LEDGER.md`: the Master Epistemic Ledger uniting formal claims (`F01`–`F23`, 613 theorems and lemmas), all 31 indexed empirical rows (`PREREG00–27`) plus `PREREG28` (`RESULTS_PREREG28.md`), retired estimators, BRF2026 bands, and the open frontier.
+3. `docs/BIOLOGY_DICTIONARY.md`: exact mapping from the pure-math Lean 4 core (and its three-tier conservation architecture) onto evolutionary biology (Paper II v6), with future engineered/continual-learning extensions scoped in `docs/PAPER_III_BLUEPRINT.md`.
+4. `bands.yaml` and `STATUS.md`: the machine-readable nine-band contract and computed five-rung status ladder.
+5. `brf2026/BRF2026_spec_sheet.tex`: the authoritative prose contract for the nine bands and open items.
+6. `registrations/README.md` and `registrations/record_index.tsv`: the 31 verdict rows (`PREREG00–27`). Read verdicts verbatim.
+7. `lean-modules/INTEGRATION.md` (with addenda), `lean-closed-loop/README.md`, and `lean-reading-ceiling/README.md`.
+8. Only then the papers (canonical `paper1/addressability_limit_v3.tex`, `paper2/paper2_v6.tex` + `paper2/paper2_supplement_v6.tex`, and `v0.1.0-pre` `paper1_v3.tex`/`paper2_v3.tex`/`vGh`/`vG`), and only the sections your task touches.
 
-Key repository facts (24 November 2026):
-- `lean-modules/ActiveGeometry/` holds **11 downstream Lean 4 modules (179 theorems/lemmas)** compiled against `sentry-bio/addressability-limit` (Lean `4.34.0-rc1`, pinned Mathlib `51c80a99cdb5`), zero `sorry`, standard axioms only.
-- `lean-modules/Challenges/` holds the exact twin statements with proofs replaced by `sorry` for independent verifiers. Those `sorry`s are deliberate; zero `sorry`s are allowed outside `Challenges/`.
-- `registrations/` holds `PREREG00–27` (31 verdict rows) plus tamper-evident `RECORD_HASHES.tsv` and `record_index.tsv`. `experiments/` holds runs from `PREREG17` onward (plus `horizon-A`); `PREREG00–16` experiment folders are imported locally by a human via `tools/import_prereg00-16.sh` (Decision D13).
-- `build/` holds derivation scripts (`make_gf.py`, `make_gh.py`, `note_inventory.py`), automated auditors (`check_ledger.py`, `check_bands.py`, `check_record.py`, `check_lean_xref.py`), and compiled PDFs with `GF_HASHES.txt`.
+Key repository facts (December 2026; immutable empirical lock `v0.1.0-pre` from 24 November 2026):
+- `lean-modules/ActiveGeometry/` holds **11 Part I foundation modules (179 theorems/lemmas)**, `lean-closed-loop/ClosedLoop/` holds **5 Part II closed-loop & conservation modules (196 theorems)**, and `lean-reading-ceiling/` holds **9 Part III reading-ceiling, epistatic-memory & certificate modules (238 theorems/lemmas)** — **25 modules / 613 theorems and lemmas total**, all compiled against Lean `4.34.0-rc1` and pinned Mathlib `51c80a99cdb5`, zero `sorry`, standard axioms only.
+- `lean-modules/Challenges/`, `lean-closed-loop/Challenges/`, and `lean-reading-ceiling/Challenges/` hold exact twin statements with proofs replaced by `sorry` for independent verifiers. Those `sorry`s are deliberate; zero `sorry`s are allowed outside `Challenges/`.
+- `registrations/` holds `PREREG00–27` (31 indexed verdict rows, 208 locked files) plus `PREREG28` and `RESULTS_PREREG28.md` (bringing `RECORD_HASHES.tsv` to 217 hashed files), `record_index.tsv`, and `drafts/DRAFT_PREREG34_r232_lead_and_certificate.md`. `experiments/` holds runs from `PREREG17` through `PREREG28` (plus `horizon-A`); `PREREG00–16` experiment folders are imported locally by a human via `tools/import_prereg00-16.sh` (Decision D13).
+- `build/` holds derivation scripts (`make_gf.py`, `make_gh.py`, `note_inventory.py`), automated auditors (`check_ledger.py`, `check_bands.py`, `check_record.py`, `check_lean_xref.py`, `check_public_boundary.py`), and compiled PDFs with SHA-256 manifests (`V3_RELEASE_HASHES.txt`, `V6_HASHES.txt`, `V3_HASHES.txt`, `GF_HASHES.txt`).
 - `calibration/` (`run_calibration.py`) and `guide/` (`index.html`) are the zero-download cross-domain gateway.
 
 ## The nine bands (authoritative prose in `brf2026/BRF2026_spec_sheet.tex`; machine contract in `bands.yaml`)
@@ -131,7 +132,10 @@ python3 build/check_ledger.py
 python3 build/check_bands.py
 python3 build/check_record.py
 python3 build/check_lean_xref.py
+python3 build/check_public_boundary.py
 python3 lean-modules/verify_ci.py
-python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/paper1_v3.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex paper2/paper2_v3.tex brf2026/BRF2026_spec_sheet.tex
+python3 lean-closed-loop/check_sorry.py
+python3 lean-reading-ceiling/check_sorry.py
+python3 paper1/texcheck.py paper1/paper1_vG.tex paper1/paper1_vGh.tex paper1/paper1_v3.tex paper1/addressability_limit_v3.tex paper1/structured-addressability-note_vG.tex paper2/paper2_vG.tex paper2/paper2_v3.tex paper2/paper2_v6.tex paper2/paper2_supplement_v6.tex brf2026/BRF2026_spec_sheet.tex
 python3 calibration/run_calibration.py
 ```

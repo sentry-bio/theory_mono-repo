@@ -1,0 +1,43 @@
+# Lake build for Closed-Loop Active Geometry (Act II formalization).
+#
+# Uses the exact same pinned Lean toolchain (v4.34.0-rc1) and pinned Mathlib revision
+# (51c80a99cdb5e352e0871dae67039335d16e49c6) as `lean-modules/` so these five modules
+# can be integrated directly into `ActiveGeometry` without code changes.
+# Kept in a sibling directory so the locked `v0.1.0-pre` CI in `lean-modules/` remains untouched.
+
+name = "closed_loop_active_geometry"
+defaultTargets = ["ClosedLoopModules"]
+
+[leanOptions]
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "51c80a99cdb5e352e0871dae67039335d16e49c6"
+
+# The five proved Act II modules. `sorry`-free; every theorem strictly on
+# {propext, Classical.choice, Quot.sound} (checked by axcheck/AxiomCheck.lean).
+[[lean_lib]]
+name = "ClosedLoopModules"
+srcDir = "ClosedLoop"
+roots = [
+  "RelationalFreeze",
+  "SelectionRateTail",
+  "MultiRateRecorder",
+  "ClosedLoop",
+  "ConservationLaw",
+]
+
+# Comparator-style challenge files: identical definitions and theorem statements,
+# every proof replaced by `sorry`. Excluded from defaultTargets so `lake build` stays sorry-free.
+[[lean_lib]]
+name = "Challenges"
+roots = [
+  "Challenges.RelationalFreeze",
+  "Challenges.SelectionRateTail",
+  "Challenges.MultiRateRecorder",
+  "Challenges.ClosedLoop",
+  "Challenges.ConservationLaw",
+]

@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-title: "The Addressability Programme (theory_mono-repo): The Addressability Limit, Evolution as Active Geometry, and the BRF2026 Datum Specification"
+title: "The Addressability Programme (theory_mono-repo): The Addressability Limit, What Keeps the Tree of Life Readable, and the BRF2026 Datum Specification"
 message: "If you use these theorems, Lean 4 modules, pre-registered records, or the BRF2026 specification sheet, please cite this release."
 type: software
 version: "0.1.0-pre"
@@ -11,7 +11,7 @@ authors:
     given-names: "Rohit"
     affiliation: "Sentry Bio, Inc., USA"
     email: "research@sentry.bio"
-    # orcid: "TODO: add ORCID before v0.1.0 release"
+    orcid: "https://orcid.org/0009-0001-9221-7199"
   - family-names: "Fenn"
     given-names: "Amit"
     affiliation: "Sentry Bio, Inc., USA"
@@ -23,13 +23,18 @@ keywords:
   - "packing entropy"
   - "Lean 4"
   - "phylogenomics"
+  - "active recording geometry"
   - "active geometry"
   - "BRF2026"
   - "pre-registration"
 abstract: >-
-  Canonical public specification, Lean 4 formalizations, pre-registered empirical ledger
-  (PREREG00-27, 31 verdict rows), calibration harness, and BRF2026 datum specification sheet
-  for the Addressability Programme. Everything rests on the one inequality
+  Canonical public specification, Lean 4 formalizations (25 modules, 613 theorems and
+  lemmas across lean-modules/, lean-closed-loop/, and lean-reading-ceiling/, zero sorry,
+  standard axioms only), pre-registered empirical ledger (PREREG00-27, 31 indexed verdict
+  rows, plus PREREG28; 217 hashed files), calibration harness, and BRF2026
+  datum specification sheet for the Addressability Programme (Paper I v3: The
+  Addressability Limit & Paper II v6 / bioRxiv v3: What Keeps the Tree of Life Readable:
+  Evolution as Active Recording Geometry). Everything rests on the one inequality
   D^{-1} d_S(u, v) - K <= d_M(addr u, addr v) and the Addressability Corridor
   2 rho < beta <= C_A(M, c) <= c h_pack(M).
 # doi: "TODO: mint Zenodo concept DOI after v0.1.0-pre tag and licence review (Decision D10)"

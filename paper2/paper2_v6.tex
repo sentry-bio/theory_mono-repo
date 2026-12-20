@@ -1,0 +1,427 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=0.95in]{geometry}
+\usepackage{mathptmx}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks,colorlinks=false,pdfborder={0 0 0}]{hyperref}
+\usepackage{caption}
+\usepackage{placeins}
+\usepackage{xcolor}
+
+\graphicspath{{figures/theory/}{../figures/theory/}{figures/v5/}{../figures/v5/}{figures/v4/}{../figures/v4/}}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\textfraction}{0.06}
+\renewcommand{\floatpagefraction}{0.78}
+\setcounter{topnumber}{2}
+
+\titleformat{\section}{\normalfont\bfseries\large}{\thesection.}{0.55em}{}
+\titleformat{\subsection}{\normalfont\bfseries}{\thesubsection}{0.55em}{}
+\titlespacing*{\section}{0pt}{1.45ex plus 0.7ex minus .2ex}{0.75ex}
+\titlespacing*{\subsection}{0pt}{1.15ex plus 0.5ex minus .2ex}{0.45ex}
+\setlength{\parindent}{1.35em}\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{0.4pt}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\scshape Fenn \& Fenn}
+\fancyhead[R]{\small\scshape What Keeps the Tree of Life Readable}
+\fancyfoot[C]{\small\thepage}
+\captionsetup{font=footnotesize,labelfont=bf,justification=raggedright,singlelinecheck=false,skip=4pt}
+\setlength{\textfloatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{8pt plus 2pt minus 2pt}
+
+\newcommand{\runin}[1]{\par\smallskip\noindent\textbf{#1}\ \ }
+\newcommand{\claim}[2]{\par\smallskip\noindent\textbf{#1}\ \ {\itshape #2}\par\vspace{2pt}}
+\newcommand{\assump}[1]{\noindent{\small\itshape Assumptions: #1}\par\smallskip}
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{center}
+{\LARGE\bfseries What Keeps the Tree of Life Readable}\\[3pt]
+{\Large\bfseries Evolution as Active Recording Geometry}\\[10pt]
+{\normalsize Rohit Fenn\textsuperscript{1}\ \ and\ \ Amit Fenn\textsuperscript{1}}\\[3pt]
+{\footnotesize\textsuperscript{1}Sentry Bio, Inc., USA \quad $\cdot$ \quad Correspondence: \texttt{research@sentry.bio}}\\[2pt]
+{\footnotesize\itshape December 2026 \quad (Revision v3 of bioRxiv 10.64898/2026.03.09.710612; continuity with v2 in Appendix~\ref{app:continuity}; full 31-verdict record in Supplement~S1)}
+\end{center}
+
+\vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\vspace{5pt}
+
+\noindent\textbf{Abstract.}
+A family tree is a pattern of distances: close relatives differ a little, distant ones differ more. We can read the tree of life from living organisms only where observable distance still rises with true relatedness. Nothing guarantees that rise: at the shallow end, gene exchange pulls close lineages back together; at the deep end, mutation overwrites old differences and small viable design spaces crowd unrelated lineages onto the same states. We call the relationship between true relatedness and observable difference---together with the number of distinguishable states available to a clade---its \emph{recording geometry}. We propose that this geometry is \emph{active}: cellular machinery maintained for present-day purposes solves both ends of the curve by producing \emph{rare change that sticks}. A record requires change (stasis records nothing) and requires the change to endure, pulling in opposite directions: what answers to a shared standard flattens distance and forgets, whereas what answers to its own past locks rare crossings in place and can be read.
+
+We organize this proposal across five features of the distance curve, stating the status of each: (1)~\emph{sites}, where we show in a population-genetic model that fixed single-site preferences forget at least as fast as neutral drift ($O(\ln L)$ depth for every reader), whereas mutually constrained pairs build a slow-clock relay rescued by modular recombination (proved in the model); (2)~\emph{species}, where we show that divergence-gated exchange creates a bistable boundary if and only if tolerated divergence lies below $18.75\%$, consistent with measured bacterial tolerances (proved in a simple model); (3)~\emph{form}, where polynomial design room would force early crowding (a conjecture; limited metabolic-summary evidence); (4)~\emph{readers}, where clade averaging across $83{,}197$ genomes resolves phyla on the exact compositional coordinates where pairwise comparison flattens near genus depth (measured); and (5)~\emph{failure modes}, where chromosomal block structure separates vertical overwriting from horizontal mixing (tested in simulation).
+
+\vspace{4pt}
+\noindent\textbf{Significance.}
+Phylogenetics treats gamma-distributed site rates as a statistical nuisance, microbiology delimits bacterial species with an empirical $95\%$ identity rule, and systematics treats pervasive convergence as a chronic complication. Here we propose that all three reflect one geometric condition: a tree survives only on the rising slope of observable distance against true relatedness, and cellular machinery maintained for present-day survival sets where that rise begins and how far it extends by producing rare change that sticks. Separating exact model proofs, pre-registered genomic audits, and open conjectures yields eight falsifiable tests across molecular evolution, microbial speciation, convergence, and synthetic lineage recording.
+
+\vspace{4pt}
+\noindent{\footnotesize\itshape Keywords: active recording geometry; epistasis; rate heterogeneity; bacterial speciation; mismatch repair; phylogenetic signal; convergent evolution\par}
+
+\vspace{4pt}\noindent\rule{\textwidth}{0.4pt}\vspace{6pt}
+
+% =====================================================================
+\section{Introduction: One Curve, Active Recording Geometry}\label{sec:intro}
+% =====================================================================
+
+A family tree is a pattern of distances: close relatives differ a little, distant ones differ more \cite{darwin1859}. We can read the tree from living organisms only as long as that pattern survives, so that lineages which split earlier still look more different than lineages which split later.
+
+Nothing guarantees this. Mutation adds differences but also overwrites old ones, so distance eventually stops growing. Gene exchange erases differences, so close lineages may never begin to separate. And some features of organisms have so few workable forms that unrelated lineages end up alike. On a passive evolutionary stage---uniform neutral mutation, external single-site preferences, and divergence-blind gene exchange---deep history vanishes behind a logarithmic forgetting horizon and discrete species boundaries never form.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{p2_theory_distance_curve.pdf}
+\caption{\textbf{One curve carries the paper: observable distance between two lineages plotted against how long ago they split.} \emph{1.\ Shallow end:} homologous gene exchange holds pairwise distance flat inside a cohesive species; mismatch repair sets where the rise begins (\S\ref{sec:species}). \emph{2.\ Middle (the readable tree of life):} lineages that split earlier look measurably more different than later ones. Pinned single sites flatten at once, neutral sites overwrite past $t\sim\rho_0^{-1}$, and viable forms are conjectured to crowd early (\S\ref{sec:form}), whereas mutually constrained partner sites (paired stems and packed cores) build a multi-timescale clock relay that keeps the curve rising across deep time (\S\ref{sec:sites}), extended further by clade-averaging and rate-aware readers (\S\ref{sec:readers}). \emph{3.\ Deep end:} the curve flattens again by overwriting, separable from block-structured horizontal mixing (\S\ref{sec:failures}). The figure is schematic: the coupled-pair, neutral, and pinned-site curves illustrate the model regimes, while the form curve and taxonomic rank labels indicate qualitative scale.}
+\label{fig:distance_curve}
+\end{figure}
+
+We call the relationship between true relatedness and observable difference, together with the number of distinguishable states available to a clade, its \emph{recording geometry}. We propose that this geometry is \emph{active}: it is set by machinery the cell uses for present-day purposes---folding stable macromolecules \cite{eigen1971,maynardsmithszathmary1995}, maintaining effective selection across long chromosomes \cite{hillrobertson1966,charlesworth1993}, and policing homologous DNA exchange \cite{rayssiguier1989,vulic1997}. The term organizes the results; the theorems themselves are proved as forgetting rates, metric-packing ceilings, and reader-independent limits \cite{fennfenn2026}. In particular, we make no claim that raw genomes inhabit a curved hyperbolic space (an earlier curvature estimator is explicitly retired in Appendix~\ref{app:continuity}).
+
+One picture carries the whole paper (Figure~\ref{fig:distance_curve}): observable distance between two lineages, plotted against how long ago they split. Seen on one curve, the shallow end and the deep end ask the exact same question twice: \emph{what stops observable distance from tracking relatedness?} Gene exchange stops it at the shallow end; overwriting stops it at the deep end. Between those two flats lies the rising slope---\emph{the tree of life is the rising part of that curve}.
+
+Both ends turn on one physical requirement: \emph{rare change that sticks}. A record needs change (a site or population that never changes records nothing), and it needs the change to endure, and those two demands pull against each other. A paired stem crossing from G--C to A--U is rare and durable; a pair of bacterial lineages passing a homology-gated tipping point is rare and durable. In both cases, what answers to a shared standard flattens distance and forgets, whereas what answers to its own past locks rare crossings in place and can be read.
+
+Each section below addresses one feature of this curve, opening with one concrete biological picture, stating its claims with explicit assumptions, and separating proved bounds from unsettled empirical questions (Table~\ref{tab:spine}). Sites (\S\ref{sec:sites}) and species (\S\ref{sec:species}) carry explicit cellular mechanisms and formal models; organismal form (\S\ref{sec:form}) is presented as a conjecture resting on a counting bound and one indirect metabolic measurement, alongside audits of readers (\S\ref{sec:readers}) and failure modes (\S\ref{sec:failures}) linking gamma-like site rates \cite{yang1994}, bacterial species boundaries near $95\%$ average nucleotide identity (ANI) \cite{fraser2007,bobayochman2017,jain2018}, and phenotypic convergence \cite{sandersondonoghue1989,wagner2000}. The reader results of \S\ref{sec:readers} are implemented in Biosphere Atlas (specification sheet in \texttt{brf2026/BRF2026\_spec\_sheet.pdf} \cite{brf2026}).
+
+\begin{table}[ht]
+\centering\footnotesize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.85cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{4.20cm}>{\raggedright\arraybackslash}p{3.50cm}@{}}
+\toprule
+\textbf{Section} & \textbf{Concrete picture} & \textbf{Effect on the curve} & \textbf{Status} \\
+\midrule
+\textbf{Sites} (\S\ref{sec:sites}) & A lone required G versus a G--C / A--U stem & Pinned sites flatten at once; paired sites keep the curve rising far longer & Proved in the model \\
+\textbf{Species} (\S\ref{sec:species}) & Two strains swapping DNA until the cell rejects DNA that is too different & Sets where the rise begins; past the tipping point it does not fall back & Proved in a simple model; onset tied to measured tolerance \\
+\textbf{Form} (\S\ref{sec:form}) & Many sequences, few workable designs & For form, the curve flattens early & Conjecture (counting bound; evidence limited) \\
+\textbf{Readers} (\S\ref{sec:readers}) & $83{,}197$ genomes, the same $136$ numbers, two ways of reading & The curve looks flatter or steeper depending on the reader & Measured \\
+\textbf{Failure modes} (\S\ref{sec:failures}) & More sequence helps, or it does not and errors come in blocks & Tells flattening from horizontal mixing & Tested in simulation \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Spine of the paper.} Two scales carry cellular mechanisms and formal models (\S\S\ref{sec:sites}--\ref{sec:species}), one is framed as a conjecture (\S\ref{sec:form}), and two evaluate readers and failure modes (\S\S\ref{sec:readers}--\ref{sec:failures}).}
+\label{tab:spine}
+\end{table}
+
+% =====================================================================
+\section{Five Features of the Distance Curve}\label{sec:results}
+% =====================================================================
+
+Throughout, a $q$-letter sequence of length $L$ ($q=4$ and saturation ceiling $\gamma_q=(q-1)/q=3/4$ for DNA) mutates at per-site rate $\mu$, losing ancestral correlation $F(t)=e^{-\rho t}$ at neutral rate $\rho_0=\mu/\gamma_q$ across a split of depth $t$ and internal branch duration $\tau$ (in expected substitutions per site). Effective population size is $N_e$, pairwise divergence is $d=1-\mathrm{ANI}$, and $r_s$ denotes Spearman rank correlation.
+
+% ---------------------------------------------------------------------
+\subsection{Sites: Two kinds of conservation}\label{sec:sites}
+% ---------------------------------------------------------------------
+
+\noindent\emph{Conservation comes in two kinds, and only one of them keeps history. (Status: proved in the model.)}
+
+\runin{The picture.} Take one position in a ribosomal RNA. If the cell needs a G there and nothing else, then every time a mutation changes it, selection changes it back. The site looks well conserved, and it tells us nothing about history, because every lineage carries the same letter for the same reason.
+
+Now take two positions that pair in a stem. The cell does not care whether they read G--C or A--U, only that they match. Once in a long while a lineage crosses from one pairing to the other, and then it stays there---\emph{rare change that sticks}. That crossing is a mark that all its descendants inherit. A billion years later, you can still read which side of the crossing each lineage is on.
+
+The first kind of conservation holds every lineage to the same answer. The second holds each lineage to its own earlier choice. On the distance curve (Figure~\ref{fig:distance_curve}), the first flattens almost at once and the second keeps rising for a very long time.
+
+\claim{Claim 1: a fixed preference forgets (proved in the model).}{A site held to a preferred letter loses the memory of its ancestor at least as fast as a neutral site does.}
+The reason is that leaving the preferred letter is rare under Kimura's fixation factor $K(x)=x/(1-e^{-x})$ \cite{kimura1962}, whereas returning to it is fast, and because $K(x)+K(-x)=x\coth(x/2)\ge2$, leaving and returning are together never slower than neutral drift (Figure~\ref{fig:memory}A). If $m>0$ is the slowest direct mutation rate between any two letters, two lineages that started on different letters become indistinguishable in total variation at rate $2m$ or faster ($2e^{-2mt}$). This holds for any strength of selection and for preferences or population sizes that shift over time, extending Kondrashov and colleagues' constant-selection finding \cite{kondrashov2010} to arbitrary alphabets and every phylogenetic reader. Moreover, pinning a site to skewed equilibrium frequencies $\pi$ crushes every equal-input reader's per-site information ceiling, $(\tau/t)^2\sum_{i<j}\frac{2\pi_i\pi_j}{\pi_i+\pi_j}\le\frac{q-1}{2}(\tau/t)^2$ (Paper~I \cite{fennfenn2026}, Theorem~5.11; $2p(1-p)$ on two letters), breeding homoplasy and long-branch attraction \cite{lartillot2007,szantho2023}. As a result, no reader of $L$ fixed-preference sites can resolve a split deeper than a multiple of $\ln L$.
+
+\assump{independent sites, direct mutation between every pair of letters, weak mutation ($N_e\mu\ll1$).}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{p2_theory_memory.pdf}
+\caption{\textbf{Two kinds of conservation: fixed preferences accelerate erasure, whereas mutually constrained pairs remember and resist reversion.} \emph{A.} Retained ancestral difference versus scaled time $\mu t$. Because $K(x)+K(-x)\ge2$, fixed preferences push decay left of neutrality ($\le e^{-2\mu t}$, rust), trapping every reader behind $O(\ln L)$, whereas mutually constrained binary pairs slow relaxation exponentially as $\rho(s)=2\mu\,x/(e^x-1)$ ($x=2N_es$). \emph{B.} Probability of showing the ancestral letter after a substitution ($2N_es=4$). Fixed preferences snap back to $(1+e^{-x})^{-1}\approx0.98$ (rust); a two-letter coupled pair stays strictly below $1/2$ (teal), and a four-letter pair declines toward $1/4$ as adapted partners drift across equivalent matched states (dash-dotted blue).}
+\label{fig:memory}
+\end{figure}
+
+\claim{Claim 2: a matched pair remembers (proved for two letters).}{Two sites that must match forget far more slowly, and more slowly still the stronger their interaction.}
+Because both matched states remain equally viable, each site keeps its marginal alphabet open. To cross from one matched pair to the other, a lineage must pass through a mismatched intermediate that selection opposes with cost $s$ \cite{kimura1985,stephan1996,povolotskayakondrashov2010}; once there, partner adaptation and reversion occur at the same fast rate $\mu K(2N_es)$, locking in the new pair half the time. Writing $x=2N_es$, exact eigendecomposition gives the slow forgetting rate:
+\[
+\rho(s)\;=\;\rho_0\,\frac{x}{e^x-1},\qquad x=2N_es
+\]
+($\rho_0=\mu/\gamma_2=2\mu$), which falls roughly $e$-fold for each unit of $x$ (Figure~\ref{fig:memory}A). After a crossing, the chance of seeing the ancestral letter again stays strictly below $1/2$---and declines further on four letters as adapted partners drift \cite{pollock2012,mccandlish2016}---whereas at a fixed-preference site it snaps rapidly toward $(1+e^{-x})^{-1}$ (Figure~\ref{fig:memory}B). Paired sites act as correlated witnesses (stationary matched weight $w=(1+e^{-x})^{-1}\in[\tfrac12,1)$), paying a factor-of-two redundancy tax for an exponential memory gain.
+
+\assump{two letters, equal mutation rates, weak mutation ($N_e\mu\ll1$). A 16-state four-letter pair stays within $18\%$ of the same formula across $x\in(0,12]$ in numerical checks.}
+
+\claim{Claim 3: a spread of interaction strengths gives a spread of clocks (proved for the contrast reader).}{A site that never changes records nothing, so slower is not always better; a spread of pair couplings builds a clock for every depth.}
+At a single site retaining ancestral correlation $F=e^{-\rho t}$, constant-variance pairwise contrast satisfies $t^2 I=\tau^2 F^4(\ln F)^2$ \cite{townsend2007} (Paper~I, Proposition~5.9), vanishing at stasis ($F=1$) and erasure ($F\to0$) and peaking at $F^*=e^{-1/2}\approx61\%$ (Figure~\ref{fig:tradeoff}A); a rate-aware maximum-likelihood reader shifts that peak into the $90$--$97\%$ conservation band ($1-F^*_{\mathrm{ML}}\asymp\sqrt{\tau/t}$) \cite{goldman1998,fischersteel2009,townsendsutekle2012} while still dropping to zero at $F=1$. Because $xe^{-x}<x/(e^x-1)<(1+x)e^{-x}$, a genome carrying pairs of many strengths builds a geometric relay of clocks across deep time (Figure~\ref{fig:tradeoff}B; cf.\ Arrhenius synaptic cascades \cite{fusi2005,bennafusi2016}). If interaction strengths are exponentially distributed with mean $\bar s$, the slow end of the rate distribution follows a power law $p(\rho)\propto\rho^{\alpha_{\mathrm{eff}}-1}$ with $\alpha_{\mathrm{eff}}=1/(2N_e\bar s)$ (or $k/(2N_e\bar s)$ up to logarithmic factors for $\mathrm{Gamma}(k)$ barriers), lifting readable depth from $\ln L$ to a power law \cite{martynsteel2012} (Paper~I, Proposition~5.4):
+\[
+t^*\;\propto\;L_{\mathrm{pairs}}^{\gamma},\qquad \gamma\;=\;\frac{2N_e\bar{s}}{1+4N_e\bar{s}}\;<\;\frac{1}{2}.
+\]
+The exponent stays strictly below $1/2$ because no assignment of rates across independent sites can read past $O(\tau\sqrt{L})$ at fixed internal branch $\tau$ (Paper~I, Theorems~5.6 and~5.11, holding for every reader under equal-input substitution). The exponent $\gamma$ itself is proved for a rate-weighted contrast reader; for a likelihood reader it is expected but not yet proved.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{p2_theory_tradeoff.pdf}
+\caption{\textbf{Single-site limits, the coupled-pair clock relay, and modular linkage rescue.} \emph{A.} Normalized signal versus retention $F=e^{-\rho t}$. Pairwise contrast ($t^2 I=\tau^2 F^4(\ln F)^2$, solid) peaks at $61\%$; exact four-letter quartet likelihood ($\tau/t_0=0.02$, dotted) peaks at $94\%$ where rRNA stems live; both vanish at stasis ($F=1$). \emph{B.} Neutral or fixed-preference sites read one shallow band (dashed), while Kimura-filtered coupled pairs form a multi-scale relay spanning four decades of depth. \emph{C.} Deep-time reading exponent $\gamma$ ($t^*\propto L_{\mathrm{pairs}}^\gamma$) versus genome length $L/\ell_b$. Fixed linked blocks collapse to $\ln L$ under background selection (grey); modular recombination in bounded blocks ($n_b=L/\ell_b$) holds $N_e$ and $\gamma$ invariant (teal).}
+\label{fig:tradeoff}
+\end{figure}
+
+\claim{Claim 4: modular recombination protects the clock relay on long chromosomes (proved in the model).}{Partitioning a genome into bounded recombining blocks holds effective population size and the deep-time reading exponent invariant as genome length grows.}
+Maintaining a functional type is a product across sites whereas reading genealogy is a sum---an opposition confirmed in pre-registered Wright--Fisher simulations ($N=128$) where crossing Eigen's error threshold \cite{eigen1971,leuthausser1987} collapsed master-sequence occupancy while unlocking quartet genealogy recovery, and linked purifying selection compressed coalescent depth up to $21.6$-fold \cite{charlesworth1993}. On a non-recombining chromosome, linked background selection erodes $N_e(L)=N_0e^{-c_0\mu L}$ exponentially with length and drives $\gamma\to0$; modular recombination in $n_b=L/\ell_b$ blocks of bounded length $\ell_b$ \cite{hudsonkaplan1995} cancels $L$ identically ($N_e=N_0e^{-\kappa_0\mu\ell_b}$) and keeps $\gamma$ positive (Figure~\ref{fig:tradeoff}C).
+
+\runin{What this would explain.} (i) \emph{Where deep signal sits:} the deepest splits of life were read from paired rRNA stems and packed catalytic cores \cite{woese1987}, which are conserved in the second sense and sit on likelihood's $90$--$97\%$ crest. (ii) \emph{Why site rates have a long slow tail:} a spread of coupling strengths generates one directly \cite{yang1994}. (iii) \emph{Why some substitutions stick:} changes at coupled sites resist reversal, whereas departures from a fixed preference are undone \cite{mccandlish2016}. (iv) \emph{Why ancient domains resolve while short, old radiations form ``bushes'':} proportional internal branches ($\tau=\theta t$) stay readable across an exponential span, whereas fixed short stems hit the $\tau\sqrt{L}$ ceiling \cite{rokascarroll2006}.
+
+\runin{What the model does not settle.} Two quantitative gaps stand out openly---and the first may be a testable finding in its own right. First, \emph{the size of $\alpha$ and the two-population question:} empirically fitted values of $\alpha\in[0.2,1]$ imply $2N_e\bar s\in[1,5]$ under an exponential barrier law---weak coupling, whereas stems and cores appear strongly constrained. Either the spread of strengths is non-exponential, or the bulk of a gene's rate distribution and the true carriers of deep history (strongly coupled pairs) are \emph{different populations of sites}. Second, \emph{what fitted rates measure:} a pinned site also substitutes rarely, so it enters the slow tail of a fitted rate distribution without carrying deep signal; rate alone cannot tell the two kinds of conservation apart. Single-block clonal genomes ($n_b=1$, mitochondria and \emph{Buchnera}), high-$N_e\mu$ tunneling ($\sim2\mu^2/s$ \cite{kimura1985,stephan1996}), intragenic recombination splitting segregating partners, multi-step codon paths, and covarion shifts \cite{lopez2002} also lie outside the weak-mutation pair model.
+
+\runin{One test on existing data.} Ribosomal RNA has a known secondary structure separating paired stems from unpaired loops, and RNA doublet substitution models distinguish \emph{strict double-flips} (such as $\mathrm{G\text{--}C}\leftrightarrow\mathrm{C\text{--}G}$ or $\mathrm{U\text{--}A}$, which must cross a mismatched intermediate) from pair changes that can step through a tolerated $\mathrm{G\text{--}U}$ wobble intermediate ($\mathrm{G\text{--}C}\leftrightarrow\mathrm{G\text{--}U}\leftrightarrow\mathrm{A\text{--}U}$) \cite{schoniger1994,tillier1998,savill2001}. Evaluated on an independent protein-based reference tree against equally rare unpaired changes as the control, strict double-flips should exhibit fewer reversals and carry more signal for deep splits than changes that can pass through $\mathrm{G\text{--}U}$ or equally rare unpaired changes; the opposite result would count against the model.
+
+% ---------------------------------------------------------------------
+\subsection{Species: Where the rise begins}\label{sec:species}
+% ---------------------------------------------------------------------
+
+\noindent\emph{Recombination protects deep clocks, but it must shut off with divergence before a permanent branch can form. (Status: proved in a simple model; onset tied to measured tolerance.)}
+
+\runin{The picture.} Picture two bacterial strains swapping DNA across those exact same $n_b=L/\ell_b$ recombining blocks. As long as they trade freely, every stretch of the chromosome carries a different family tree; averaged across the genome, all individuals sit equidistant from one another in a rewritable star, and the distance curve stays flat at the shallow end (Figure~\ref{fig:distance_curve}). Saving the deep clock with ungated recombination would erase species boundaries at the shallow end.
+
+Now put mismatch repair at the door. Each cell checks incoming DNA not against an external blueprint, but against what its own genome already carries \cite{rayssiguier1989,vulic1997,majewski2000,fraser2007}. Once two subpopulations drift past a critical sequence difference, the repair complex aborts heteroduplexes, exchange shuts down, and the crossing sticks---the shallow-end twin of \emph{rare change that sticks}. The exact same $n_b$ blocks that were scrambling history inside a species freeze into independent witnesses of a permanent branch, whose Pamilo--Nei gene-tree concordance climbs monotonically from $\tfrac13$ to $1$ as $1-\tfrac23e^{-T}$ \cite{hennig1966,pamilonei1988,maddison1997}.
+
+\claim{Claim 5: discrete species require a sharp homology gate (proved in a simple model).}{Pairwise divergence separates into a cohesive species cloud and diverged branches if and only if tolerated divergence lies below $18.75\%$ on DNA.}
+When homologous exchange falls exponentially with divergence $d$ over tolerance scale $d_0$, $R_{\mathrm{ex}}(d)=r_0e^{-d/d_0}$, mean-field pairwise divergence obeys downhill gradient flow $\dot d=-U'(d)$ on a potential function $U(d)$ (Figure~\ref{fig:landscape}):
+\[
+\frac{dd}{dt}\;=\;2\mu\Bigl(1-\frac{d}{\gamma_4}\Bigr)-r_0\,d\,e^{-d/d_0},\qquad U(d)\;=\;-2\mu\Bigl(d-\frac{d^2}{2\gamma_4}\Bigr)-r_0d_0(d+d_0)\,e^{-d/d_0}.
+\]
+Factoring out $r_0(1-d/\gamma_4)$ isolates the cohesion curve $h(d)=de^{-d/d_0}/(1-d/\gamma_4)$, whose derivative changes sign on the quadratic $d^2-\gamma_4d+\gamma_4d_0$ with discriminant $\gamma_4(\gamma_4-4d_0)$. Above $d_0\ge\gamma_4/4=3/16=18.75\%$, $U(d)$ is a single bowl at every exchange rate and no species boundary can form. Below $18.75\%$, the ratio $r_0/\mu$ yields three phases: clonal divergence ($r_0<r_{\mathrm{crit}}$, including obligate endosymbionts like \emph{Buchnera}), a bistable speciation band ($r_{\mathrm{crit}}<r_0<r_{\mathrm{star}}$) with cohesive equilibrium $d_-$, tipping point $d_+$, and diverged branch $d_{\mathrm{tree}}$, and a communal star ($r_0>r_{\mathrm{star}}$). Crossing $d_+$ is irreversible in the deterministic flow, and a unique exchange rate $r_{\mathrm{Maxwell}}$---where the species well and the diverged-lineage well have equal depth ($U(d_-)=U(d_{\mathrm{tree}})$), analogous to a Maxwell phase-coexistence point---separates metastable species (shallower than the diverged state) from globally stable ones. Under finite-population drift (noise variance $\sigma^2$), the expected waiting time for random drift to push a cohesive species across the barrier grows exponentially with population size, block count, and barrier height, $\tau_{\mathrm{spec}}\propto\exp(N_en_b\Delta U_{\mathrm{fwd}}/\sigma^2)$ (a one-dimensional Kramers barrier-escape benchmark), using the exact same $N_e$ and $n_b$ as \S\ref{sec:sites}.
+
+\assump{single genome-wide scalar divergence $d$, independent uniform blocks, exponential recombination decline, deterministic mean-field flow (with 1-D Kramers benchmark for finite-population drift).}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\textwidth]{p2_theory_landscape.pdf}
+\caption{\textbf{Bacterial speciation as a divergence-gated cusp.} \emph{A.} Potential $U(d)$ ($\dot d=-U'(d)$) at pooled tolerance $d_0=2.2\%$, showing cohesive species (left circles), tipping point $d_+$ (triangles), and diverged lineages (right circle) shifting from metastable ($2.5\,r_{\mathrm{crit}}$) through equal-depth coexistence ($r_{\mathrm{Maxwell}}\approx6.45\,r_{\mathrm{crit}}$) to globally stable ($12\,r_{\mathrm{crit}}$). Inset: $d_0\ge18.75\%$ leaves a single bowl with no species barrier. \emph{B.} Within-species identity ($1-d_-$) and tipping point ($1-d_+$) against $r_0/r_{\mathrm{crit}}$. Measured tolerances ($d_0=1.7$--$2.4\%$ \cite{fraser2007}) yield onset at $97.5$--$98.3\%$ ANI by construction; raising exchange tightens $1-d_-$ while lowering $1-d_+$ across the observed $90$--$98\%$ gene-flow band (blue). \emph{C.} Forward splitting ($\Delta U_{\mathrm{fwd}}$) and reverse merging ($\Delta U_{\mathrm{rev}}$) barriers cross uniquely at $r_{\mathrm{Maxwell}}$.}
+\label{fig:landscape}
+\end{figure}
+
+\runin{What this would explain---and a paired comparative prediction.} Converting empirical bacterial recombination slopes \cite{fraser2007} ($25.7$ in \emph{E.~coli}, $19.8$ pooled, $17.9$ in \emph{S.~pneumoniae}) via $d_0=1/(\text{slope}\cdot\ln10)$ gives $d_0=1.7\%$, $2.2\%$, and $2.4\%$, placing boundary onset at $98.3\%$, $97.7\%$, and $97.5\%$ ANI---the upper edge of observed $90$--$98\%$ bacterial gene-flow barriers \cite{bobayochman2017,diop2022}. Because onset divergence $d_{\mathrm{lo}}=\frac12(\gamma_4-\sqrt{\gamma_4(\gamma_4-4d_0)})\approx d_0$ sits near $d_0$ by construction, this agreement is a \emph{consistency result}, not an independent prediction. As exchange increases past $r_{\mathrm{crit}}$ at a fixed tolerance $d_0$, however, the two branches of Figure~\ref{fig:landscape}B move in opposite directions: $1-d_-$ rises toward $100\%$ while $1-d_+$ drops through $95\%$ ANI (at $1.5\,r_{\mathrm{crit}}$ for $d_0=2.2\%$) toward $90\%$ ($6.8\,r_{\mathrm{crit}}$). Thus, \emph{at a measured divergence tolerance, a tighter species core implies a species boundary at lower sequence identity}. Even \emph{mutS} disruption in \emph{E.~coli} flattens the slope $\sim3.7$-fold \cite{vulic1997} to $d_0\approx6\%$, well below $18.75\%$, predicting a shifted boundary near $93\%$ ANI rather than loss of species. Sexual eukaryotes retain mismatch-repair gating in meiosis \cite{hunter1996} atop multi-locus incompatibilities, while exiting the communal star ($r_0>r_{\mathrm{star}}$) offers an untested theoretical correspondence to Woese's Darwinian threshold \cite{woese2002}.
+
+\runin{What the model does not settle.} Three checks bear directly on this simple model. First, \emph{within-species diversity:} a tipping point at $95\%$ ANI ($d_0=2.2\%$) implies a cohesive core near $1-d_-\approx99.2\%$ (Figure~\ref{fig:landscape}B). Testing that value---and the paired core-versus-boundary prediction---requires fixing the within-species statistic in advance as \emph{median pairwise core-genome ANI among conspecific isolates} across genome collections. Second, \emph{porosity and re-merging:} lineages past $d_+$ cannot re-merge in the deterministic model, yet real barriers are porous \cite{diop2022}---notably the reported agricultural niche convergence between \emph{Campylobacter jejuni} and \emph{C.~coli} \cite{sheppard2008}, where ecological shifts and localized introgression erode a boundary that mean-field drift treats as one-way. Third, \emph{sweeps, genomic islands, and standing diversity:} mean-field onset $r_{\mathrm{crit}}\approx(2e\mu/d_0)(1-d_0/\gamma_4)$ is necessary rather than sufficient for stochastic cohesion, sitting roughly $1/e$ below the finite-diversity threshold of Dixit, Pang and Maslov \cite{dixit2017}.
+
+% ---------------------------------------------------------------------
+\subsection{Form: Many sequences, few workable designs (a conjecture)}\label{sec:form}
+% ---------------------------------------------------------------------
+
+\noindent\emph{Unlike sites and species, where cellular mechanisms yield explicit dynamical models, form is presented as a conjecture resting on a counting bound and one indirect functional measurement. (Status: conjecture; evidence limited.)}
+
+\runin{The picture.} Eyes, wings, and streamlined body plans recur across distant branches of the tree of life, and fossil clades steadily exhaust discrete anatomical character states \cite{sandersondonoghue1989,wagner2000}. Yet deep inside those same organisms, DNA carries an unbroken trace of splits billions of years old. Why would the distance curve flatten early for form while continuing to rise for sequence?
+
+Because the mapping from ordered sequence ($4^L$) to viable organismal design ($A_t$) is massively many-to-one \cite{povolotskayakondrashov2010}. Upstairs in sequence space, biological recorders stay far below storage capacity: a $3\text{-Mb}$ bacterial genome uses $\sim10^{-6}$ of its Hamming room, $136$-dimensional 4-mer base maps use $0.8$--$2.0\%$ of Euclidean ball capacity at genus depth, and natural CRISPR arrays \cite{tysonbanfield2008} and ten-site intMEMOIR integrase lineage tapes \cite{chow2021} use $1$--$10\%$ of tape horizon and $10$--$20\%$ of state or mutual-information capacity, respectively. Compensated sequence pairs (\S\ref{sec:sites}) can therefore drift across vast degenerate room without colliding, whereas physical and developmental constraints may leave far fewer workable phenotypes.
+
+\claim{Claim 6: exponential branching crowds polynomial design room (proved in Paper~I; biological application conjectured).}{Whenever viable phenotypes occupy a space whose distinguishable states grow only polynomially, $P(A_t,\varepsilon)\le C(1+ct)^m$, exponential diversification $e^{\beta t}$ overtakes room in finite time and forces collisions by counting alone.}
+By Paper~I's finite-room bound (Theorem~2.9), once $e^{\beta t}>C(1+ct)^m$, unrelated lineages must share states---flattening the distance curve early (Figure~\ref{fig:distance_curve}) and imposing a floor on homoplasy that rises with taxon count rather than character count \cite{sandersondonoghue1989,wagner2000}.
+
+\runin{What we measured---and what remains unsettled.} Applying a pre-registered ball-growth gate (certified $13/13$ on synthetic exponential versus polynomial hosts) to $868$-dimensional KEGG metabolic pathway profiles \cite{kanehisa2000} across $1{,}935$ genomes spanning Bacteria, Archaea, and Eukarya showed that KEGG occupancy grows polynomially, as $r^2$ to $r^4$ ($21/25$ centers certified polynomial, four-point tree defect $0.323$, retiring an earlier draft's exponential-room claim; Appendix~\ref{app:continuity}). \emph{Plain caveat:} KEGG profiles measure a functional summary of genomes, not anatomy. Direct packing measurements on anatomical morphospaces remain open, ecological selection toward shared optima causes convergence long before trait space fills, and protein sequence convergence actually \emph{declines} with evolutionary distance \cite{zouzhang2015} as drifting epistatic backgrounds (\S\ref{sec:sites}) shift which residues each lineage accepts.
+
+% ---------------------------------------------------------------------
+\subsection{Readers: The curve depends on how you read it}\label{sec:readers}
+% ---------------------------------------------------------------------
+
+\noindent\emph{How deep a genome can be read belongs to the reader as much as to the genome. (Status: measured.)}
+
+\runin{The picture.} Take $77{,}330$ bacterial and $5{,}867$ archaeal genomes from GTDB r220 \cite{parks2022}, each reduced to the exact same $136$ whitened tetranucleotide (4-mer) coordinates \cite{karlinburge1995}. Ask a pairwise quartet reader to tell deep splits apart, and the curve flattens almost immediately: accuracy drops monotonically ($r_s=-0.929$, $n=1{,}846$) and crosses $0.75$ at $t_{0.75}=0.105$ substitutions per site, just past genus depth. Now change nothing on the chromosomes---keep the exact same $136$ numbers---and replace pairwise comparison with leak-free leave-one-out clade centroids. Accuracy stays at $85$--$92\%$ all the way through phylum splits ($t=1.45$ in Bacteria; $t=1.55$ in Archaea; Figure~\ref{fig:atlas}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{p2_fig4_atlas_horizon.pdf}
+\caption{\textbf{The distance curve looks flatter or steeper depending on the reader ($83{,}197$ GTDB r220 genomes).} \emph{A.} On the exact same $136$-dimensional 4-mer base map, pairwise quartet recovery drops monotonically ($r_s=-0.929$) through $0.75$ at $t_{0.75}=0.105$ subst./site, whereas leak-free leave-one-out clade centroids hold $85$--$92\%$ through phylum depth ($t=1.45$--$1.55$) in both Bacteria and Archaea. \emph{B.} Compositional variance grows with patristic distance in both domains; Archaea shows half Bacteria's effective rank ($33.2$ vs.\ $67.3$), diagnosing why isotropic Gaussian family kernels failed in Archaea even though raw centroids remained intact.}
+\label{fig:atlas}
+\end{figure}
+
+\claim{Claim 7: distinguishing tips is cheap, whereas genealogy requires positional order (proved in Paper~I; tested in simulation).}{Identity takes $O(\log_q n)$ sites and improves with faster mutation, whereas deep genealogy shifts scaling class across $\beta=2\rho$ and collapses to one to two aligned sites under unordered $k$-mers.}
+In pre-registered Yule benchmarks, aligned sequences matched all three scaling regimes across the Kesten--Stigum threshold $\beta=2\rho$ \cite{kestenstigum1966,essw1999,mossel2004,rochsly2017} within $3$--$7\%$. Erasing site positions into $k$-mer counts drops state space from $q^L$ to at most $(L+2)^{q^k}$ \cite{szathmary2000} (Paper~I, Proposition~5.8) and caps pairwise 4-mer genealogical worth at \emph{one to two aligned sites} regardless of genome length \cite{wan2010} ($24/24$ simulation cells within $3$ SE, implying that pre-template compositional replicators \cite{maynardsmithszathmary1995} leave no deep readable tree).
+
+\claim{Claim 8: clade averaging and rate weighting extend the observable curve (proved in Paper~I; measured on GTDB and mitogenomes).}{Above $\beta>2\rho$, averaging a clade cancels pendant-branch noise down to a bounded root floor, while rate weighting silences saturated fast sites on aligned sequences.}
+Terminal branches act as observation noise atop each clade's ancestral mean \cite{hansen1997,mrs2013}: above $\beta>2\rho$, averaging $N(t)\asymp e^{\beta t}$ leaves per daughter clade shrinks pendant noise as $e^{-\beta t/2}$ against signal decay $e^{-\rho t}$ \cite{mosselperes2003,ane2008}, reading the split as cleanly as one tip placed roughly one branching interval below each clade's root---and no better (Paper~I, Proposition~5.13). Thus the $0.105$ 4-mer wall belonged to the pairwise reader rather than the genome, while raw archaeal coordinates showed half Bacteria's effective rank ($33.2$ vs.\ $67.3$), diagnosing earlier isotropic-kernel failures (Figure~\ref{fig:atlas}B). Across aligned sites with slow tail $p(\rho)\propto\rho^{\alpha-1}$, silencing fast saturated sites lifts readable depth from $L^{1/(2(\alpha+1))}$ (unweighted) to $L^{1/(\alpha+2)}$ (rate-weighted; confirmed within $2.5\%$ and $8.4\%$ in simulation). On $1{,}500$ complete vertebrate mitogenomes ($\alpha=0.43$), quartet recovery tracked parameter-free finite-$L$ curves within $0.025$ to $512$ sites and rate weighting beat shuffled weights by $+0.08$ to $+0.125$ (whereas flat bacterial markers at $\alpha=1.74$ gained nothing); past $1{,}024$ sites, rate weighting plus RY recoding \cite{phillips2004} halved a short-edge bias floor from $0.19$ to $0.09$.
+
+\runin{What the model does not settle.} Clade averaging clarifies systematics' ``more taxa versus more characters'' debate \cite{graybeal1998,zwicklhillis2002} and its ceiling: monotypic relicts ($N=1$ or $\beta<2\rho$) offer no sisters to average, rapid radiations ($\tau\ll t$) hit the single-interval clade-root floor and substitution-bias floors \cite{rangel2023}, and real-alignment rate-tail exponents remain untested free of short-edge bias.
+
+% ---------------------------------------------------------------------
+\subsection{Failure modes: Telling flattening from horizontal mixing}\label{sec:failures}
+% ---------------------------------------------------------------------
+
+\noindent\emph{When a tree fails, vertical overwriting recovers with more sequence whereas horizontal mixing stalls in contiguous chromosomal blocks. (Status: tested in simulation.)}
+
+\runin{The picture.} Suppose an inferred tree breaks down at depth. Two very different things can be happening: either vertical mutation has flattened the distance curve (overwriting), or horizontal gene transfer has pasted a second history onto the chromosome (mixing \cite{doolittle1999,doolittlebapteste2007}). Reading more sequence separates them---and checking whether discordant quartets cluster in contiguous chromosomal blocks separates horizontal mixing from rate-shift model misspecification.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.97\textwidth]{p2_fig2_poverty_mixing.pdf}
+\caption{\textbf{Telling vertical flattening from horizontal mixing.} \emph{A.} Decided quartet accuracy versus alignment length $L$: vertical overwriting ($t=2.0,3.0$ subst./site) climbs toward $1.0$ with $L$, whereas horizontal transfer ($f_{\mathrm{HGT}}=0.15,0.30$) stalls on a flat floor across a $16\times$ increase in sequence. \emph{B.} Across-window variance ratio $\phi$ for wrong quartets ($20$ windows against the exact hypergeometric permutation null $\chi^2_{19}/19$): heterotachy tracks the null ($4.5$--$6.4\%$ blocked), while horizontal mixing concentrates in contiguous blocks ($94.2$--$100\%$ blocked).}
+\label{fig:mixing}
+\end{figure}
+
+\claim{Claim 9: overwriting recovers with $L$; mixing floors in contiguous blocks (tested in simulation).}{A length-invariant accuracy floor paired with elevated across-window quartet variance ($\phi\gg1$) diagnoses mixed histories rather than vertical saturation or exchangeable heterotachy.}
+In pre-registered chromosomal benchmarks (Figure~\ref{fig:mixing}), vertical overwriting recovered steadily toward $1.0$ up to $800{,}000$ sites, whereas horizontal transfer ($f_{\mathrm{HGT}}=0.15,0.30$) held a flat floor ($0.92,0.86$) across a $16\times$ increase in $L$, with $98.7\%$ of discordant segments resolving cleanly to the donor tree. Because lineage-specific heterotachy \cite{lopez2002,kolaczkowski2004} under a misspecified reader produced a slow near-floor ($0.911\to0.927$), a floor alone is inconclusive; summing per-site quartet margins across $20$ windows and normalizing against the exact hypergeometric permutation null ($\phi\sim\chi^2_{19}/19$) separated mixing ($94.2$--$100\%$ of wrong quartets blocked, median $\phi=208$--$880$) from heterotachy ($4.5$--$6.4\%$ blocked, median $\phi=0.94$--$0.97$). Outside registration, mobile microbial COG categories \cite{tatusov2000} require more than twice the effective dimensionality of core gene panels ($k=129$ vs.\ $57.7$) and fail single-tree placement $7.7\times$ more often.
+
+\runin{What the model does not settle.} Recombination tracts much shorter than the diagnostic window attenuate $\phi$ toward $1$, and the two-part diagnostic remains to be tested prospectively on real microbial alignments with independently documented HGT.
+
+% ---------------------------------------------------------------------
+\subsection{Synthesis: Active recording geometry}\label{sec:synthesis}
+% ---------------------------------------------------------------------
+
+Stepping back to Figure~\ref{fig:distance_curve}, the tree of life is neither an unconditional universal tree nor an undifferentiated web \cite{doolittle1999,puigbo2009}, but the rising interior of a clade's recording geometry (Box~1). Four cellular conditions hold that slope open together: mutation ($\mu>0$), mutual constraint among interacting sites ($\bar s>0$), modular recombination in bounded linkage blocks ($n_b=L/\ell_b$), and sharp homology gating ($0<d_0<18.75\%$). In the model, breaking any one collapses either present coherence or historical legibility.
+
+\smallskip
+{\setlength{\fboxsep}{7pt}\noindent\fcolorbox{black!30}{black!2}{%
+\begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}\footnotesize
+\noindent\textbf{Box 1. Active recording geometry of a clade.}
+A clade's recording geometry summarizes how fast its characters forget, when gene exchange stops pulling diverging lineages back together, and how many workable forms are open to them. Formally, write $\mathcal{G}=(\boldsymbol\rho,\,R_{\mathrm{ex}},\,A)$: (1)~\emph{clock weights} $\boldsymbol\rho=(\rho_1,\dots,\rho_L)$ setting per-coordinate forgetting ($F_i(t)=e^{-\rho_i t}$, neutral rate $\rho_0=\mu/\gamma_q$); (2)~\emph{exchange kernel} $R_{\mathrm{ex}}(d)\ge0$ governing pairwise divergence $\dot d=2\mu(1-d/\gamma_q)-R_{\mathrm{ex}}(d)d$; and (3)~\emph{admissible set} $A_t\subseteq\mathcal{X}$ holding $P(A_t,\varepsilon)$ distinguishable viable phenotypes at resolution $\varepsilon$.
+On a \emph{passive} stage---uniform or fixed-preference clocks ($\rho_i\ge2m$), divergence-blind exchange ($R_{\mathrm{ex}}(d)=r_0$), and unconstrained room---readable depth stalls at $O(\ln L)$ and divergence settles at one smooth equilibrium $2\mu/(2\mu/\gamma_q+r_0)$ with no species boundary.
+On an \emph{active} stage---$\rho_i=\rho_0\,\varphi_{\mathrm K}(2N_es_i)$ with modular $N_e(L,\ell_b)=N_0e^{-\kappa_0\mu\ell_b}$ ($\varphi_{\mathrm K}(x)=x/(e^x-1)$), $R_{\mathrm{ex}}(d)=r_0e^{-d/d_0}$ ($d_0<\gamma_q/4$), and $P(A_t,\varepsilon)\le C(1+ct)^m$---present-tense maintenance produces rare changes that stick, holding the distance curve rising across deep time while freezing discrete species at the shallow end.
+\end{minipage}}}
+
+% =====================================================================
+\section{Discussion and Falsifiable Predictions}\label{sec:discussion}
+% =====================================================================
+
+Evolutionary biology has long split heredity in two: population genetics asks how selection and recombination keep living lineages coherent in the present, while phylogenetics reads mutations left behind as passive historical data \cite{steel2016}. Looking through the single distance curve of Figure~\ref{fig:distance_curve} joins the two questions: the machinery cells run to stay functional today sets where observable distance begins to rise and how far that rise endures.
+
+This active geometry would reframe two classical debates. First, the tension between radical contingency \cite{gould1989} and inevitable convergence \cite{conwaymorris2003} maps onto the two ends of one genotype--phenotype map: if viable trait spaces ($A_t$) are low-dimensional, counting forces repeated phenotypic collisions, whereas vast sequence space ($4^L$, occupied at $\sim10^{-6}$) lets compensated pairs wander down contingent trajectories whose crossings resist reversal ($<1/2$). Second, pairing Eigen's forward error threshold \cite{eigen1971} and Maynard Smith and Szathm\'ary's major transitions \cite{maynardsmithszathmary1995} with backward legibility points to three transitions that opened the rising slope: linear sequence templates over compositional ensembles, homology gating sharper than $d_0<18.75\%$, and modular recombination freeing long chromosomes from background-selection collapse.
+
+\begin{table}[t]
+\centering\scriptsize\renewcommand{\arraystretch}{1.12}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.4cm}>{\raggedright\arraybackslash}p{2.95cm}>{\raggedright\arraybackslash}p{0.75cm}>{\raggedright\arraybackslash}p{5.10cm}>{\raggedright\arraybackslash}p{4.70cm}@{}}
+\toprule
+\textbf{\#} & \textbf{Test / Prediction} & \textbf{Sec.} & \textbf{Observable \& benchmark system} & \textbf{What would count against it} \\
+\midrule
+1 & \textbf{Strict rRNA double-flips vs.\ G--U and unpaired controls} & \S\ref{sec:sites} & Reversals and deep-split support for strict Watson--Crick double-flips ($\mathrm{G\text{--}C}\leftrightarrow\mathrm{C\text{--}G}/\mathrm{U\text{--}A}$) vs.\ $\mathrm{G\text{--}U}$-bridged changes and equally rare unpaired changes on a protein-based reference tree \cite{schoniger1994,tillier1998,savill2001}. & Strict double-flips show equal or higher reversals and equal or weaker deep-split support than $\mathrm{G\text{--}U}$-bridged or rate-matched unpaired changes. \\
+2 & \textbf{The $N_e$--linkage depth law \& two-population slow tail} & \S\ref{sec:sites} & Slow-tail shape $\alpha_{\mathrm{eff}}$ and deep reading scaling across orthologous loci in large-$N_e$ recombining clades vs.\ endosymbionts/mitochondria. & Slow-rate tails show no systematic flattening (larger $\alpha_{\mathrm{eff}}$) in chronically small-$N_e$ or non-recombining clades at matched $\mu$ and $L$. \\
+3 & \textbf{Paired core--boundary law \& bacterial $r/m$ cusp} & \S\ref{sec:species} & At measured $d_0$, \emph{median pairwise core-genome ANI among conspecific isolates} ($1-d_-\approx99.2\%$ benchmark) paired with gene-flow boundary ANI ($1-d_+$) across $r/m$ and \emph{mutS} ($\sim93\%$) \cite{bobayochman2017,jain2018,diop2022}. & Tighter conspecific core ANI fails to pair with lower boundary ANI at matched $d_0$; concordance jumps at $95\%$ rather than gene-flow barriers; or \emph{mutS} fails to shift onset. \\
+4 & \textbf{Homoplasy floor scales with trait crowding} & \S\ref{sec:form} & Morphological/metabolic homoplasy vs.\ ratio of clade richness to independently estimated viable trait-space packing capacity $P(A_t,\varepsilon)$. & Clade homoplasy shows no positive scaling with lineage-to-viable-state crowding across comparative datasets. \\
+5 & \textbf{Taxon-sampling jump and clade-root floor} & \S\ref{sec:readers} & Deep-split support across progressively subsampled clades crossing $\beta=2\rho$ (e.g.\ GTDB / plant transcriptomes \cite{zwicklhillis2002}). & Support varies smoothly across $\beta=2\rho$, or dense sampling resolves arbitrarily short stems $\tau$ without additional slow sites. \\
+6 & \textbf{Two-part horizontal mixing signature} & \S\ref{sec:failures} & Quartet recovery vs.\ alignment length $L$ paired with across-window block variance $\phi$ on clades with documented HGT vs.\ heterotachy. & Documented HGT produces length-invariant recovery floors without chromosomal block structure ($\phi\approx1$). \\
+7 & \textbf{Three-way taxonomy of unresolved ``bushes''} & \S\ref{sec:sites}, \S\ref{sec:failures} & Contested rapid radiations \cite{rokascarroll2006,whitfieldlockhart2007} scored jointly by $L$-scaling (up to $\tau\sqrt{L}$) and block ratio $\phi$. & Soft ($\tau\sqrt{L}$-recoverable), mixed-history ($\phi\gg1$ floor), and hard ($\phi\approx1$ floor) polytomies fail to separate on benchmarks. \\
+8 & \textbf{Multi-rate synthetic lineage recorders} & \S\ref{sec:sites} & Engineered CRISPR/integrase cell-lineage arrays \cite{mckenna2016,chow2021} with geometrically spaced target edit rates vs.\ uniform arrays at matched $L$. & Geometrically spaced editing rates fail to lift readable division depth from $O(\log L)$ toward $\Theta(\sqrt{L/\log L})$. \\
+\bottomrule
+\end{tabular}
+\caption{\textbf{Eight falsifiable tests across molecular evolution, microbial speciation, convergence, and lineage recording.} Test~6 is supported in simulation; Tests~1--5 and~7--8 remain untested in nature.}
+\label{tab:predictions}
+\end{table}
+
+Table~\ref{tab:predictions} gathers the eight empirical tests that will decide how much of this proposal holds in nature.
+
+Evolution never built genomes so that biologists could read their past. Yet a lone required G pulls every lineage back to the same letter and erases time, whereas a paired stem locks each lineage to its own earlier crossing and produces rare change that sticks across billions of years; ungated exchange blurs populations into a star, whereas mismatch repair inspects incoming DNA against the cell's own history and locks diverging lineages past a tipping point. Because living cells continually maintain themselves in the present against what they already are, the distance curve keeps rising---and the tree of life stays readable.
+
+\FloatBarrier
+% =====================================================================
+\section{Methods}\label{sec:methods}
+% =====================================================================
+
+\runin{Pre-registered audits and supplement.} Before deriving the closed-loop equations of \S\S\ref{sec:sites}--\ref{sec:species}, we executed $31$ pre-registered empirical and simulation audits (\texttt{PREREG00--27}; September--November 2026), each written, dated, and SHA-256 hashed ($208$ locked files) before its data were read and scored strictly by its registered rule. Roughly half missed a primary or secondary clause; all $31$ verbatim verdict rows from \texttt{registrations/record\_index.tsv} are reproduced in Supplement~S1 and summarized in Appendix~\ref{app:continuity}. An exploratory pilot of Tests~1--3 was run after \texttt{PREREG00--27} closed and is not reported here.
+
+\runin{Formal verification and numerical evaluation.} To guard against hidden assumptions, the bounds listed in Table~\ref{tab:audit_summary} were machine-checked in Lean~4 (\texttt{v4.34.0-rc1}, pinned Mathlib \texttt{51c80a99cdb5}) across the compiled packages \texttt{lean-modules/}, \texttt{lean-closed-loop/}, and \texttt{lean-reading-ceiling/} (zero \texttt{sorry}, standard axioms only; Appendix~\ref{app:summary}). Figures~\ref{fig:memory}--\ref{fig:landscape} evaluate those exact equations and finite-state Markov generators directly (while Figure~\ref{fig:distance_curve} is schematic); bacterial tolerances convert published log-linear slopes \cite{fraser2007} via $d_0=1/(\text{slope}\cdot\ln10)$, and \emph{mutS} relative slope flattening ($3.7\times$) follows Vuli\'c et al.\ \cite{vulic1997}.
+
+\runin{Data, code, funding, and competing interests.} Pre-registrations, frozen scripts, Lean~4 sources, figure code, and a five-minute zero-download calibration harness are hosted openly at \url{https://github.com/sentry-bio/theory_mono-repo} (third-party GTDB, RefSeq, KEGG, and intMEMOIR datasets are fetched directly from their public repositories). \textbf{Funding:} This work was funded by the authors and by Sentry Bio, Inc. The company received an investment in October 2026, after much of the research had been carried out. The investors had no role in the design, analysis, writing or decision to publish. \textbf{Competing interests:} Both authors are co-founders and equity holders of Sentry Bio, Inc., which develops Biosphere Atlas.
+
+% =====================================================================
+\appendix
+\section{Continuity with bioRxiv v2, Retired Estimators, and Audit Map}\label{app:continuity}
+% =====================================================================
+
+\runin{A.1. Continuity with bioRxiv v2 and retired estimators.} This manuscript (Revision~v3 of bioRxiv \href{https://doi.org/10.64898/2026.03.09.710612}{10.64898/2026.03.09.710612}; repository Version~6) supersedes \emph{Evolution as Active Geometry: The Geometric State Equation of the Tree of Life} (March 2026, v2) and an August 2026 draft (v3.5), keeping all $31$ pre-registered verdicts frozen from tag \texttt{v0.1.0-pre} (reproduced verbatim in Supplement~S1). In v2, we fitted hyperbolic curvatures to sequence distance matrices and treated curvature as an intrinsic state variable of descent. Three controls refuted that estimator and retired the claim: tree-independent entropy regressed against fitted curvature dropped to $r=0.29$ ($p=0.29$ across $15$ protein families); two embedding pipelines at matched stress differed $2.3$--$4.2\times$ with scale-blind log--log slope $-0.11$ (vs.\ $-1$ required); and stress fitting missed synthetic ground-truth curvature by $35$--$109\%$ (where ball counting reached $1.08\%$). Retired by name: viral $r=0.996$, back-solved dimension $n=2.00\pm0.05$, and protein curvature $3.80\pm0.60$. Also retired during auditing: (i) v3.5's KEGG ``exponential room'' claim (falsified by \texttt{PREREG18}: $21/25$ centers polynomial); (ii) a cross-replicate pooled histogram mutual-information estimator on intMEMOIR (\texttt{PREREG24}: $-0.95$-bit finite-support overfitting artifact, replaced by strictly within-colony MI in \texttt{PREREG25}); (iii) an in-sample pooled-covariance Mahalanobis centroid arm (\texttt{centroid\_lw} in \texttt{PREREG26}, replaced by leak-free leave-one-out Euclidean centroids); (iv) a confounded window-vote HGT statistic (\texttt{PREREG19}, replaced by the exact hypergeometric ratio $\phi$ in \texttt{PREREG19b}); and (v) an earlier draft reading of mismatch-repair slopes giving $d_0=3$--$5\%$ (corrected via $d_0=1/(\text{slope}\cdot\ln10)$ to $1.7$--$2.4\%$ \cite{fraser2007}).
+
+\runin{A.2. Summary of formal proof packages and pre-registered audits.}\label{app:summary} Table~\ref{tab:audit_summary} maps \S\S\ref{sec:sites}--\ref{sec:failures} to their Lean~4 modules and pre-registered empirical audits in \texttt{theory\_mono-repo} (all $31$ verbatim rows appear in Supplement~S1 and \texttt{registrations/record\_index.tsv}).
+
+\begin{table}[ht]
+\centering\scriptsize\renewcommand{\arraystretch}{1.10}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.80cm}>{\raggedright\arraybackslash}p{4.35cm}>{\raggedright\arraybackslash}p{7.80cm}@{}}
+\toprule
+\textbf{Section} & \textbf{Formal proof modules (Paper~I \& Lean~4)} & \textbf{Pre-registered audits (\texttt{PREREG}) \& scored outcomes} \\
+\midrule
+\textbf{Sites} (\S\ref{sec:sites}) & Paper~I Props.~5.4, 5.9, Thms.~5.6, 5.11 (\texttt{EqualInput}, \texttt{Memory}, \texttt{MemoryDepth}, \texttt{MultiRateRecorder}, \texttt{SelectionRateTail}, \texttt{ConservationLaw}) & \texttt{27} (Wright--Fisher $N=128$: Eigen transition $L=32\to64$ drops master $0.318\to0$ and lifts quartet genealogy $0.334\to0.771$; background selection compresses depth $11.6$--$21.6\times$; \emph{NOT AS REGISTERED} by $0.01$--$0.04$ on one margin per arm). Closed-loop pair clock \& rRNA doublet test prospective (Tests~1--2, 7--8). \\
+\textbf{Species} (\S\ref{sec:species}) & \texttt{RelationalFreeze}, \texttt{ConservationLaw} ($d_0<\gamma_q/4$, $U(d)$, $r_{\mathrm{Maxwell}}$, basin trapping) & Consistency check on published slopes \cite{vulic1997,fraser2007} ($d_0=1.7$--$2.4\%\implies97.5$--$98.3\%$ ANI onset); paired conspecific core-versus-boundary test prospective (Test~3). \\
+\textbf{Form} (\S\ref{sec:form}) & Paper~I Prop.~4.5, Thm.~2.9 (\texttt{AuditFactors}, \texttt{CoarseConverse}, \texttt{ClosedLoop}) & \texttt{10} (CRISPR erasure-limited, $0.01$--$0.10$); \texttt{18} (KEGG $1{,}935$ genomes certified polynomial $r^2$--$r^4$ across $21/25$ centers, tree defect $0.323$); \texttt{20/25} (intMEMOIR uses $12$--$20\%$ states, $10$--$16\%$ MI; within-colony MI closes $0.7$--$3\%$ at $g=1$--$4$, $-0.09$ $g=1$ residual; \texttt{25} \emph{NOT AS REGISTERED} on $g=1$ clause). \\
+\textbf{Readers} (\S\ref{sec:readers}) & Paper~I Props.~5.2, 5.4, 5.8, 5.13, Thm.~5.3 (\texttt{Window}, \texttt{Heredity}, \texttt{RateTail}, \texttt{NoisyReader}, \texttt{CladeWeld}) & \texttt{15/15b/16} (sequence scaling \& cost ratio within $3$--$7\%$; $q=2$ band missed); \texttt{17} (4-mer worth $1$--$2$ sites, $24/24$ within $3$ SE; length-ratio band missed); \texttt{21/26} (GTDB $83{,}197$ genomes: pairwise 4-mer $t_{0.75}=0.105$, $r_s=-0.929$; LOO centroids hold $0.85$--$0.92$ to phylum $t=1.45$--$1.55$, preventing collapse clause; Archaea eff.\ rank $33.2$ vs.\ $67.3$); \texttt{22} (Gamma power laws confirmed in simulation); \texttt{23/23b} (\emph{NOT SUPPORTED AS REGISTERED} on draw/90\% rule; $256$ mitogenome quartets match finite-$L$ curve within $0.025$ to $L=512$, weighting+RY halves floor $0.19\to0.09$). \\
+\textbf{Failure modes} (\S\ref{sec:failures}) & Exact $\chi^2_{19}/19$ hypergeometric permutation null & \texttt{19} (\emph{INCONCLUSIVE}: window-vote confounded with margin); \texttt{19b} (\emph{BLOCK DISCRIMINATOR WORKS}: mixing $94.2$--$100\%$ blocked vs.\ heterotachy $4.5$--$6.4\%$). \\
+\bottomrule
+\end{tabular}
+\caption{Summary of formal proof packages and pre-registered empirical audits (\texttt{PREREG00--27}; registered tests \texttt{00--14} and all $31$ verbatim verdicts appear in Supplement~S1 and \texttt{LEDGER.md}).}
+\label{tab:audit_summary}
+\end{table}
+
+\begin{thebibliography}{99}\scriptsize\setlength{\itemsep}{0.55pt}\setlength{\parskip}{0pt}
+\bibitem{darwin1859} Darwin, C.\ \emph{On the Origin of Species}. John Murray, London (1859).
+\bibitem{eigen1971} Eigen, M.\ Selforganization of matter and the evolution of biological macromolecules. \emph{Naturwissenschaften} \textbf{58}, 465--523 (1971).
+\bibitem{maynardsmithszathmary1995} Maynard Smith, J.\ \& Szathm\'ary, E.\ \emph{The Major Transitions in Evolution}. Freeman, Oxford (1995).
+\bibitem{hillrobertson1966} Hill, W.G.\ \& Robertson, A.\ The effect of linkage on limits to artificial selection. \emph{Genet.\ Res.} \textbf{8}, 269--294 (1966).
+\bibitem{charlesworth1993} Charlesworth, B., Morgan, M.T.\ \& Charlesworth, D.\ The effect of deleterious mutations on neutral molecular variation. \emph{Genetics} \textbf{134}, 1289--1303 (1993).
+\bibitem{rayssiguier1989} Rayssiguier, C., Thaler, D.S.\ \& Radman, M.\ The barrier to recombination between \emph{Escherichia coli} and \emph{Salmonella typhimurium} is disrupted in mismatch-repair mutants. \emph{Nature} \textbf{342}, 396--401 (1989).
+\bibitem{vulic1997} Vuli\'c, M., Dionisio, F., Taddei, F.\ \& Radman, M.\ Molecular keys to speciation: DNA polymorphism and the control of genetic exchange in enterobacteria. \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{94}, 9763--9767 (1997).
+\bibitem{fennfenn2026} Fenn, R.\ \& Fenn, A.\ \emph{The Addressability Limit: Capacity Bounds for Recording Branching Histories in Metric Spaces}. Companion manuscript, Version~3 (2026).
+\bibitem{yang1994} Yang, Z.\ Maximum likelihood phylogenetic estimation from DNA sequences with variable rates over sites. \emph{J.\ Mol.\ Evol.} \textbf{39}, 306--314 (1994).
+\bibitem{fraser2007} Fraser, C., Hanage, W.P.\ \& Spratt, B.G.\ Recombination and the nature of bacterial speciation. \emph{Science} \textbf{315}, 476--480 (2007).
+\bibitem{bobayochman2017} Bobay, L.-M.\ \& Ochman, H.\ Biological species are universal across life's domains. \emph{Genome Biol.\ Evol.} \textbf{9}, 491--501 (2017).
+\bibitem{jain2018} Jain, C.\ et al.\ High throughput ANI analysis of 90K prokaryotic genomes reveals clear species boundaries. \emph{Nat.\ Commun.} \textbf{9}, 5114 (2018).
+\bibitem{sandersondonoghue1989} Sanderson, M.J.\ \& Donoghue, M.J.\ Patterns of variation in levels of homoplasy. \emph{Evolution} \textbf{43}, 1781--1795 (1989).
+\bibitem{wagner2000} Wagner, P.J.\ Exhaustion of morphologic character states among fossil taxa. \emph{Evolution} \textbf{54}, 365--386 (2000).
+\bibitem{brf2026} Fenn, R.\ \& Fenn, A.\ \emph{BRF2026 Reference Datum Specification Sheet}, Draft~0.2 (\texttt{brf2026/BRF2026\_spec\_sheet.pdf}, 2026).
+\bibitem{kimura1962} Kimura, M.\ On the probability of fixation of mutant genes in a population. \emph{Genetics} \textbf{47}, 713--719 (1962).
+\bibitem{kondrashov2010} Kondrashov, A.S., Povolotskaya, I.S., Ivankov, D.N.\ \& Kondrashov, F.A.\ Rate of sequence divergence under constant selection. \emph{Biol.\ Direct} \textbf{5}, 5 (2010).
+\bibitem{lartillot2007} Lartillot, N., Brinkmann, H.\ \& Philippe, H.\ Suppression of long-branch attraction artefacts in the animal phylogeny using a site-heterogeneous model. \emph{BMC Evol.\ Biol.} \textbf{7}, S4 (2007).
+\bibitem{szantho2023} Sz\'anth\'o, L.L., Lartillot, N., Sz\"oll\H{o}si, G.J.\ \& Schrempf, D.\ Compositionally constrained sites drive long-branch attraction. \emph{Syst.\ Biol.} \textbf{72}, 767--780 (2023).
+\bibitem{kimura1985} Kimura, M.\ The role of compensatory neutral mutations in molecular evolution. \emph{J.\ Genet.} \textbf{64}, 7--19 (1985).
+\bibitem{stephan1996} Stephan, W.\ The rate of compensatory evolution. \emph{Genetics} \textbf{144}, 419--426 (1996).
+\bibitem{povolotskayakondrashov2010} Povolotskaya, I.S.\ \& Kondrashov, F.A.\ Sequence space and the ongoing expansion of the protein universe. \emph{Nature} \textbf{465}, 922--926 (2010).
+\bibitem{pollock2012} Pollock, D.D., Thiltgen, G.\ \& Goldstein, R.A.\ Amino acid coevolution induces an evolutionary Stokes shift. \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{109}, E1352--E1359 (2012).
+\bibitem{mccandlish2016} McCandlish, D.M., Shah, P.\ \& Plotkin, J.B.\ Epistasis and the dynamics of reversion in molecular evolution. \emph{Genetics} \textbf{203}, 1335--1351 (2016).
+\bibitem{townsend2007} Townsend, J.P.\ Profiling phylogenetic informativeness. \emph{Syst.\ Biol.} \textbf{56}, 222--231 (2007).
+\bibitem{goldman1998} Goldman, N.\ Phylogenetic information and experimental design in molecular systematics. \emph{Proc.\ R.\ Soc.\ B} \textbf{265}, 1779--1786 (1998).
+\bibitem{fischersteel2009} Fischer, M.\ \& Steel, M.\ Sequence length bounds for resolving a deep phylogenetic divergence. \emph{J.\ Theor.\ Biol.} \textbf{256}, 247--252 (2009).
+\bibitem{townsendsutekle2012} Townsend, J.P., Su, Z.\ \& Tekle, Y.I.\ Phylogenetic signal and noise: predicting the power of a data set to resolve phylogeny. \emph{Syst.\ Biol.} \textbf{61}, 835--844 (2012).
+\bibitem{fusi2005} Fusi, S., Drew, P.J.\ \& Abbott, L.F.\ Cascade models of synaptically stored memories. \emph{Neuron} \textbf{45}, 599--611 (2005).
+\bibitem{bennafusi2016} Benna, M.K.\ \& Fusi, S.\ Computational principles of synaptic memory consolidation. \emph{Nat.\ Neurosci.} \textbf{19}, 1697--1706 (2016).
+\bibitem{martynsteel2012} Martyn, I.\ \& Steel, M.\ The impact and interplay of long and short branches on phylogenetic information content. \emph{J.\ Theor.\ Biol.} \textbf{314}, 157--163 (2012).
+\bibitem{leuthausser1987} Leuth\"ausser, I.\ Statistical mechanics of Eigen's evolution model. \emph{J.\ Stat.\ Phys.} \textbf{48}, 343--360 (1987).
+\bibitem{hudsonkaplan1995} Hudson, R.R.\ \& Kaplan, N.L.\ Deleterious background selection with recombination. \emph{Genetics} \textbf{141}, 1605--1617 (1995).
+\bibitem{woese1987} Woese, C.R.\ Bacterial evolution. \emph{Microbiol.\ Rev.} \textbf{51}, 221--271 (1987).
+\bibitem{rokascarroll2006} Rokas, A.\ \& Carroll, S.B.\ Bushes in the tree of life. \emph{PLoS Biol.} \textbf{4}, e352 (2006).
+\bibitem{lopez2002} Lopez, P., Casane, D.\ \& Philippe, H.\ Heterotachy, an important process of protein evolution. \emph{Mol.\ Biol.\ Evol.} \textbf{19}, 1--7 (2002).
+\bibitem{schoniger1994} Sch\"oniger, M.\ \& von Haeseler, A.\ A stochastic model for the evolution of autocorrelated DNA sequences. \emph{Mol.\ Phylogenet.\ Evol.} \textbf{3}, 240--247 (1994).
+\bibitem{tillier1998} Tillier, E.R.M.\ \& Collins, R.A.\ High apparent rate of simultaneous compensatory base-pair substitutions in ribosomal RNA. \emph{Genetics} \textbf{148}, 1993--2002 (1998).
+\bibitem{savill2001} Savill, N.J., Hoyle, D.C.\ \& Higgs, P.G.\ RNA sequence evolution with secondary structure constraints: comparison of substitution rate models using maximum likelihood. \emph{Genetics} \textbf{157}, 399--411 (2001).
+\bibitem{majewski2000} Majewski, J.\ et al.\ Barriers to genetic exchange between bacterial species: \emph{Streptococcus pneumoniae} transformation. \emph{J.\ Bacteriol.} \textbf{182}, 1016--1023 (2000).
+\bibitem{hennig1966} Hennig, W.\ \emph{Phylogenetic Systematics}. Univ.\ Illinois Press, Urbana (1966).
+\bibitem{pamilonei1988} Pamilo, P.\ \& Nei, M.\ Relationships between gene trees and species trees. \emph{Mol.\ Biol.\ Evol.} \textbf{5}, 568--583 (1988).
+\bibitem{maddison1997} Maddison, W.P.\ Gene trees in species trees. \emph{Syst.\ Biol.} \textbf{46}, 523--536 (1997).
+\bibitem{diop2022} Diop, A.\ et al.\ Gene flow and introgression are pervasive forces shaping the evolution of bacterial species. \emph{Genome Biol.} \textbf{23}, 239 (2022).
+\bibitem{hunter1996} Hunter, N., Chambers, S.R., Louis, E.J.\ \& Borts, R.H.\ The mismatch repair system contributes to meiotic sterility in an interspecific yeast hybrid. \emph{EMBO J.} \textbf{15}, 1726--1733 (1996).
+\bibitem{woese2002} Woese, C.R.\ On the evolution of cells. \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{99}, 8742--8747 (2002).
+\bibitem{sheppard2008} Sheppard, S.K., McCarthy, N.D., Falush, D.\ \& Maiden, M.C.J.\ Convergence of \emph{Campylobacter} species: implications for bacterial evolution. \emph{Science} \textbf{320}, 237--239 (2008).
+\bibitem{dixit2017} Dixit, P.D., Pang, T.Y.\ \& Maslov, S.\ Recombination-driven genome evolution and stability of bacterial species. \emph{Genetics} \textbf{207}, 281--295 (2017).
+\bibitem{tysonbanfield2008} Tyson, G.W.\ \& Banfield, J.F.\ Rapidly evolving CRISPRs implicated in acquired resistance of microorganisms to viruses. \emph{Environ.\ Microbiol.} \textbf{10}, 200--207 (2008).
+\bibitem{chow2021} Chow, K.-H.K.\ et al.\ Imaging cell lineage with a synthetic digital recording system. \emph{Science} \textbf{372}, eabb3099 (2021).
+\bibitem{kanehisa2000} Kanehisa, M.\ \& Goto, S.\ KEGG: Kyoto Encyclopedia of Genes and Genomes. \emph{Nucleic Acids Res.} \textbf{28}, 27--30 (2000).
+\bibitem{zouzhang2015} Zou, Z.\ \& Zhang, J.\ Are convergent and parallel amino acid substitutions in protein evolution more prevalent than neutral expectations? \emph{Mol.\ Biol.\ Evol.} \textbf{32}, 2085--2096 (2015).
+\bibitem{parks2022} Parks, D.H.\ et al.\ GTDB: a phylogenetically consistent, rank-normalized, genome-based taxonomy. \emph{Nucleic Acids Res.} \textbf{50}, D785--D794 (2022).
+\bibitem{karlinburge1995} Karlin, S.\ \& Burge, C.\ Dinucleotide relative abundance extremes: a genomic signature. \emph{Trends Genet.} \textbf{11}, 283--290 (1995).
+\bibitem{kestenstigum1966} Kesten, H.\ \& Stigum, B.P.\ Additional limit theorems for indecomposable multidimensional Galton--Watson processes. \emph{Ann.\ Math.\ Statist.} \textbf{37}, 1463--1481 (1966).
+\bibitem{essw1999} Erd\H{o}s, P.L., Steel, M.A., Sz\'ekely, L.A.\ \& Warnow, T.J.\ A few logs suffice to build (almost) all trees (I). \emph{Random Structures Algorithms} \textbf{14}, 153--184 (1999).
+\bibitem{mossel2004} Mossel, E.\ Phase transitions in phylogeny. \emph{Trans.\ Amer.\ Math.\ Soc.} \textbf{356}, 2379--2404 (2004).
+\bibitem{rochsly2017} Roch, S.\ \& Sly, A.\ Phase transition in the sample complexity of likelihood-based phylogeny inference. \emph{Probab.\ Theory Related Fields} \textbf{169}, 3--62 (2017).
+\bibitem{szathmary2000} Szathm\'ary, E.\ The evolution of replicators. \emph{Phil.\ Trans.\ R.\ Soc.\ B} \textbf{355}, 1669--1676 (2000).
+\bibitem{wan2010} Wan, L., Reinert, G., Sun, F.\ \& Waterman, M.S.\ Alignment-free sequence comparison (II): theoretical power of comparison statistics. \emph{J.\ Comput.\ Biol.} \textbf{17}, 1467--1490 (2010).
+\bibitem{hansen1997} Hansen, T.F.\ Stabilizing selection and the comparative analysis of adaptation. \emph{Evolution} \textbf{51}, 1341--1351 (1997).
+\bibitem{mrs2013} Mossel, E., Roch, S.\ \& Sly, A.\ Robust estimation of latent tree graphical models. \emph{IEEE Trans.\ Inform.\ Theory} \textbf{59}, 4357--4373 (2013).
+\bibitem{mosselperes2003} Mossel, E.\ \& Peres, Y.\ Information flow on trees. \emph{Ann.\ Appl.\ Probab.} \textbf{13}, 817--844 (2003).
+\bibitem{ane2008} An\'e, C.\ Analysis of comparative data with hierarchical autocorrelation. \emph{Ann.\ Appl.\ Stat.} \textbf{2}, 1078--1102 (2008).
+\bibitem{phillips2004} Phillips, M.J., Delsuc, F.\ \& Penny, D.\ Genome-scale phylogeny and the detection of systematic biases. \emph{Mol.\ Biol.\ Evol.} \textbf{21}, 1455--1458 (2004).
+\bibitem{graybeal1998} Graybeal, A.\ Is it better to add taxa or characters to a difficult phylogenetic problem? \emph{Syst.\ Biol.} \textbf{47}, 9--17 (1998).
+\bibitem{zwicklhillis2002} Zwickl, D.J.\ \& Hillis, D.M.\ Increased taxon sampling greatly reduces phylogenetic error. \emph{Syst.\ Biol.} \textbf{51}, 588--598 (2002).
+\bibitem{rangel2023} Rangel, L.T.\ \& Fournier, G.P.\ Fast-evolving alignment sites are highly informative for reconstructions of deep tree of life phylogenies. \emph{Microorganisms} \textbf{11}, 2499 (2023).
+\bibitem{doolittle1999} Doolittle, W.F.\ Phylogenetic classification and the universal tree. \emph{Science} \textbf{284}, 2124--2128 (1999).
+\bibitem{doolittlebapteste2007} Doolittle, W.F.\ \& Bapteste, E.\ Pattern pluralism and the Tree of Life hypothesis. \emph{Proc.\ Natl.\ Acad.\ Sci.\ USA} \textbf{104}, 2043--2049 (2007).
+\bibitem{kolaczkowski2004} Kolaczkowski, B.\ \& Thornton, J.W.\ Performance of maximum parsimony and likelihood phylogenetics when evolution is heterogeneous. \emph{Nature} \textbf{431}, 980--984 (2004).
+\bibitem{tatusov2000} Tatusov, R.L.\ et al.\ The COG database. \emph{Nucleic Acids Res.} \textbf{28}, 33--36 (2000).
+\bibitem{puigbo2009} Puigb\`o, P., Wolf, Y.I.\ \& Koonin, E.V.\ Search for a `Tree of Life' in the thicket of the phylogenetic forest. \emph{J.\ Biol.} \textbf{8}, 59 (2009).
+\bibitem{steel2016} Steel, M.\ \emph{Phylogeny: Discrete and Random Processes in Evolution}. SIAM, Philadelphia (2016).
+\bibitem{gould1989} Gould, S.J.\ \emph{Wonderful Life: The Burgess Shale and the Nature of History}. Norton, New York (1989).
+\bibitem{conwaymorris2003} Conway Morris, S.\ \emph{Life's Solution: Inevitable Humans in a Lonely Universe}. Cambridge Univ.\ Press (2003).
+\bibitem{whitfieldlockhart2007} Whitfield, J.B.\ \& Lockhart, P.J.\ Deciphering ancient rapid radiations. \emph{Trends Ecol.\ Evol.} \textbf{22}, 258--265 (2007).
+\bibitem{mckenna2016} McKenna, A.\ et al.\ Whole-organism lineage tracing by combinatorial and cumulative genome editing. \emph{Science} \textbf{353}, aaf7907 (2016).
+\end{thebibliography}
+
+\end{document}

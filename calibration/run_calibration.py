@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Toy-to-Real Calibration Harness (Artifact 10) for the Addressability Programme.
 
-Reproduces four foundational pillars of Paper I, Paper II, and Paper III on synthetic
+Reproduces five foundational pillars of Paper I, Paper II, and Paper III on synthetic
 and analytical models in < 10 seconds with zero external data downloads:
   1. Wall 1 Geometry: Flat (R^2) vs. Hyperbolic (H^2) binary-tree packing + exact
      Balloon 4-rung separation (CausalSeparation.lean).
@@ -12,6 +12,10 @@ and analytical models in < 10 seconds with zero external data downloads:
      location-scale families (Gaussian, Laplace, Logistic, Student-t(8), Student-t(3), Cauchy).
   4. Two Faces of Heredity: Fast Wright-Fisher demo of Eigen's error-threshold flip and
      purifying-selection coalescent compression (distilled from PREREG27).
+  5. Closed-Loop Conservation Architecture: Variational quasi-potential U(d) gradient flow,
+     double-well barriers & exact Maxwell coexistence (r_Maxwell / r_crit ~ 3.627 on DNA at
+     d_0 = 4%), modular linkage-block rescue N_e(L, L/l_b), and the coherence-legibility
+     Pareto state equation t^2 I = tau^2 F^4 (ln F)^2 (ConservationLaw.lean).
 
 Usage:
     python3 calibration/run_calibration.py [--plot] [--seed 42]
@@ -26,7 +30,7 @@ import time
 from typing import Callable
 
 import numpy as np
-from scipy import integrate, special
+from scipy import integrate, optimize, special
 
 
 # ======================================================================================
@@ -502,6 +506,113 @@ def run_two_faces_demo(rng: np.random.Generator) -> dict:
 
 
 # ======================================================================================
+# 5. CLOSED-LOOP CONSERVATION ARCHITECTURE (ConservationLaw.lean)
+# ======================================================================================
+
+def run_conservation_architecture() -> dict:
+    """Verify the four closed-loop conservation theorems numerically."""
+    gamma, d0, mu = 0.75, 0.04, 1e-3
+
+    def div_drift(r0: float, d: float) -> float:
+        return 2.0 * mu * (1.0 - d / gamma) - r0 * d * math.exp(-d / d0)
+
+    def quasi_potential(r0: float, d: float) -> float:
+        return -2.0 * mu * (d - (d * d) / (2.0 * gamma)) - r0 * d0 * (d + d0) * math.exp(-d / d0)
+
+    # A. Exact gradient-flow identity -U'(d) = divDrift(d)
+    d_lo = 0.5 * (gamma - math.sqrt(gamma * (gamma - 4.0 * d0)))
+    d_hi = 0.5 * (gamma + math.sqrt(gamma * (gamma - 4.0 * d0)))
+    h = lambda d: d * math.exp(-d / d0) / (1.0 - d / gamma)
+    r_crit = 2.0 * mu / h(d_lo)
+    r_woese = 2.0 * mu / h(d_hi)
+    r_sample = 2.5 * r_crit
+    eps = 1e-7
+    max_grad_err = max(
+        abs(-((quasi_potential(r_sample, d + eps) - quasi_potential(r_sample, d - eps)) / (2.0 * eps))
+            - div_drift(r_sample, d))
+        for d in np.linspace(0.01, 0.73, 120)
+    )
+
+    # B. Double-well barriers, monotone barrier deepening & unique Maxwell coexistence
+    def equilibria(r0: float) -> tuple[float, float, float]:
+        d_star = optimize.brentq(lambda d: div_drift(r0, d), 1e-12, d_lo)
+        d_sep = optimize.brentq(lambda d: div_drift(r0, d), d_lo, d_hi)
+        d_tree = optimize.brentq(lambda d: div_drift(r0, d), d_hi, gamma - 1e-12)
+        return d_star, d_sep, d_tree
+
+    def well_tilt(r0: float) -> float:
+        ds, _, dt = equilibria(r0)
+        return quasi_potential(r0, dt) - quasi_potential(r0, ds)
+
+    r_low, r_high = 1.5 * r_crit, 10.0 * r_crit
+    ds1, dp1, dt1 = equilibria(r_low)
+    ds2, dp2, dt2 = equilibria(r_high)
+    dU_fwd_1 = quasi_potential(r_low, dp1) - quasi_potential(r_low, ds1)
+    dU_rev_1 = quasi_potential(r_low, dp1) - quasi_potential(r_low, dt1)
+    dU_fwd_2 = quasi_potential(r_high, dp2) - quasi_potential(r_high, ds2)
+    dU_rev_2 = quasi_potential(r_high, dp2) - quasi_potential(r_high, dt2)
+
+    r_maxwell = optimize.brentq(well_tilt, 1.05 * r_crit, 50.0 * r_crit)
+    maxwell_ratio = r_maxwell / r_crit
+    maxwell_residual = abs(well_tilt(r_maxwell))
+
+    # C. Modular linkage-block rescue vs. single-block BGS collapse
+    N0, kappa0, ell_b, sbar = 1e5, 2.0, 1000.0, 1e-3
+    Ls = [1e3, 1e5, 1e7, 1e9]
+    ne_mod = [N0 * math.exp(-(kappa0 / (L / ell_b)) * mu * L) for L in Ls]
+    ne_const = N0 * math.exp(-kappa0 * mu * ell_b)
+    max_mod_drift = max(abs(x - ne_const) for x in ne_mod)
+    gamma_wt = lambda ne: (2.0 * ne * sbar) / (1.0 + 4.0 * ne * sbar)
+    gamma_mod_big = gamma_wt(ne_mod[-1])
+    gamma_linked_big = gamma_wt(N0 * math.exp(-kappa0 * mu * 1e5))
+
+    # D. Coherence-legibility state equation t^2 I = tau^2 Psi(F) and Pareto frontier
+    t_val, tau_val = 1.7, 0.3
+    max_state_err = 0.0
+    for rho in (0.02, 0.15, 0.5 / t_val, 0.9, 2.5):
+        F = math.exp(-rho * t_val)
+        I_val = (rho ** 2) * (tau_val ** 2) * math.exp(-4.0 * rho * t_val)
+        psi = (F ** 4) * (math.log(F) ** 2)
+        max_state_err = max(max_state_err, abs((t_val ** 2) * I_val - (tau_val ** 2) * psi))
+
+    F_opt = math.exp(-0.5)
+    psi_opt = (F_opt ** 4) * (math.log(F_opt) ** 2)
+    pareto_grid = np.linspace(F_opt, 1.0, 50)
+    psi_pareto = [(f ** 4) * (math.log(f) ** 2) for f in pareto_grid]
+    pareto_strictly_decreasing = all(psi_pareto[i + 1] < psi_pareto[i] for i in range(len(psi_pareto) - 1))
+
+    passed = (
+        max_grad_err < 1e-7
+        and dU_fwd_1 > 0.0
+        and dU_rev_1 > 0.0
+        and dU_fwd_2 > dU_fwd_1
+        and dU_rev_2 < dU_rev_1
+        and well_tilt(r_low) < 0.0 < well_tilt(r_high)
+        and maxwell_residual < 1e-12
+        and max_mod_drift < 1e-9
+        and 0.4 < gamma_mod_big < 0.5
+        and gamma_linked_big < 1e-12
+        and max_state_err < 1e-14
+        and abs(psi_opt - 1.0 / (4.0 * math.e ** 2)) < 1e-15
+        and pareto_strictly_decreasing
+    )
+    return {
+        "gradient_flow_max_err": float(f"{max_grad_err:.2e}"),
+        "dna_d0": d0,
+        "maxwell_ratio_r_over_rcrit": round(maxwell_ratio, 4),
+        "maxwell_well_residual": float(f"{maxwell_residual:.2e}"),
+        "dU_fwd_1p5_to_10x": [float(f"{dU_fwd_1:.3e}"), float(f"{dU_fwd_2:.3e}")],
+        "dU_rev_1p5_to_10x": [float(f"{dU_rev_1:.3e}"), float(f"{dU_rev_2:.3e}")],
+        "modular_rescue_gamma_wt_at_L1e9": round(gamma_mod_big, 4),
+        "single_block_gamma_wt_at_L1e5": float(f"{gamma_linked_big:.2e}"),
+        "state_eq_max_err": float(f"{max_state_err:.2e}"),
+        "psi_opt": round(psi_opt, 6),
+        "pareto_strictly_decreasing": pareto_strictly_decreasing,
+        "passed": passed,
+    }
+
+
+# ======================================================================================
 # Optional 4-panel summary plot
 # ======================================================================================
 
@@ -617,6 +728,12 @@ def main() -> int:
           f"Eigen flip f_master {ep[0]['f_master']:.3f}->{ep[-1]['f_master']:.3f}, g_read {ep[0]['g_read']:.3f}->{ep[-1]['g_read']:.3f}; "
           f"Purifying compression {pf['coalescent_compression_ratio']}x, g_read {pf['neutral']['g_read']:.3f}->{pf['purifying_s020']['g_read']:.3f}")
 
+    ca = run_conservation_architecture()
+    print(f"[{'PASS' if ca['passed'] else 'FAIL'}] 5. Conservation Architecture: "
+          f"grad_err={ca['gradient_flow_max_err']:.1e}, r_Maxwell/r_crit={ca['maxwell_ratio_r_over_rcrit']}, "
+          f"mod_rescue gamma_wt(1e9)={ca['modular_rescue_gamma_wt_at_L1e9']} vs linked={ca['single_block_gamma_wt_at_L1e5']:.1e}, "
+          f"Pareto={ca['pareto_strictly_decreasing']}")
+
     elapsed = time.perf_counter() - t0
     results = {
         "seed": args.seed,
@@ -625,7 +742,8 @@ def main() -> int:
         "wall2_timing": w2,
         "noncircular_curvature": nc,
         "two_faces_demo": tf,
-        "all_passed": all(x["passed"] for x in (w1, w2, nc, tf)),
+        "conservation_architecture": ca,
+        "all_passed": all(x["passed"] for x in (w1, w2, nc, tf, ca)),
     }
 
     out_dir = pathlib.Path(__file__).resolve().parent / "output"

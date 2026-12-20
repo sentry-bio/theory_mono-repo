@@ -23,6 +23,10 @@ REG_README = ROOT / "registrations" / "README.md"
 BRF_TEX = ROOT / "brf2026" / "BRF2026_spec_sheet.tex"
 LEAN_DIR = ROOT / "lean-modules" / "ActiveGeometry"
 AX_DIR = ROOT / "lean-modules" / "axcheck"
+CL_LEAN_DIR = ROOT / "lean-closed-loop" / "ClosedLoop"
+CL_AX_DIR = ROOT / "lean-closed-loop" / "axcheck"
+RC_LEAN_DIR = ROOT / "lean-reading-ceiling"
+RC_AX_DIR = ROOT / "lean-reading-ceiling" / "axcheck"
 
 ALLOWED_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 KERNEL_MODULES = {"Packing.lean", "Constrained.lean", "Balloon.lean", "Capacity.lean", "StateEquation.lean"}
@@ -30,9 +34,17 @@ KERNEL_MODULES = {"Packing.lean", "Constrained.lean", "Balloon.lean", "Capacity.
 
 def check_axioms() -> list[str]:
     errors: list[str] = []
-    logs = sorted(AX_DIR.glob("*_axioms.log"))
+    logs = (
+        sorted(AX_DIR.glob("*_axioms.log"))
+        + (sorted(CL_AX_DIR.glob("*_axioms.log")) if CL_AX_DIR.exists() else [])
+        + (sorted(RC_AX_DIR.glob("*_axioms.log")) if RC_AX_DIR.exists() else [])
+    )
     if not logs:
-        return ["No *_axioms.log files found in lean-modules/axcheck/"]
+        return ["No *_axioms.log files found in lean-modules/axcheck/, lean-closed-loop/axcheck/, or lean-reading-ceiling/axcheck/"]
+    if CL_LEAN_DIR.exists() and not (CL_AX_DIR / "ClosedLoop_axioms.log").exists():
+        errors.append("Missing lean-closed-loop/axcheck/ClosedLoop_axioms.log")
+    if RC_LEAN_DIR.exists() and not (RC_AX_DIR / "ReadingCeiling_axioms.log").exists():
+        errors.append("Missing lean-reading-ceiling/axcheck/ReadingCeiling_axioms.log")
     for log in logs:
         txt = log.read_text(encoding="utf-8")
         if "sorryAx" in txt:
@@ -49,14 +61,17 @@ def check_axioms() -> list[str]:
 
 def check_lean_modules(ledger_text: str) -> list[str]:
     errors: list[str] = []
-    # Every .lean module in lean-modules/ActiveGeometry/ (excluding *Ax.lean) must appear in LEDGER.md
-    for p in sorted(LEAN_DIR.glob("*.lean")):
-        if p.name.endswith("Ax.lean"):
+    # Every .lean module in lean-modules/ActiveGeometry/, lean-closed-loop/ClosedLoop/, and lean-reading-ceiling/ must appear in LEDGER.md
+    for label, d in [("ActiveGeometry", LEAN_DIR), ("ClosedLoop", CL_LEAN_DIR), ("ReadingCeiling", RC_LEAN_DIR)]:
+        if not d.exists():
             continue
-        if p.name not in ledger_text:
-            errors.append(f"ActiveGeometry module {p.name} missing from LEDGER.md")
-    # Every explicit path lean-modules/... or registrations/... referenced in LEDGER.md must exist
-    for rel in sorted(set(re.findall(r"`((?:lean-modules|registrations)/[A-Za-z0-9_./-]+)`", ledger_text))):
+        for p in sorted(d.glob("*.lean")):
+            if p.name.endswith("Ax.lean"):
+                continue
+            if p.name not in ledger_text:
+                errors.append(f"{label} module {p.name} missing from LEDGER.md")
+    # Every explicit path referenced in LEDGER.md must exist
+    for rel in sorted(set(re.findall(r"`((?:lean-modules|lean-closed-loop|lean-reading-ceiling|registrations|docs)/[A-Za-z0-9_./-]+)`", ledger_text))):
         if not (ROOT / rel).exists():
             errors.append(f"Referenced path missing on disk: {rel}")
     return errors
@@ -144,10 +159,19 @@ def main() -> int:
             print(f"[PASS] {label}")
 
     if all_ok:
-        ax_count = len(list(AX_DIR.glob("*_axioms.log")))
+        ax_count = (
+            len(list(AX_DIR.glob("*_axioms.log")))
+            + (len(list(CL_AX_DIR.glob("*_axioms.log"))) if CL_AX_DIR.exists() else 0)
+            + (len(list(RC_AX_DIR.glob("*_axioms.log"))) if RC_AX_DIR.exists() else 0)
+        )
         lean_count = len([p for p in LEAN_DIR.glob("*.lean") if not p.name.endswith("Ax.lean")])
-        print(f"\nLEDGER AUDIT CLEAN: {lean_count} downstream Lean modules, {ax_count} axiom logs, "
-              "31 empirical rows, 9 BRF2026 bands verified.")
+        cl_count = len(list(CL_LEAN_DIR.glob("*.lean"))) if CL_LEAN_DIR.exists() else 0
+        rc_count = len(list(RC_LEAN_DIR.glob("*.lean"))) if RC_LEAN_DIR.exists() else 0
+        print(
+            f"\nLEDGER AUDIT CLEAN: {lean_count + cl_count + rc_count} Lean modules "
+            f"({lean_count} foundations + {cl_count} closed-loop + {rc_count} reading-ceiling), "
+            f"{ax_count} axiom logs, 31 empirical rows, 9 BRF2026 bands verified."
+        )
         return 0
     return 1
 
